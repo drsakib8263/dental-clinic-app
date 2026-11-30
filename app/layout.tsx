@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     template: "%s | Dr. Sakib Dental - Patiya",
   },
   description:
-    "Dr. Asir Mosaddeque Sakib (ডা. সাকিব / ডাঃ সাকিব) - Dentist & Dental Chamber in Patiya, Chattogram. Visit Alam Medical Hall, Patiya (4:00 PM - 9:00 PM) for dental treatment, root canal, scaling, and online prescription access.",
+    "Dr. Asir Mosaddeque Sakib (ডা. সাকিব / ডাঃ সাকিব) - Dentist & Dental Chamber in Patiya, Chattogram. Visit Alam Medical Hall, Patiya (4:30 PM - 9:30 PM) for dental treatment, root canal, scaling, and online prescription access.",
   keywords: [
     "Dr Sakib",
     "dr sakib",
@@ -67,7 +67,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Dr. Sakib (ডা. আসির মোসাদ্দেক সাকিব) | Dental Chamber in Patiya",
     description:
-      "ডা. আসির মোসাদ্দেক সাকিব (বিডিএস, চট্টগ্রাম মেডিকেল কলেজ) - পটিয়াতে ডেন্টাল চেম্বার ও দাঁতের চিকিৎসা।",
+      "ডা. আসির মোসাদ্দেক সাকিব (বিডিএস, চট্টগ্রাম মেডিকেল কলেজ) - পটিয়াতে ডেন্টাল চেম্বার ও দাঁতের চিকিৎসা। চেম্বার সময়: বিকাল ৪:৩০ – রাত ৯:৩০।",
     url: "https://www.drsakib.com",
     siteName: "Dr. Sakib Dental Chamber",
     locale: "bn_BD",
@@ -99,7 +99,7 @@ const dentistSchema = {
   ],
   url: "https://www.drsakib.com",
   description:
-    "Dr. Asir Mosaddeque Sakib BDS (Chittagong Medical College), BMDC Reg. 8263. Dental chamber in Patiya, Chattogram.",
+    "Dr. Asir Mosaddeque Sakib BDS (Chittagong Medical College), BMDC Reg. 8263. Dental chamber in Patiya, Chattogram. Open 4:30 PM - 9:30 PM.",
   medicalSpecialty: "Dentistry",
   address: {
     "@type": "PostalAddress",
@@ -120,10 +120,9 @@ const dentistSchema = {
         "Tuesday",
         "Wednesday",
         "Thursday",
-        "Friday",
       ],
-      opens: "16:00",
-      closes: "21:00",
+      opens: "16:30",
+      closes: "21:30",
     },
   ],
 };
