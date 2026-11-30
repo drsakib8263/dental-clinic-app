@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { createClient } from '@supabase/supabase-js'
+import * as XLSX from 'xlsx'
 
 const supabaseUrl = 'https://ejdewrkkadndjlspmhyj.supabase.co'
 const supabaseAnonKey = 'sb_publishable_mcnw0osdruKLepukigC4Zw_JwEojZh7'
@@ -15,7 +16,7 @@ const TEXT = {
     toggleBtn: 'English',
     title: 'প্রেসক্রিপশন ডাউনলোড (PDF)',
     subtitle:
-      'আপনার চিকিৎসা সংক্রান্ত প্রেসক্রিপশন PDF আকারে পেতে চেম্বারে রেজিস্ট্রিকৃত মোবাইল নম্বর দিয়ে সার্চ করুন।',
+      'আপনার চিকিৎসা সংক্রান্ত প্রেসক্রিপশন PDF ও পেমেন্ট সামারি পেতে চেম্বারে রেজিস্ট্রিকৃত মোবাইল নম্বর দিয়ে সার্চ করুন।',
     phonePlaceholder: 'মোবাইল নম্বর লিখুন (যেমন: 017XXXXXXXX)',
     searchBtn: 'প্রেসক্রিপশন খুঁজুন',
     searching: 'খোঁজা হচ্ছে...',
@@ -29,8 +30,10 @@ const TEXT = {
     downloadSingle: 'PDF ডাউনলোড',
     downloadMultiPrefix: 'PDF',
     downloadMultiSuffix: 'ডাউনলোড',
+    downloadPaymentBtn: 'পেমেন্ট সামারি (PNG)',
+    generatingPayment: 'তৈরি হচ্ছে...',
     noPdfBadge: 'কোনো PDF নেই',
-    downloadAlert: 'PDF ডাউনলোড করতে সমস্যা হয়েছে।'
+    downloadAlert: 'ডাউনলোড করতে সমস্যা হয়েছে।'
   },
   en: {
     backHome: 'Back to Home',
@@ -38,7 +41,7 @@ const TEXT = {
     toggleBtn: 'বাংলা',
     title: 'Download Prescription (PDF)',
     subtitle:
-      'Search with the mobile number registered at the chamber to download your prescription in PDF format.',
+      'Search with the mobile number registered at the chamber to download your prescription PDF and payment summary.',
     phonePlaceholder: 'Enter mobile number (e.g. 017XXXXXXXX)',
     searchBtn: 'Find Prescription',
     searching: 'Searching...',
@@ -52,12 +55,14 @@ const TEXT = {
     downloadSingle: 'Download PDF',
     downloadMultiPrefix: 'Download PDF',
     downloadMultiSuffix: '',
+    downloadPaymentBtn: 'Payment Summary (PNG)',
+    generatingPayment: 'Generating...',
     noPdfBadge: 'No PDF available',
-    downloadAlert: 'Failed to download PDF.'
+    downloadAlert: 'Failed to download file.'
   }
 }
 
-function isPdfFile(entry, url = '') {
+function getFileMeta(entry, url = '') {
   const cleanUrl = (url || '').split('?')[0].toLowerCase()
   const nameOrPath =
     typeof entry === 'object' && entry !== null
@@ -68,7 +73,12 @@ function isPdfFile(entry, url = '') {
       ? `${entry.type || ''} ${entry.mime_type || ''} ${entry.contentType || ''}`.toLowerCase()
       : ''
 
-  if (
+  return { cleanUrl, nameOrPath, mimeOrType }
+}
+
+function isExcelFile(entry, url = '') {
+  const { cleanUrl, nameOrPath, mimeOrType } = getFileMeta(entry, url)
+  return (
     cleanUrl.endsWith('.xlsm') ||
     cleanUrl.endsWith('.xlsx') ||
     cleanUrl.endsWith('.xls') ||
@@ -77,10 +87,12 @@ function isPdfFile(entry, url = '') {
     nameOrPath.includes('.xls') ||
     mimeOrType.includes('sheet') ||
     mimeOrType.includes('excel')
-  ) {
-    return false
-  }
+  )
+}
 
+function isPdfFile(entry, url = '') {
+  if (isExcelFile(entry, url)) return false
+  const { cleanUrl, nameOrPath, mimeOrType } = getFileMeta(entry, url)
   return (
     cleanUrl.endsWith('.pdf') ||
     nameOrPath.includes('.pdf') ||
@@ -88,41 +100,170 @@ function isPdfFile(entry, url = '') {
   )
 }
 
-function extractPdfUrls(filesField) {
+function parseFilesArray(filesField) {
   if (!filesField) return []
-
   let parsed = filesField
   if (typeof parsed === 'string') {
     try {
       parsed = JSON.parse(parsed)
     } catch {
-      return parsed.toLowerCase().includes('.pdf') ? [parsed] : []
+      return [parsed]
     }
   }
-
-  if (Array.isArray(parsed)) {
-    return parsed
-      .map((entry) => {
-        if (typeof entry === 'string') {
-          return isPdfFile(entry, entry) ? entry : ''
-        }
-        if (entry && typeof entry === 'object') {
-          const url =
-            entry.url || entry.pdf_url || entry.file_url || entry.publicUrl || ''
-          return url && isPdfFile(entry, url) ? url : ''
-        }
-        return ''
-      })
-      .filter(Boolean)
-  }
-
-  if (typeof parsed === 'object') {
-    const single =
-      parsed.url || parsed.pdf_url || parsed.file_url || parsed.publicUrl || ''
-    return single && isPdfFile(parsed, single) ? [single] : []
-  }
-
+  if (Array.isArray(parsed)) return parsed
+  if (typeof parsed === 'object') return [parsed]
   return []
+}
+
+function extractUrlFromEntry(entry) {
+  if (typeof entry === 'string') return entry
+  if (entry && typeof entry === 'object') {
+    return entry.url || entry.pdf_url || entry.file_url || entry.publicUrl || ''
+  }
+  return ''
+}
+
+function extractPdfUrls(filesField) {
+  return parseFilesArray(filesField)
+    .map((entry) => {
+      const url = extractUrlFromEntry(entry)
+      return url && isPdfFile(entry, url) ? url : ''
+    })
+    .filter(Boolean)
+}
+
+function extractExcelUrl(filesField) {
+  const found = parseFilesArray(filesField)
+    .map((entry) => {
+      const url = extractUrlFromEntry(entry)
+      return url && isExcelFile(entry, url) ? url : ''
+    })
+    .filter(Boolean)
+
+  return found[0] || ''
+}
+
+// এক্সেল ফাইল পড়ে A5, C5, D5 থেকে নিচের সারিগুলো বের করে সরাসরি মেমরি থেকে PNG ডাউনলোড
+async function generateAndDownloadPaymentPng(excelUrl, item) {
+  const response = await fetch(excelUrl)
+  if (!response.ok) {
+    throw new Error('Failed to fetch Excel file')
+  }
+
+  const buffer = await response.arrayBuffer()
+  const workbook = XLSX.read(buffer, { type: 'array' })
+  const firstSheetName = workbook.SheetNames[0]
+  const sheet = workbook.Sheets[firstSheetName]
+
+  // raw: false দিলে এক্সেলে যেমন ফরম্যাট করা তারিখ (যেমন 4-Nov-26) আছে তেমনই টেক্সট হিসেবে আসে
+  const rawRows = XLSX.utils.sheet_to_json(sheet, {
+    header: 1,
+    defval: '',
+    raw: false
+  })
+
+  const totalBill = String(rawRows[1]?.[1] ?? '').trim() // B2 সেল
+  // ইন্ডেক্স 4 = Excel-এর 5 নম্বর সারি (A5, C5, D5)
+  const payments = rawRows
+    .slice(4)
+    .map((row) => ({
+      date: String(row[0] ?? '').trim(), // Column A
+      paid: String(row[2] ?? '').trim(), // Column C
+      due: String(row[3] ?? '').trim() // Column D
+    }))
+    .filter((r) => r.date !== '' || r.paid !== '' || r.due !== '')
+
+  const width = 820
+  const topMetaHeight = totalBill ? 150 : 122
+  const tableHeaderHeight = 44
+  const rowHeight = 42
+  const bottomPadding = 32
+  const safeRows =
+    payments.length > 0 ? payments : [{ date: '-', paid: '0', due: '0' }]
+  const height =
+    topMetaHeight + tableHeaderHeight + safeRows.length * rowHeight + bottomPadding
+
+  const canvas = document.createElement('canvas')
+  canvas.width = width
+  canvas.height = height
+
+  const ctx = canvas.getContext('2d')
+  if (!ctx) return
+
+  // সাদা ব্যাকগ্রাউন্ড ও বর্ডার
+  ctx.fillStyle = '#ffffff'
+  ctx.fillRect(0, 0, width, height)
+
+  ctx.strokeStyle = '#e2e8f0'
+  ctx.lineWidth = 2
+  ctx.strokeRect(10, 10, width - 20, height - 20)
+
+  // হেডার তথ্য
+  ctx.fillStyle = '#0f172a'
+  ctx.font = "bold 20px 'Times New Roman', sans-serif"
+  ctx.fillText('Dr. Asir Mosaddeque Sakib — Payment Summary', 32, 46)
+
+  ctx.fillStyle = '#334155'
+  ctx.font = "15px 'Times New Roman', sans-serif"
+  ctx.fillText(
+    `Patient: ${item.name || 'Patient'}   |   Mobile: ${item.phone || ''}`,
+    32,
+    76
+  )
+
+  if (totalBill) {
+    ctx.font = "bold 15px 'Times New Roman', sans-serif"
+    ctx.fillText(`Total Treatment Bill (Tk): ${totalBill}`, 32, 104)
+  }
+
+  // টেবিল হেডার
+  const headerY = topMetaHeight
+  ctx.fillStyle = '#f1f5f9'
+  ctx.fillRect(28, headerY - 24, width - 56, 36)
+
+  ctx.fillStyle = '#0f172a'
+  ctx.font = "bold 15px 'Times New Roman', sans-serif"
+  ctx.fillText('Date', 40, headerY)
+  ctx.fillText('Paid Amount (Tk)', 300, headerY)
+  ctx.fillText('Due / Remaining (Tk)', 540, headerY)
+
+  // A5, C5, D5 থেকে নিচের সারিগুলো আঁকা
+  const listStartY = headerY + tableHeaderHeight
+  ctx.font = "15px 'Times New Roman', sans-serif"
+
+  safeRows.forEach((row, index) => {
+    const y = listStartY + index * rowHeight
+
+    if (index % 2 === 1) {
+      ctx.fillStyle = '#f8fafc'
+      ctx.fillRect(28, y - 22, width - 56, rowHeight)
+    }
+
+    ctx.fillStyle = '#0f172a'
+    ctx.fillText(row.date || '-', 40, y)
+    ctx.fillText(row.paid || '0', 300, y)
+    ctx.fillText(row.due || '0', 540, y)
+  })
+
+  // মেমরিতে PNG Blob তৈরি করে সাথে সাথে ডাউনলোড ও ক্লিনআপ
+  await new Promise((resolve) => {
+    canvas.toBlob((blob) => {
+      if (blob) {
+        const objectUrl = window.URL.createObjectURL(blob)
+        const a = document.createElement('a')
+        a.href = objectUrl
+        a.download = `Payment_Summary_${item.phone || 'patient'}.png`
+        document.body.appendChild(a)
+        a.click()
+        a.remove()
+
+        setTimeout(() => {
+          window.URL.revokeObjectURL(objectUrl)
+        }, 1000)
+      }
+      resolve()
+    }, 'image/png')
+  })
 }
 
 export default function PrescriptionLookupPage() {
@@ -132,6 +273,7 @@ export default function PrescriptionLookupPage() {
   const [loading, setLoading] = useState(false)
   const [searched, setSearched] = useState(false)
   const [errorMsg, setErrorMsg] = useState('')
+  const [generatingId, setGeneratingId] = useState(null)
 
   const t = TEXT[lang]
 
@@ -172,7 +314,8 @@ export default function PrescriptionLookupPage() {
     }
   }
 
-  const handleDownloadPdf = async (url, item, fileIndex = 0) => {
+  // PDF ডাউনলোডের সাথে সাথে Excel থাকলে Payment Summary PNG-ও স্বয়ংক্রিয়ভাবে ডাউনলোড হবে
+  const handleDownloadPdfAndSummary = async (url, excelUrl, item, fileIndex = 0) => {
     try {
       const response = await fetch(url)
       const blob = await response.blob()
@@ -187,6 +330,26 @@ export default function PrescriptionLookupPage() {
     } catch (err) {
       console.error('PDF download error:', err)
       window.open(url, '_blank', 'noopener,noreferrer')
+    }
+
+    if (excelUrl) {
+      try {
+        await generateAndDownloadPaymentPng(excelUrl, item)
+      } catch (err) {
+        console.error('Payment summary PNG generation error:', err)
+      }
+    }
+  }
+
+  const handleDownloadPaymentOnly = async (excelUrl, item, rowKey) => {
+    setGeneratingId(rowKey)
+    try {
+      await generateAndDownloadPaymentPng(excelUrl, item)
+    } catch (err) {
+      console.error('Payment summary PNG error:', err)
+      alert(t.downloadAlert)
+    } finally {
+      setGeneratingId(null)
     }
   }
 
@@ -265,10 +428,12 @@ export default function PrescriptionLookupPage() {
               ) : (
                 records.map((item, idx) => {
                   const pdfUrls = extractPdfUrls(item.files)
+                  const excelUrl = extractExcelUrl(item.files)
+                  const rowKey = item.id || idx
 
                   return (
                     <div
-                      key={item.id || idx}
+                      key={rowKey}
                       className="p-4 rounded-2xl bg-[#F7F5F0] border border-[#E6DFD5] flex flex-col sm:flex-row sm:items-center justify-between gap-3"
                     >
                       <div className="space-y-0.5">
@@ -296,7 +461,9 @@ export default function PrescriptionLookupPage() {
                             <button
                               key={fIdx}
                               type="button"
-                              onClick={() => handleDownloadPdf(url, item, fIdx)}
+                              onClick={() =>
+                                handleDownloadPdfAndSummary(url, excelUrl, item, fIdx)
+                              }
                               className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-[#2C2A29] text-[#F7F5F0] hover:bg-[#A68A64] text-xs font-semibold transition-colors cursor-pointer"
                             >
                               <span>📄</span>
@@ -311,6 +478,24 @@ export default function PrescriptionLookupPage() {
                           <span className="text-xs text-[#5C5852] px-3 py-1.5 rounded-full bg-[#FCFBF9] border border-[#E6DFD5]">
                             {t.noPdfBadge}
                           </span>
+                        )}
+
+                        {excelUrl && (
+                          <button
+                            type="button"
+                            disabled={generatingId === rowKey}
+                            onClick={() =>
+                              handleDownloadPaymentOnly(excelUrl, item, rowKey)
+                            }
+                            className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full border border-[#A68A64] bg-[#FCFBF9] text-[#2C2A29] hover:bg-[#A68A64] hover:text-[#F7F5F0] text-xs font-semibold transition-colors cursor-pointer"
+                          >
+                            <span>🧾</span>
+                            <span>
+                              {generatingId === rowKey
+                                ? t.generatingPayment
+                                : t.downloadPaymentBtn}
+                            </span>
+                          </button>
                         )}
                       </div>
                     </div>
