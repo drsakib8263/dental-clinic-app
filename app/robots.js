@@ -4,6 +4,6 @@ export default function robots() {
       userAgent: '*',
       allow: '/',
     },
-    sitemap: 'https://drsakib.com/sitemap.xml',
+    sitemap: 'https://www.drsakib.com/sitemap.xml',
   };
 }

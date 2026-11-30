@@ -1,6 +1,6 @@
 export default function sitemap() {
-  const baseUrl = 'https://drsakib.com';
-  const routes = ['', '/prescriptions', '/services', '/about'];
+  const baseUrl = 'https://www.drsakib.com';
+  const routes = ['', '/introduction-to-dentistry', '/services', '/gallery'];
 
   return routes.map((route) => ({
     url: `${baseUrl}${route}`,
