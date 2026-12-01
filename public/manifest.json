@@ -1,21 +1,21 @@
 {
-  "short_name": "Dr Sakib Admin Panel",
-  "name": "Dental Clinic Admin Dashboard",
+  "short_name": "Dr. Sakib Dental",
+  "name": "Dr. Sakib Dental Chamber - Patiya",
   "icons": [
     {
-      "src": "/icon.png",
+      "src": "/siteicon.png",
       "type": "image/png",
       "sizes": "192x192"
     },
     {
-      "src": "/icon.png",
+      "src": "/siteicon.png",
       "type": "image/png",
       "sizes": "512x512"
     }
   ],
-  "start_url": "/admin",
-  "background_color": "#ffffff",
-  "theme_color": "#0f766e",
+  "start_url": "/",
+  "background_color": "#F7F5F0",
+  "theme_color": "#2C2A29",
   "display": "standalone",
   "orientation": "portrait"
 }

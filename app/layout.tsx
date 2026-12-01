@@ -61,6 +61,13 @@ export const metadata: Metadata = {
     "পটিয়াতে দাঁতের ডাক্তার",
     "পটিয়া ডেন্টাল চেম্বার",
   ],
+  icons: {
+    icon: [
+      { url: "/siteicon.png", type: "image/png" },
+    ],
+    shortcut: "/siteicon.png",
+    apple: "/siteicon.png",
+  },
   alternates: {
     canonical: "/",
   },
