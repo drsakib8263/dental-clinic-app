@@ -6,6 +6,7 @@ import * as XLSX from 'xlsx'
 
 const supabaseUrl = 'https://ejdewrkkadndjlspmhyj.supabase.co'
 const supabaseAnonKey = 'sb_publishable_mcnw0osdruKLepukigC4Zw_JwEojZh7'
+const R2_RVG_BASE_URL = 'https://rvg.drsakib.com'
 
 const supabase = createClient(supabaseUrl, supabaseAnonKey)
 
@@ -32,6 +33,16 @@ const TEXT = {
     downloadMultiSuffix: 'ডাউনলোড',
     downloadPaymentBtn: 'পেমেন্ট সামারি (PNG)',
     generatingPayment: 'তৈরি হচ্ছে...',
+    xrayBtn: 'এক্স-রে ডাউনলোড',
+    xrayHideBtn: 'এক্স-রে লুকান',
+    xrayLoading: 'এক্স-রে (RVG) ফাইল খোঁজা হচ্ছে...',
+    xrayEmpty: 'এই মোবাইল নম্বরের কোনো এক্স-রে (RVG) ফাইল পাওয়া যায়নি।',
+    xrayError: 'এক্স-রে লিস্ট লোড করতে সমস্যা হয়েছে।',
+    xrayFoundPrefix: 'মোট',
+    xrayFoundSuffix: 'টি এক্স-রে পাওয়া গেছে',
+    xrayItemLabel: 'এক্স-রে',
+    xrayDownloadBtn: 'ডাউনলোড',
+    xrayDownloading: 'ডাউনলোড হচ্ছে...',
     noPdfBadge: 'কোনো PDF নেই',
     downloadAlert: 'ডাউনলোড করতে সমস্যা হয়েছে।'
   },
@@ -57,9 +68,30 @@ const TEXT = {
     downloadMultiSuffix: '',
     downloadPaymentBtn: 'Payment Summary (PNG)',
     generatingPayment: 'Generating...',
+    xrayBtn: 'Download X-Ray',
+    xrayHideBtn: 'Hide X-Ray',
+    xrayLoading: 'Loading X-ray (RVG) files...',
+    xrayEmpty: 'No X-ray (RVG) files found for this mobile number.',
+    xrayError: 'Failed to load X-ray list.',
+    xrayFoundPrefix: 'Found',
+    xrayFoundSuffix: 'X-ray file(s)',
+    xrayItemLabel: 'X-Ray',
+    xrayDownloadBtn: 'Download',
+    xrayDownloading: 'Downloading...',
     noPdfBadge: 'No PDF available',
     downloadAlert: 'Failed to download file.'
   }
+}
+
+function normalizePhoneFolder(rawPhone) {
+  const digits = String(rawPhone || '').replace(/\D/g, '')
+  if (digits.startsWith('880') && digits.length === 13) {
+    return '0' + digits.slice(3)
+  }
+  if (digits.length === 10 && digits.startsWith('1')) {
+    return '0' + digits
+  }
+  return digits
 }
 
 function getFileMeta(entry, url = '') {
@@ -143,6 +175,48 @@ function extractExcelUrl(filesField) {
   return found[0] || ''
 }
 
+async function fetchRvgFilesByPhone(rawPhone) {
+  const folderPhone = normalizePhoneFolder(rawPhone)
+  if (!folderPhone) return []
+
+  const prefix = `${encodeURIComponent(folderPhone)}/`
+  const res = await fetch(`${R2_RVG_BASE_URL}/?list-type=2&prefix=${prefix}`)
+  if (!res.ok) {
+    throw new Error(`R2 list failed (${res.status})`)
+  }
+
+  const xmlText = await res.text()
+  const xmlDoc = new DOMParser().parseFromString(xmlText, 'text/xml')
+  const contents = Array.from(xmlDoc.getElementsByTagName('Contents'))
+
+  return contents
+    .map((node) => {
+      const key = node.getElementsByTagName('Key')[0]?.textContent || ''
+      const size = Number(node.getElementsByTagName('Size')[0]?.textContent || 0)
+      const lastModified =
+        node.getElementsByTagName('LastModified')[0]?.textContent || ''
+      const fileName = key.split('/').pop() || ''
+      const encodedKey = key
+        .split('/')
+        .map((part) => encodeURIComponent(part))
+        .join('/')
+
+      return {
+        key,
+        fileName,
+        size,
+        lastModified,
+        url: `${R2_RVG_BASE_URL}/${encodedKey}`
+      }
+    })
+    .filter(
+      (item) =>
+        item.key &&
+        !item.key.endsWith('/') &&
+        /\.(jpe?g|png|webp)$/i.test(item.fileName)
+    )
+}
+
 async function generateAndDownloadPaymentPng(excelUrl, item) {
   const response = await fetch(excelUrl)
   if (!response.ok) {
@@ -155,7 +229,6 @@ async function generateAndDownloadPaymentPng(excelUrl, item) {
   let totalBill = ''
   let payments = []
 
-  // Sheet 1 (index 0) বাদ দিয়ে শেষের দিকের (লেটেস্ট) শিট থেকে শুরু করে Sheet 2 পর্যন্ত খোঁজা
   const sheetIndicesToCheck = []
   for (let i = workbook.SheetNames.length - 1; i >= 1; i--) {
     sheetIndicesToCheck.push(i)
@@ -176,7 +249,6 @@ async function generateAndDownloadPaymentPng(excelUrl, item) {
       totalBill = String(rawRows[1][1]).trim()
     }
 
-    // 5 নম্বর সারি (index 4) থেকে নিচে A (col 0), C (col 2), D (col 3) কলাম নেওয়া
     const candidateRows = rawRows
       .slice(4)
       .map((row) => ({
@@ -235,11 +307,9 @@ async function generateAndDownloadPaymentPng(excelUrl, item) {
     ctx.closePath()
   }
 
-  // পেজের মেইন ব্যাকগ্রাউন্ড (#F7F5F0)
   ctx.fillStyle = '#F7F5F0'
   ctx.fillRect(0, 0, width, height)
 
-  // মূল কার্ড সারফেস (#FCFBF9) + বর্ডার (#E6DFD5)
   drawRoundRect(cardX, cardY, cardWidth, cardHeight, 24)
   ctx.fillStyle = '#FCFBF9'
   ctx.fill()
@@ -247,14 +317,12 @@ async function generateAndDownloadPaymentPng(excelUrl, item) {
   ctx.strokeStyle = '#E6DFD5'
   ctx.stroke()
 
-  // উপরের গোল্ড অ্যাকসেন্ট স্ট্রিপ (#A68A64)
   ctx.save()
   drawRoundRect(cardX, cardY, cardWidth, 6, 24)
   ctx.fillStyle = '#A68A64'
   ctx.fill()
   ctx.restore()
 
-  // হেডার ও পেশেন্ট তথ্য
   const contentX = cardX + 28
   const contentWidth = cardWidth - 56
 
@@ -284,7 +352,6 @@ async function generateAndDownloadPaymentPng(excelUrl, item) {
     ctx.fillText(`Total Treatment Bill: ${totalBill} Tk`, contentX, cardY + 118)
   }
 
-  // টেবিল হেডার ব্যাজ
   const tableHeaderY = cardY + headerSectionHeight
   drawRoundRect(contentX, tableHeaderY, contentWidth, 38, 12)
   ctx.fillStyle = '#F7F5F0'
@@ -304,7 +371,6 @@ async function generateAndDownloadPaymentPng(excelUrl, item) {
   ctx.fillText('Paid Amount (Tk)', colPaidX, tableHeaderY + textCenterOffset)
   ctx.fillText('Due / Remaining (Tk)', colDueX, tableHeaderY + textCenterOffset)
 
-  // পেমেন্ট সারিগুলো রেন্ডার করা
   const rowsStartY = tableHeaderY + tableHeaderHeight
   ctx.font = "15px 'Times New Roman', sans-serif"
 
@@ -345,7 +411,6 @@ async function generateAndDownloadPaymentPng(excelUrl, item) {
     ctx.font = "15px 'Times New Roman', sans-serif"
   })
 
-  // নিচের ফুটার নোট
   const footerY = rowsStartY + safeRows.length * rowHeight + 24
   ctx.fillStyle = '#5C5852'
   ctx.font = "12px 'Times New Roman', sans-serif"
@@ -355,7 +420,6 @@ async function generateAndDownloadPaymentPng(excelUrl, item) {
     footerY
   )
 
-  // মেমরিতে PNG Blob তৈরি করে সাথে সাথে ডাউনলোড ও ক্লিনআপ
   await new Promise((resolve) => {
     canvas.toBlob((blob) => {
       if (blob) {
@@ -385,12 +449,21 @@ export default function PrescriptionLookupPage() {
   const [errorMsg, setErrorMsg] = useState('')
   const [generatingId, setGeneratingId] = useState(null)
 
+  // প্রতিটি কার্ডের এক্স-রে প্যানেল ও ফাইল স্টেট
+  const [openXrayKeys, setOpenXrayKeys] = useState({})
+  const [xrayByKey, setXrayByKey] = useState({})
+  const [xrayLoadingKey, setXrayLoadingKey] = useState(null)
+  const [xrayErrorByKey, setXrayErrorByKey] = useState({})
+  const [downloadingXrayKey, setDownloadingXrayKey] = useState(null)
+
   const t = TEXT[lang]
 
   const handleSearch = async (e) => {
     e.preventDefault()
     setErrorMsg('')
     setSearched(true)
+    setOpenXrayKeys({})
+    setXrayErrorByKey({})
 
     const cleanPhone = phone.replace(/\D/g, '').trim()
     if (cleanPhone.length < 10) {
@@ -462,10 +535,57 @@ export default function PrescriptionLookupPage() {
     }
   }
 
+  const handleToggleXrayPanel = async (item, rowKey) => {
+    const isCurrentlyOpen = !!openXrayKeys[rowKey]
+    if (isCurrentlyOpen) {
+      setOpenXrayKeys((prev) => ({ ...prev, [rowKey]: false }))
+      return
+    }
+
+    setOpenXrayKeys((prev) => ({ ...prev, [rowKey]: true }))
+    setXrayErrorByKey((prev) => ({ ...prev, [rowKey]: '' }))
+
+    if (xrayByKey[rowKey]) return
+
+    setXrayLoadingKey(rowKey)
+    try {
+      const files = await fetchRvgFilesByPhone(item.phone || phone)
+      setXrayByKey((prev) => ({ ...prev, [rowKey]: files }))
+    } catch (err) {
+      console.error('RVG fetch error:', err)
+      setXrayErrorByKey((prev) => ({ ...prev, [rowKey]: t.xrayError }))
+    } finally {
+      setXrayLoadingKey(null)
+    }
+  }
+
+  const handleDownloadSingleXray = async (xrayFile, item, itemKey) => {
+    setDownloadingXrayKey(itemKey)
+    try {
+      const res = await fetch(xrayFile.url)
+      if (!res.ok) throw new Error('Failed to fetch X-ray image')
+      const blob = await res.blob()
+      const objectUrl = window.URL.createObjectURL(blob)
+      const a = document.createElement('a')
+      a.href = objectUrl
+      a.download =
+        xrayFile.fileName || `RVG_${normalizePhoneFolder(item.phone || phone)}.jpg`
+      document.body.appendChild(a)
+      a.click()
+      a.remove()
+      setTimeout(() => window.URL.revokeObjectURL(objectUrl), 1000)
+    } catch (err) {
+      console.error('X-ray download error:', err)
+      window.open(xrayFile.url, '_blank', 'noopener,noreferrer')
+    } finally {
+      setDownloadingXrayKey(null)
+    }
+  }
+
   return (
     <main className="min-h-screen bg-[#F7F5F0] text-[#2C2A29] px-4 py-8 sm:py-12 md:py-16">
       <div className="max-w-2xl mx-auto space-y-5 sm:space-y-6">
-        {/* টপ বার: হোম লিংক + পোর্টাল লেবেল + বাংলা/ইংলিশ টগল বাটন */}
+        {/* টপ বার */}
         <div className="flex flex-wrap items-center justify-between gap-2.5 sm:gap-3">
           <a
             href="/"
@@ -507,7 +627,9 @@ export default function PrescriptionLookupPage() {
             <input
               type="tel"
               value={phone}
-              onChange={(e) => setPhone(e.target.value.replace(/\D/g, '').slice(0, 11))}
+              onChange={(e) =>
+                setPhone(e.target.value.replace(/\D/g, '').slice(0, 11))
+              }
               placeholder={t.phonePlaceholder}
               maxLength="11"
               required
@@ -538,75 +660,182 @@ export default function PrescriptionLookupPage() {
                 records.map((item, idx) => {
                   const pdfUrls = extractPdfUrls(item.files)
                   const excelUrl = extractExcelUrl(item.files)
-                  const rowKey = item.id || idx
+                  const rowKey = item.id ?? idx
+                  const isXrayOpen = !!openXrayKeys[rowKey]
+                  const isXrayLoading = xrayLoadingKey === rowKey
+                  const xrayError = xrayErrorByKey[rowKey] || ''
+                  const xrayFiles = xrayByKey[rowKey] || []
 
                   return (
                     <div
                       key={rowKey}
-                      className="p-4 rounded-2xl bg-[#F7F5F0] border border-[#E6DFD5] flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                      className="p-4 rounded-2xl bg-[#F7F5F0] border border-[#E6DFD5] space-y-3"
                     >
-                      <div className="space-y-0.5">
-                        <p className="text-sm font-bold text-[#2C2A29]">
-                          {item.name || t.defaultPatientName}
-                        </p>
-                        <p className="text-xs text-[#5C5852]">
-                          {t.mobileLabel}: {item.phone}
-                          {item.created_at
-                            ? ` • ${t.dateLabel}: ${new Date(item.created_at).toLocaleDateString(
-                                lang === 'bn' ? 'bn-BD' : 'en-US'
-                              )}`
-                            : ''}
-                        </p>
-                        {item.description && (
-                          <p className="text-xs text-[#5C5852] pt-0.5">
-                            {item.description}
+                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div className="space-y-0.5">
+                          <p className="text-sm font-bold text-[#2C2A29]">
+                            {item.name || t.defaultPatientName}
                           </p>
-                        )}
-                      </div>
+                          <p className="text-xs text-[#5C5852]">
+                            {t.mobileLabel}: {item.phone}
+                            {item.created_at
+                              ? ` • ${t.dateLabel}: ${new Date(
+                                  item.created_at
+                                ).toLocaleDateString(
+                                  lang === 'bn' ? 'bn-BD' : 'en-US'
+                                )}`
+                              : ''}
+                          </p>
+                          {item.description && (
+                            <p className="text-xs text-[#5C5852] pt-0.5">
+                              {item.description}
+                            </p>
+                          )}
+                        </div>
 
-                      <div className="flex flex-wrap items-center gap-2 shrink-0">
-                        {pdfUrls.length > 0 ? (
-                          pdfUrls.map((url, fIdx) => (
+                        <div className="flex flex-wrap items-center gap-2 shrink-0">
+                          {pdfUrls.length > 0 ? (
+                            pdfUrls.map((url, fIdx) => (
+                              <button
+                                key={fIdx}
+                                type="button"
+                                onClick={() =>
+                                  handleDownloadPdfAndSummary(
+                                    url,
+                                    excelUrl,
+                                    item,
+                                    fIdx
+                                  )
+                                }
+                                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-[#2C2A29] text-[#F7F5F0] hover:bg-[#A68A64] text-xs font-semibold transition-colors cursor-pointer"
+                              >
+                                <span>📄</span>
+                                <span>
+                                  {pdfUrls.length > 1
+                                    ? `${t.downloadMultiPrefix} ${fIdx + 1} ${t.downloadMultiSuffix}`.trim()
+                                    : t.downloadSingle}
+                                </span>
+                              </button>
+                            ))
+                          ) : (
+                            <span className="text-xs text-[#5C5852] px-3 py-1.5 rounded-full bg-[#FCFBF9] border border-[#E6DFD5]">
+                              {t.noPdfBadge}
+                            </span>
+                          )}
+
+                          {excelUrl && (
                             <button
-                              key={fIdx}
                               type="button"
+                              disabled={generatingId === rowKey}
                               onClick={() =>
-                                handleDownloadPdfAndSummary(url, excelUrl, item, fIdx)
+                                handleDownloadPaymentOnly(excelUrl, item, rowKey)
                               }
-                              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-[#2C2A29] text-[#F7F5F0] hover:bg-[#A68A64] text-xs font-semibold transition-colors cursor-pointer"
+                              className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full border border-[#A68A64] bg-[#FCFBF9] text-[#2C2A29] hover:bg-[#A68A64] hover:text-[#F7F5F0] text-xs font-semibold transition-colors cursor-pointer"
                             >
-                              <span>📄</span>
+                              <span>🧾</span>
                               <span>
-                                {pdfUrls.length > 1
-                                  ? `${t.downloadMultiPrefix} ${fIdx + 1} ${t.downloadMultiSuffix}`.trim()
-                                  : t.downloadSingle}
+                                {generatingId === rowKey
+                                  ? t.generatingPayment
+                                  : t.downloadPaymentBtn}
                               </span>
                             </button>
-                          ))
-                        ) : (
-                          <span className="text-xs text-[#5C5852] px-3 py-1.5 rounded-full bg-[#FCFBF9] border border-[#E6DFD5]">
-                            {t.noPdfBadge}
-                          </span>
-                        )}
+                          )}
 
-                        {excelUrl && (
+                          {/* প্রেসক্রিপশন ও পেমেন্ট স্লিপের পাশেই এক্স-রে ডাউনলোড বাটন */}
                           <button
                             type="button"
-                            disabled={generatingId === rowKey}
-                            onClick={() =>
-                              handleDownloadPaymentOnly(excelUrl, item, rowKey)
-                            }
-                            className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full border border-[#A68A64] bg-[#FCFBF9] text-[#2C2A29] hover:bg-[#A68A64] hover:text-[#F7F5F0] text-xs font-semibold transition-colors cursor-pointer"
+                            onClick={() => handleToggleXrayPanel(item, rowKey)}
+                            className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full border border-[#2C2A29] bg-[#FCFBF9] text-[#2C2A29] hover:bg-[#2C2A29] hover:text-[#F7F5F0] text-xs font-semibold transition-colors cursor-pointer"
                           >
-                            <span>🧾</span>
-                            <span>
-                              {generatingId === rowKey
-                                ? t.generatingPayment
-                                : t.downloadPaymentBtn}
-                            </span>
+                            <span>🦷</span>
+                            <span>{isXrayOpen ? t.xrayHideBtn : t.xrayBtn}</span>
                           </button>
-                        )}
+                        </div>
                       </div>
+
+                      {/* বাটনে ক্লিক করলে রোগীর সব এক্স-রে (RVG) এখানে ভেসে উঠবে */}
+                      {isXrayOpen && (
+                        <div className="pt-3 border-t border-[#E6DFD5] space-y-3">
+                          {isXrayLoading ? (
+                            <p className="text-xs text-[#5C5852]">
+                              {t.xrayLoading}
+                            </p>
+                          ) : xrayError ? (
+                            <p className="text-xs text-rose-700 font-medium">
+                              {xrayError}
+                            </p>
+                          ) : xrayFiles.length === 0 ? (
+                            <p className="text-xs text-[#5C5852]">
+                              {t.xrayEmpty}
+                            </p>
+                          ) : (
+                            <>
+                              <p className="text-xs font-semibold text-[#5C5852]">
+                                {`${t.xrayFoundPrefix} ${xrayFiles.length} ${t.xrayFoundSuffix}`}
+                              </p>
+                              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                {xrayFiles.map((xrayFile, xIdx) => {
+                                  const itemKey = `${rowKey}_${xrayFile.key || xIdx}`
+                                  const kbSize = Math.max(
+                                    1,
+                                    Math.round((xrayFile.size || 0) / 1024)
+                                  )
+                                  const isDownloadingThis =
+                                    downloadingXrayKey === itemKey
+
+                                  return (
+                                    <div
+                                      key={itemKey}
+                                      className="p-3 rounded-2xl bg-[#FCFBF9] border border-[#E6DFD5] flex flex-col justify-between gap-2.5"
+                                    >
+                                      <div className="w-full h-36 rounded-xl bg-[#1E1D1B] overflow-hidden flex items-center justify-center border border-[#DFD6C7]">
+                                        <img
+                                          src={xrayFile.url}
+                                          alt={xrayFile.fileName}
+                                          loading="lazy"
+                                          className="max-w-full max-h-full object-contain"
+                                        />
+                                      </div>
+
+                                      <div className="space-y-0.5">
+                                        <p className="text-xs font-bold text-[#2C2A29]">
+                                          {`${t.xrayItemLabel} #${xIdx + 1}`}{' '}
+                                          <span className="font-normal text-[#5C5852]">
+                                            ({kbSize} KB)
+                                          </span>
+                                        </p>
+                                        <p className="text-[11px] text-[#5C5852] break-all">
+                                          {xrayFile.fileName}
+                                        </p>
+                                      </div>
+
+                                      <button
+                                        type="button"
+                                        disabled={isDownloadingThis}
+                                        onClick={() =>
+                                          handleDownloadSingleXray(
+                                            xrayFile,
+                                            item,
+                                            itemKey
+                                          )
+                                        }
+                                        className="w-full inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#2C2A29] text-[#F7F5F0] hover:bg-[#A68A64] text-xs font-semibold transition-colors cursor-pointer"
+                                      >
+                                        <span>⬇️</span>
+                                        <span>
+                                          {isDownloadingThis
+                                            ? t.xrayDownloading
+                                            : t.xrayDownloadBtn}
+                                        </span>
+                                      </button>
+                                    </div>
+                                  )
+                                })}
+                              </div>
+                            </>
+                          )}
+                        </div>
+                      )}
                     </div>
                   )
                 })
