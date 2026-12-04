@@ -6,7 +6,6 @@ import * as XLSX from 'xlsx'
 
 const supabaseUrl = 'https://ejdewrkkadndjlspmhyj.supabase.co'
 const supabaseAnonKey = 'sb_publishable_mcnw0osdruKLepukigC4Zw_JwEojZh7'
-const R2_RVG_BASE_URL = 'https://rvg.drsakib.com'
 
 const supabase = createClient(supabaseUrl, supabaseAnonKey)
 
@@ -179,42 +178,14 @@ async function fetchRvgFilesByPhone(rawPhone) {
   const folderPhone = normalizePhoneFolder(rawPhone)
   if (!folderPhone) return []
 
-  const prefix = `${encodeURIComponent(folderPhone)}/`
-  const res = await fetch(`${R2_RVG_BASE_URL}/?list-type=2&prefix=${prefix}`)
+  const res = await fetch(`/api/rvg?phone=${encodeURIComponent(folderPhone)}`, {
+    cache: 'no-store'
+  })
   if (!res.ok) {
-    throw new Error(`R2 list failed (${res.status})`)
+    throw new Error(`RVG API failed (${res.status})`)
   }
-
-  const xmlText = await res.text()
-  const xmlDoc = new DOMParser().parseFromString(xmlText, 'text/xml')
-  const contents = Array.from(xmlDoc.getElementsByTagName('Contents'))
-
-  return contents
-    .map((node) => {
-      const key = node.getElementsByTagName('Key')[0]?.textContent || ''
-      const size = Number(node.getElementsByTagName('Size')[0]?.textContent || 0)
-      const lastModified =
-        node.getElementsByTagName('LastModified')[0]?.textContent || ''
-      const fileName = key.split('/').pop() || ''
-      const encodedKey = key
-        .split('/')
-        .map((part) => encodeURIComponent(part))
-        .join('/')
-
-      return {
-        key,
-        fileName,
-        size,
-        lastModified,
-        url: `${R2_RVG_BASE_URL}/${encodedKey}`
-      }
-    })
-    .filter(
-      (item) =>
-        item.key &&
-        !item.key.endsWith('/') &&
-        /\.(jpe?g|png|webp)$/i.test(item.fileName)
-    )
+  const data = await res.json()
+  return Array.isArray(data.files) ? data.files : []
 }
 
 async function generateAndDownloadPaymentPng(excelUrl, item) {
