@@ -17,7 +17,7 @@ const TEXT = {
     toggleBtn: 'English',
     title: 'প্রেসক্রিপশন ডাউনলোড (PDF)',
     subtitle:
-      'আপনার চিকিৎসা সংক্রান্ত প্রেসক্রিপশন PDF ও পেমেন্ট সামারি পেতে চেম্বারে রেজিস্ট্রিকৃত মোবাইল নম্বর দিয়ে সার্চ করুন।',
+      'আপনার চিকিৎসা সংক্রান্ত প্রেসক্রিপশন PDF ও পেমেন্ট রিসিপ্ট পেতে চেম্বারে রেজিস্ট্রিকৃত মোবাইল নম্বর দিয়ে সার্চ করুন।',
     phonePlaceholder: 'মোবাইল নম্বর লিখুন (যেমন: 017XXXXXXXX)',
     searchBtn: 'প্রেসক্রিপশন খুঁজুন',
     searching: 'খোঁজা হচ্ছে...',
@@ -28,12 +28,12 @@ const TEXT = {
     defaultPatientName: 'রোগীর প্রেসক্রিপশন',
     mobileLabel: 'মোবাইল',
     dateLabel: 'তারিখ',
-    downloadSingle: 'PDF ডাউনলোড',
-    downloadMultiPrefix: 'PDF',
+    downloadSingle: 'প্রেসক্রিপশন ও এক্স-রে ডাউনলোড',
+    downloadMultiPrefix: 'প্রেসক্রিপশন ও এক্স-রে',
     downloadMultiSuffix: 'ডাউনলোড',
-    downloadPaymentBtn: 'পেমেন্ট সামারি (PNG)',
+    downloadPaymentBtn: 'পেমেন্ট রিসিপ্ট',
     generatingPayment: 'তৈরি হচ্ছে...',
-    xrayBtn: 'এক্স-রে ডাউনলোড',
+    xrayBtn: 'এক্স-রে দেখুন',
     xrayHideBtn: 'এক্স-রে লুকান',
     xrayLoading: 'এক্স-রে (RVG) ফাইল খোঁজা হচ্ছে...',
     xrayEmpty: 'এই মোবাইল নম্বরের কোনো এক্স-রে (RVG) ফাইল পাওয়া যায়নি।',
@@ -52,7 +52,7 @@ const TEXT = {
     toggleBtn: 'বাংলা',
     title: 'Download Prescription (PDF)',
     subtitle:
-      'Search with the mobile number registered at the chamber to download your prescription PDF and payment summary.',
+      'Search with the mobile number registered at the chamber to download your prescription PDF and payment receipt.',
     phonePlaceholder: 'Enter mobile number (e.g. 017XXXXXXXX)',
     searchBtn: 'Find Prescription',
     searching: 'Searching...',
@@ -63,12 +63,12 @@ const TEXT = {
     defaultPatientName: 'Patient Prescription',
     mobileLabel: 'Mobile',
     dateLabel: 'Date',
-    downloadSingle: 'Download PDF',
-    downloadMultiPrefix: 'Download PDF',
+    downloadSingle: 'Download Prescription & X-Ray',
+    downloadMultiPrefix: 'Download Prescription & X-Ray',
     downloadMultiSuffix: '',
-    downloadPaymentBtn: 'Payment Summary (PNG)',
+    downloadPaymentBtn: 'Payment Receipt',
     generatingPayment: 'Generating...',
-    xrayBtn: 'Download X-Ray',
+    xrayBtn: 'View X-Ray',
     xrayHideBtn: 'Hide X-Ray',
     xrayLoading: 'Loading X-ray (RVG) files...',
     xrayEmpty: 'No X-ray (RVG) files found for this mobile number.',
@@ -333,7 +333,7 @@ async function generateAndDownloadPaymentPng(excelUrl, item) {
   ctx.fillStyle = '#2C2A29'
   ctx.font = "bold 22px 'Times New Roman', sans-serif"
   ctx.fillText(
-    'Dr. Asir Mosaddeque Sakib — Payment Summary',
+    'Dr. Asir Mosaddeque Sakib — Payment Receipt',
     contentX,
     cardY + 62
   )
@@ -415,7 +415,7 @@ async function generateAndDownloadPaymentPng(excelUrl, item) {
   ctx.fillStyle = '#5C5852'
   ctx.font = "12px 'Times New Roman', sans-serif"
   ctx.fillText(
-    'Generated at chamber • Payment summary extracted from latest history sheet',
+    'Generated at chamber • Payment receipt extracted from latest history sheet',
     contentX,
     footerY
   )
@@ -426,7 +426,7 @@ async function generateAndDownloadPaymentPng(excelUrl, item) {
         const objectUrl = window.URL.createObjectURL(blob)
         const a = document.createElement('a')
         a.href = objectUrl
-        a.download = `Payment_Summary_${item.phone || 'patient'}.png`
+        a.download = `Payment_Receipt_${item.phone || 'patient'}.png`
         document.body.appendChild(a)
         a.click()
         a.remove()
@@ -449,7 +449,6 @@ export default function PrescriptionLookupPage() {
   const [errorMsg, setErrorMsg] = useState('')
   const [generatingId, setGeneratingId] = useState(null)
 
-  // প্রতিটি কার্ডের এক্স-রে প্যানেল ও ফাইল স্টেট
   const [openXrayKeys, setOpenXrayKeys] = useState({})
   const [xrayByKey, setXrayByKey] = useState({})
   const [xrayLoadingKey, setXrayLoadingKey] = useState(null)
@@ -518,7 +517,7 @@ export default function PrescriptionLookupPage() {
       try {
         await generateAndDownloadPaymentPng(excelUrl, item)
       } catch (err) {
-        console.error('Payment summary PNG generation error:', err)
+        console.error('Payment receipt generation error:', err)
       }
     }
   }
@@ -528,7 +527,7 @@ export default function PrescriptionLookupPage() {
     try {
       await generateAndDownloadPaymentPng(excelUrl, item)
     } catch (err) {
-      console.error('Payment summary PNG error:', err)
+      console.error('Payment receipt error:', err)
       alert(t.downloadAlert)
     } finally {
       setGeneratingId(null)
@@ -585,7 +584,6 @@ export default function PrescriptionLookupPage() {
   return (
     <main className="min-h-screen bg-[#F7F5F0] text-[#2C2A29] px-4 py-8 sm:py-12 md:py-16">
       <div className="max-w-2xl mx-auto space-y-5 sm:space-y-6">
-        {/* টপ বার */}
         <div className="flex flex-wrap items-center justify-between gap-2.5 sm:gap-3">
           <a
             href="/"
@@ -612,7 +610,6 @@ export default function PrescriptionLookupPage() {
           </div>
         </div>
 
-        {/* মূল কার্ড */}
         <div className="rounded-3xl border border-[#E6DFD5] bg-[#FCFBF9] p-5 sm:p-6 md:p-8 shadow-sm space-y-5">
           <div className="space-y-1.5">
             <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-[#2C2A29]">
@@ -741,7 +738,6 @@ export default function PrescriptionLookupPage() {
                             </button>
                           )}
 
-                          {/* প্রেসক্রিপশন ও পেমেন্ট স্লিপের পাশেই এক্স-রে ডাউনলোড বাটন */}
                           <button
                             type="button"
                             onClick={() => handleToggleXrayPanel(item, rowKey)}
@@ -753,7 +749,6 @@ export default function PrescriptionLookupPage() {
                         </div>
                       </div>
 
-                      {/* বাটনে ক্লিক করলে রোগীর সব এক্স-রে (RVG) এখানে ভেসে উঠবে */}
                       {isXrayOpen && (
                         <div className="pt-3 border-t border-[#E6DFD5] space-y-3">
                           {isXrayLoading ? (
