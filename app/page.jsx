@@ -63,6 +63,17 @@ export default function Home() {
   const fridayNoticeEn =
     'Welcome to our website. Our chamber remains completely closed on Friday. Online appointments will be available starting tomorrow, Saturday, at 7:00 AM. Thank you.'
 
+  const aboutParagraphsBn = [
+    'আমাদের ডেন্টাল ওয়েবসাইটে আপনাকে স্বাগতম!',
+    'সুস্থ দাঁত ও আত্মবিশ্বাসী হাসি আপনার সুস্বাস্থ্য ও উন্নত ব্যক্তিত্ব প্রকাশের অন্যতম সহায়ক। দাঁত ও মুখের যত্ন শরীরের অন্যান্য অঙ্গের স্বাস্থ্যের সাথে অত্যন্ত ঘনিষ্ঠভাবে সম্পর্কিত। আধুনিক গবেষণাপত্রে দেখা যাচ্ছে যে ডায়াবেটিস, হৃদরোগ এবং আলঝেইমার্স ও পারকিনসন\'স ডিজিজের মত মস্তিষ্কের কিছু জটিল রোগ দাঁতের রোগের সাথে ওতপ্রোতভাবে জড়িত। বাংলাদেশের বিশাল জনসংখ্যা, লোকজনের দাঁত সম্পর্কে কম সচেতনতা ও সর্বোপরি প্রয়োজনীয় অভিজ্ঞ ডেন্টাল সার্জনের স্বল্পতার কারণে বাংলাদেশের বিপুল সংখ্যক জনগন সঠিক দাঁতের চিকিৎসা থেকে বঞ্চিত।',
+    'অভিজ্ঞ রেজিস্টার্ড চিকিৎসকের সাহায্যে দাঁতের উন্নত চিকিৎসা তুলনামূলক কম খরচে আপনাদের দোরগোড়ায় পৌঁছে দেওয়ার জন্য চট্টগ্রামের পটিয়া উপজেলার প্রাণকেন্দ্রে ২০১৭ সালে প্রতিষ্ঠিত হয় আমাদের চেম্বার। আমাদের প্রধান কনসালটেন্ট ডাঃ আসির মোসাদ্দেক সাকিব দীর্ঘ ১০ বছরের অধিক সময় ধরে দক্ষতা, নিষ্ঠা ও নির্ভরযোগ্যতার সাথে ডেন্টাল চিকিৎসা সেবা দিয়ে আসছেন। ডাঃ সাকিব ২০১৬ সালে চট্টগ্রাম মেডিকেল কলেজ-ডেন্টাল ইউনিট থেকে সফলতার সাথে Bachelor of dental surgery (BDS) ডিগ্রী অর্জন করেন। এরপর দেশি ও আন্তর্জাতিক বিভিন্ন ট্রেনিংয়ের মাধ্যমে কসমেটিক ডেন্টিস্ট্রি, ইম্পান্টোলজি, অত্যাধুনিক রুট ক্যানাল ট্রিটমেন্ট, লেজার ডেন্টিস্ট্রি ইত্যাদি সেক্টরে বিশেষ দক্ষতা অর্জন করেন। ডাঃ সাকিব বিগত দশ বছরে প্রায় ৬০০০ এর অধিক রোগীর ডেন্টাল ট্রিটমেন্ট সফলতার সাথে সম্পন্ন করেছেন।',
+    'আন্তর্জাতিক গাইডলাইন অনুসারে সমস্ত প্রকার সার্জিক্যাল জিনিসের জীবাণুমুক্তকরণ (অটোক্লেভ বা আধুনিক স্টেরিলাইজেশন পদ্ধতি) , নিজস্ব ডিজিটাল ডেন্টাল এক্স-রে(RVG), অত্যাধুনিক পদ্ধতিতে অটোমেটিক রোটারি মেশিনের সাহায্যে নিঁখুত রুট ক্যানেল ট্রিটমেন্ট, কসমেটিক ফিলিং এর মাধ্যমে চমৎকার স্মাইল ডিজাইনিং, অত্যন্ত দক্ষভাবে সার্জিক্যাল চিকিৎসা, অত্যাধুনিক মেডিকেশন ও অবশকরণ পদ্ধতির মাধ্যমে তাৎক্ষনিক তীব্র ব্যথা নিরাময় - আমাদের অনন্য বৈশিষ্ট্য।',
+    'গুরুতর অসুস্থ বৃদ্ধ রোগী, গর্ভবতী মহিলা, ছোট শিশু ও দাঁতের চিকিৎসা সম্পর্কে ভীত রোগীদের চিকিৎসা সেবা দেওয়া খুব চ্যালেঞ্জিং। এসব চ্যালেঞ্জিং কাজ আমাদের চেম্বারে প্রতিনিয়ত দক্ষতার সাথে সম্পন্ন করা হয়।',
+    'দক্ষ এসিস্ট্যান্সি, বন্ধুসুলভ পরিবেশ, প্রতিটি রোগীকে পর্যাপ্ত সময় দেয়া, প্রতিটি চিকিৎসার পদ্ধতি ও খরচ বিশ্লেষণ করে বুঝিয়ে দেয়া, চিকিৎসার পূর্ব প্রস্তুতি ও চিকিৎসা পরবর্তী সতর্কতা ও নির্দেশনা সম্পর্কে রোগীকে সচেতন করে দেয়া, বিকল্প কোন চিকিৎসা থাকলে তা রোগীকে জানিয়ে দেয়া, ডায়াবেটিস-হৃদরোগ-লিভার-কিডনি এবং রক্তের কোন রোগ থেকে থাকলে সেগুলোর জন্য প্রয়োজনীয় পরীক্ষা-নিরীক্ষা করে চিকিৎসা শুরু করা ইত্যাদি বৈশিষ্ট্য আমাদের চেম্বারকে অনন্য করে তুলেছে।',
+    'রোগীদের জন্য এই ওয়েবসাইটে তাদের চিকিৎসার সমস্ত ডকুমেন্ট,পেমেন্ট স্লিপ ও অন্যান্য টেস্টের রিপোর্ট -সবকিছু অনলাইনে ফ্রি যেকোন সময়ে ডাউনলোড করার ব্যবস্থা রয়েছে। জরুরী ভিত্তিতে ডাক্তারের সাথে যেকোন সময় সরাসরি অনলাইনে যোগাযোগের জন্য ব্যবস্থাও রয়েছে ওয়েবসাইটে।',
+    'আপনি ও আপনার পরিবারের দাঁত ও মুখের সুরক্ষায় আজই আমাদের এপয়েন্টমেন্ট নিন। ব্যথামুক্ত সুস্থ সাবলীল হাসি নিয়ে বাড়ি ফিরুন!'
+  ]
+
   const fetchBookingsCount = async () => {
     try {
       const { data, error } = await supabase
@@ -362,11 +373,10 @@ export default function Home() {
       doctorInfo: 'বিডিএস (চট্টগ্রাম মেডিকেল কলেজ)\nবিএমডিসি রেজি. ৮২৬৩',
       addressText: 'আলম মেডিকেল হল, পটিয়া কলেজ সংলগ্ন আনোয়ারা বিকল্প সড়ক, বাস স্টেশন, পটিয়া, চট্টগ্রাম।',
       bookingMainBtn: 'অ্যাপয়েন্টমেন্ট বুক করুন',
-      prescriptionBtn: 'প্রেসক্রিপশন ডাউনলোড',
+      prescriptionBtn: 'প্রেশক্রিপশন ও এক্স-রে ডাউনলোড',
       learnMoreBtn: 'বিস্তারিত জানুন',
       aboutHeading: 'আমাদের সম্পর্কে',
-      aboutDesc:
-        'ডাঃ আসির মোসাদ্দেক সাকিব ডেন্টাল কেয়ারে আপনাকে স্বাগতম। আমরা আধুনিক প্রযুক্তির সাহায্যে রোগীদের সর্বাধুনিক ও নিরাপদ ডেন্টাল সেবা প্রদান করে থাকি। আমাদের চেম্বারে রুট ক্যানাল ট্রিটমেন্ট, জিরকনিয়া ও মেটাল-সিরামিক ক্রাউন, স্কেলিং, দাঁত তোলা এবং কসমেটিক ডেন্টিস্ট্রির আধুনিক চিকিৎসা নিশ্চিত করা হয়।',
+      aboutParagraphs: aboutParagraphsBn,
       bookingTitle: 'অনলাইন অ্যাপয়েন্টমেন্ট বুকিং',
       bookingSub: 'শনিবার থেকে বৃহস্পতিবার (বিকাল ৪:৩০ টা - রাত ৯:৩০ টা)',
       patientName: 'রোগীর নাম *',
@@ -416,11 +426,10 @@ export default function Home() {
       doctorInfo: 'BDS (Chittagong Medical College)\nBMDC reg. 8263',
       addressText: 'Alam Medical Hall, Beside Patiya Govt. College, Anwara Bypass Road, Bus Station, Patiya, Chattogram.',
       bookingMainBtn: 'Book an Appointment',
-      prescriptionBtn: 'Download Prescription',
+      prescriptionBtn: 'Download Prescription & X-Ray',
       learnMoreBtn: 'Learn More',
       aboutHeading: 'About Us',
-      aboutDesc:
-        'Welcome to Dr. Asir Mosaddeque Sakib Dental Care. We provide advanced and safe dental services using modern technology. Our chamber ensures state-of-the-art treatments including Root Canal Therapy, Zirconia & PFM Crowns, Scaling, Extractions, and Cosmetic Dentistry.',
+      aboutParagraphs: aboutParagraphsBn,
       bookingTitle: 'Online Appointment Booking',
       bookingSub: 'Saturday to Thursday (4:30 PM - 9:30 PM)',
       patientName: 'Patient Name *',
@@ -1032,7 +1041,7 @@ export default function Home() {
               {t[lang].heroSub}
             </p>
 
-            {/* অ্যাপয়েন্টমেন্ট বুক করুন + ঠিক নিচে অ্যাডজাস্টেবল প্রেসক্রিপশন ডাউনলোড বাটন */}
+            {/* অ্যাপয়েন্টমেন্ট বুক করুন + ঠিক নিচে অ্যাডজাস্টেবল প্রেসক্রিপশন ও এক্স-রে ডাউনলোড বাটন */}
             <div className="pt-1 sm:pt-2 flex flex-col items-start gap-2.5 sm:gap-3 w-full max-w-md">
               <div className="flex flex-wrap items-center gap-2.5 sm:gap-3.5 w-full">
                 <button
@@ -1080,7 +1089,7 @@ export default function Home() {
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="card-3d max-w-2xl w-full p-6 sm:p-8 md:p-10 rounded-2xl sm:rounded-3xl border border-[#E6DFD5] bg-[#FCFBF9] text-[#2C2A29] relative space-y-5 my-auto"
+            className="card-3d max-w-3xl w-full max-h-[88vh] overflow-y-auto p-6 sm:p-8 md:p-10 rounded-2xl sm:rounded-3xl border border-[#E6DFD5] bg-[#FCFBF9] text-[#2C2A29] relative space-y-5 my-auto"
           >
             <div className="flex items-start justify-between gap-3 border-b border-[#E6DFD5] pb-4">
               <div className="space-y-1">
@@ -1102,8 +1111,12 @@ export default function Home() {
               </button>
             </div>
 
-            <div className="space-y-4 text-sm sm:text-base leading-relaxed text-[#5C5852]">
-              <p>{t[lang].aboutDesc}</p>
+            <div className="space-y-3.5 text-sm sm:text-base leading-relaxed text-[#5C5852]">
+              {t[lang].aboutParagraphs.map((para, pIdx) => (
+                <p key={pIdx} className={pIdx === 0 ? 'font-bold text-[#2C2A29]' : ''}>
+                  {para}
+                </p>
+              ))}
 
               <div className="p-4 rounded-2xl bg-[#F7F5F0] border border-[#E6DFD5] space-y-1.5 text-xs sm:text-sm text-[#2C2A29]">
                 <p className="font-bold">{t[lang].title}</p>
@@ -1399,8 +1412,12 @@ export default function Home() {
           <h2 className="font-heading text-2xl md:text-4xl font-bold text-[#2C2A29]">
             {t[lang].aboutHeading}
           </h2>
-          <div className="space-y-3 text-sm md:text-base leading-relaxed text-[#5C5852]">
-            <p>{t[lang].aboutDesc}</p>
+          <div className="space-y-3.5 text-sm md:text-base leading-relaxed text-[#5C5852]">
+            {t[lang].aboutParagraphs.map((para, pIdx) => (
+              <p key={pIdx} className={pIdx === 0 ? 'font-bold text-[#2C2A29]' : ''}>
+                {para}
+              </p>
+            ))}
           </div>
         </div>
       </section>
@@ -1744,7 +1761,7 @@ export default function Home() {
                 </button>
               </li>
               <li><a href="/services" className="hover:text-[#A68A64] transition-colors duration-300">{lang === 'bn' ? 'সেবাসমূহ' : 'Services'}</a></li>
-              <li><a href="/prescriptions" className="hover:text-[#A68A64] transition-colors duration-300">{lang === 'bn' ? 'প্রেসক্রিপশন ডাউনলোড' : 'Download Prescription'}</a></li>
+              <li><a href="/prescriptions" className="hover:text-[#A68A64] transition-colors duration-300">{lang === 'bn' ? 'প্রেশক্রিপশন ও এক্স-রে ডাউনলোড' : 'Download Prescription & X-Ray'}</a></li>
               <li><a href="/gallery" className="hover:text-[#A68A64] transition-colors duration-300">{lang === 'bn' ? 'গ্যালারি' : 'Gallery'}</a></li>
             </ul>
           </div>
