@@ -1,6 +1,17 @@
 import { NextResponse } from 'next/server'
+import { S3Client, ListObjectsV2Command } from '@aws-sdk/client-s3'
 
-const R2_RVG_BASE_URL = 'https://rvg.drsakib.com'
+const PUBLIC_BASE_URL = 'https://rvg.drsakib.com'
+const BUCKET_NAME = process.env.R2_BUCKET_NAME || 'drsakib-rvg'
+
+const s3 = new S3Client({
+  region: 'auto',
+  endpoint: `https://${process.env.R2_ACCOUNT_ID}.r2.cloudflarestorage.com`,
+  credentials: {
+    accessKeyId: process.env.R2_ACCESS_KEY_ID || '',
+    secretAccessKey: process.env.R2_SECRET_ACCESS_KEY || ''
+  }
+})
 
 function normalizePhone(raw) {
   const digits = String(raw || '').replace(/\D/g, '')
@@ -14,19 +25,26 @@ export async function GET(request) {
   const phone = normalizePhone(searchParams.get('phone'))
   if (!phone) return NextResponse.json({ files: [] })
 
-  const listUrl = `${R2_RVG_BASE_URL}/?list-type=2&prefix=${encodeURIComponent(phone + '/')}`
-  const res = await fetch(listUrl, { cache: 'no-store' })
-  if (!res.ok) return NextResponse.json({ files: [], error: `R2 status ${res.status}` })
+  try {
+    const command = new ListObjectsV2Command({
+      Bucket: BUCKET_NAME,
+      Prefix: `${phone}/`
+    })
+    const response = await s3.send(command)
+    const contents = response.Contents || []
 
-  const xml = await res.text()
-  const keys = [...xml.matchAll(/<Key>([^<]+)<\/Key>/g)].map((m) => m[1])
-  const files = keys
-    .filter((k) => !k.endsWith('/') && /\.(jpe?g|png|webp)$/i.test(k))
-    .map((key) => ({
-      key,
-      fileName: key.split('/').pop(),
-      url: `${R2_RVG_BASE_URL}/${key.split('/').map(encodeURIComponent).join('/')}`
-    }))
+    const files = contents
+      .filter((item) => item.Key && !item.Key.endsWith('/') && /\.(jpe?g|png|webp)$/i.test(item.Key))
+      .map((item) => ({
+        key: item.Key,
+        fileName: item.Key.split('/').pop(),
+        size: item.Size || 0,
+        url: `${PUBLIC_BASE_URL}/${item.Key.split('/').map(encodeURIComponent).join('/')}`
+      }))
 
-  return NextResponse.json({ files })
+    return NextResponse.json({ files })
+  } catch (err) {
+    console.error('R2 ListObjectsV2 error:', err)
+    return NextResponse.json({ files: [], error: err.message }, { status: 500 })
+  }
 }
