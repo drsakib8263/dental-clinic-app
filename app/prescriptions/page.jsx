@@ -15,26 +15,26 @@ const TEXT = {
     backHome: 'হোম পেজে ফিরুন',
     portalLabel: 'ডিজিটাল প্রেসক্রিপশন পোর্টাল',
     toggleBtn: 'English',
-    title: 'প্রেসক্রিপশন ডাউনলোড (PDF)',
+    title: 'প্রেসক্রিপশন, পেমেন্ট রিসিপ্ট ও এক্স-রে',
     subtitle:
-      'আপনার চিকিৎসা সংক্রান্ত প্রেসক্রিপশন PDF ও পেমেন্ট রিসিপ্ট পেতে চেম্বারে রেজিস্ট্রিকৃত মোবাইল নম্বর দিয়ে সার্চ করুন।',
+      'আপনার চিকিৎসা সংক্রান্ত প্রেসক্রিপশন, পেমেন্ট রিসিপ্ট ও এক্স-রে পেতে চেম্বারে রেজিস্ট্রিকৃত মোবাইল নম্বর দিয়ে সার্চ করুন।',
     phonePlaceholder: 'মোবাইল নম্বর লিখুন (যেমন: 017XXXXXXXX)',
-    searchBtn: 'প্রেসক্রিপশন খুঁজুন',
+    searchBtn: 'খুঁজুন',
     searching: 'খোঁজা হচ্ছে...',
     invalidPhone: 'অনুগ্রহ করে সঠিক ১১ ডিজিটের মোবাইল নম্বর লিখুন।',
     searchErrorPrefix: 'তথ্য খুঁজতে সমস্যা হয়েছে:',
     networkError: 'নেটওয়ার্ক বা সার্ভার ত্রুটি হয়েছে।',
-    noRecords: 'এই মোবাইল নম্বরের বিপরীতে কোনো প্রেসক্রিপশন পাওয়া যায়নি।',
-    defaultPatientName: 'রোগীর প্রেসক্রিপশন',
+    noRecords: 'এই মোবাইল নম্বরের বিপরীতে কোনো রেকর্ড পাওয়া যায়নি।',
+    defaultPatientName: 'রোগীর রেকর্ড',
     mobileLabel: 'মোবাইল',
     dateLabel: 'তারিখ',
-    downloadSingle: 'প্রেসক্রিপশন ও এক্স-রে ডাউনলোড',
-    downloadMultiPrefix: 'প্রেসক্রিপশন ও এক্স-রে',
-    downloadMultiSuffix: 'ডাউনলোড',
+    downloadSingle: 'প্রেশক্রিপশন',
+    downloadMultiPrefix: 'প্রেশক্রিপশন',
+    downloadMultiSuffix: '',
     downloadPaymentBtn: 'পেমেন্ট রিসিপ্ট',
     generatingPayment: 'তৈরি হচ্ছে...',
-    xrayBtn: 'এক্স-রে দেখুন',
-    xrayHideBtn: 'এক্স-রে লুকান',
+    xrayBtn: 'এক্স-রে',
+    xrayHideBtn: 'এক্স-রে',
     xrayLoading: 'এক্স-রে (RVG) ফাইল খোঁজা হচ্ছে...',
     xrayEmpty: 'এই মোবাইল নম্বরের কোনো এক্স-রে (RVG) ফাইল পাওয়া যায়নি।',
     xrayError: 'এক্স-রে লিস্ট লোড করতে সমস্যা হয়েছে।',
@@ -50,26 +50,26 @@ const TEXT = {
     backHome: 'Back to Home',
     portalLabel: 'Digital Prescription Portal',
     toggleBtn: 'বাংলা',
-    title: 'Download Prescription (PDF)',
+    title: 'Prescription, Payment Receipt & X-Ray',
     subtitle:
-      'Search with the mobile number registered at the chamber to download your prescription PDF and payment receipt.',
+      'Search with the mobile number registered at the chamber to access your prescription, payment receipt, and X-ray.',
     phonePlaceholder: 'Enter mobile number (e.g. 017XXXXXXXX)',
-    searchBtn: 'Find Prescription',
+    searchBtn: 'Search',
     searching: 'Searching...',
     invalidPhone: 'Please enter a valid 11-digit mobile number.',
     searchErrorPrefix: 'Failed to fetch records:',
     networkError: 'Network or server error occurred.',
-    noRecords: 'No prescription records found for this mobile number.',
-    defaultPatientName: 'Patient Prescription',
+    noRecords: 'No records found for this mobile number.',
+    defaultPatientName: 'Patient Record',
     mobileLabel: 'Mobile',
     dateLabel: 'Date',
-    downloadSingle: 'Download Prescription & X-Ray',
-    downloadMultiPrefix: 'Download Prescription & X-Ray',
+    downloadSingle: 'Prescription',
+    downloadMultiPrefix: 'Prescription',
     downloadMultiSuffix: '',
     downloadPaymentBtn: 'Payment Receipt',
     generatingPayment: 'Generating...',
-    xrayBtn: 'View X-Ray',
-    xrayHideBtn: 'Hide X-Ray',
+    xrayBtn: 'X-Ray',
+    xrayHideBtn: 'X-Ray',
     xrayLoading: 'Loading X-ray (RVG) files...',
     xrayEmpty: 'No X-ray (RVG) files found for this mobile number.',
     xrayError: 'Failed to load X-ray list.',
@@ -496,7 +496,7 @@ export default function PrescriptionLookupPage() {
     }
   }
 
-  const handleDownloadPdfAndSummary = async (url, excelUrl, item, fileIndex = 0) => {
+  const handleDownloadPdfOnly = async (url, item, fileIndex = 0) => {
     try {
       const response = await fetch(url)
       const blob = await response.blob()
@@ -511,14 +511,6 @@ export default function PrescriptionLookupPage() {
     } catch (err) {
       console.error('PDF download error:', err)
       window.open(url, '_blank', 'noopener,noreferrer')
-    }
-
-    if (excelUrl) {
-      try {
-        await generateAndDownloadPaymentPng(excelUrl, item)
-      } catch (err) {
-        console.error('Payment receipt generation error:', err)
-      }
     }
   }
 
@@ -697,12 +689,7 @@ export default function PrescriptionLookupPage() {
                                 key={fIdx}
                                 type="button"
                                 onClick={() =>
-                                  handleDownloadPdfAndSummary(
-                                    url,
-                                    excelUrl,
-                                    item,
-                                    fIdx
-                                  )
+                                  handleDownloadPdfOnly(url, item, fIdx)
                                 }
                                 className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-[#2C2A29] text-[#F7F5F0] hover:bg-[#A68A64] text-xs font-semibold transition-colors cursor-pointer"
                               >
