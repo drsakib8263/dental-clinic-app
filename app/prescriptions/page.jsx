@@ -444,6 +444,8 @@ export default function PrescriptionLookupPage() {
   const [lang, setLang] = useState('bn')
   const [phone, setPhone] = useState('')
   const [records, setRecords] = useState([])
+  const [standaloneXrays, setStandaloneXrays] = useState([])
+  const [standaloneXrayLoading, setStandaloneXrayLoading] = useState(false)
   const [loading, setLoading] = useState(false)
   const [searched, setSearched] = useState(false)
   const [errorMsg, setErrorMsg] = useState('')
@@ -468,6 +470,7 @@ export default function PrescriptionLookupPage() {
     if (cleanPhone.length < 10) {
       setErrorMsg(t.invalidPhone)
       setRecords([])
+      setStandaloneXrays([])
       return
     }
 
@@ -484,13 +487,30 @@ export default function PrescriptionLookupPage() {
         console.error('Supabase search error:', error)
         setErrorMsg(`${t.searchErrorPrefix} ${error.message}`)
         setRecords([])
+        setStandaloneXrays([])
       } else {
-        setRecords(data || [])
+        const rows = data || []
+        setRecords(rows)
+        if (rows.length === 0) {
+          setStandaloneXrayLoading(true)
+          try {
+            const rvgFiles = await fetchRvgFilesByPhone(cleanPhone)
+            setStandaloneXrays(rvgFiles)
+          } catch (rvgErr) {
+            console.error('Standalone RVG fetch error:', rvgErr)
+            setStandaloneXrays([])
+          } finally {
+            setStandaloneXrayLoading(false)
+          }
+        } else {
+          setStandaloneXrays([])
+        }
       }
     } catch (err) {
       console.error('Error:', err)
       setErrorMsg(t.networkError)
       setRecords([])
+      setStandaloneXrays([])
     } finally {
       setLoading(false)
     }
@@ -642,9 +662,82 @@ export default function PrescriptionLookupPage() {
           {searched && !loading && !errorMsg && (
             <div className="pt-2 space-y-3">
               {records.length === 0 ? (
-                <div className="p-5 rounded-2xl bg-[#F7F5F0] border border-[#E6DFD5] text-center text-xs sm:text-sm text-[#5C5852]">
-                  {t.noRecords}
-                </div>
+                standaloneXrayLoading ? (
+                  <div className="p-5 rounded-2xl bg-[#F7F5F0] border border-[#E6DFD5] text-center text-xs sm:text-sm text-[#5C5852]">
+                    {t.xrayLoading}
+                  </div>
+                ) : standaloneXrays.length > 0 ? (
+                  <div className="p-4 rounded-2xl bg-[#F7F5F0] border border-[#E6DFD5] space-y-3">
+                    <div className="space-y-0.5">
+                      <p className="text-sm font-bold text-[#2C2A29]">
+                        {t.defaultPatientName}
+                      </p>
+                      <p className="text-xs text-[#5C5852]">
+                        {t.mobileLabel}: {normalizePhoneFolder(phone)} • {t.xrayFoundPrefix}{' '}
+                        {standaloneXrays.length} {t.xrayFoundSuffix}
+                      </p>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-[#E6DFD5]">
+                      {standaloneXrays.map((xrayFile, xIdx) => {
+                        const itemKey = `standalone_${xrayFile.key || xIdx}`
+                        const kbSize = Math.max(
+                          1,
+                          Math.round((xrayFile.size || 0) / 1024)
+                        )
+                        const isDownloadingThis = downloadingXrayKey === itemKey
+
+                        return (
+                          <div
+                            key={itemKey}
+                            className="p-3 rounded-2xl bg-[#FCFBF9] border border-[#E6DFD5] flex flex-col justify-between gap-2.5"
+                          >
+                            <div className="w-full h-36 rounded-xl bg-[#1E1D1B] overflow-hidden flex items-center justify-center border border-[#DFD6C7]">
+                              <img
+                                src={xrayFile.url}
+                                alt={xrayFile.fileName}
+                                loading="lazy"
+                                className="max-w-full max-h-full object-contain"
+                              />
+                            </div>
+
+                            <div className="space-y-0.5">
+                              <p className="text-xs font-bold text-[#2C2A29]">
+                                {`${t.xrayItemLabel} #${xIdx + 1}`}{' '}
+                                <span className="font-normal text-[#5C5852]">
+                                  ({kbSize} KB)
+                                </span>
+                              </p>
+                              <p className="text-[11px] text-[#5C5852] break-all">
+                                {xrayFile.fileName}
+                              </p>
+                            </div>
+
+                            <button
+                              type="button"
+                              disabled={isDownloadingThis}
+                              onClick={() =>
+                                handleDownloadSingleXray(xrayFile, { phone }, itemKey)
+                              }
+                              className="w-full inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#2C2A29] text-[#F7F5F0] hover:bg-[#A68A64] text-xs font-semibold transition-colors cursor-pointer"
+                            >
+                              <span>⬇️</span>
+                              <span>
+                                {isDownloadingThis
+                                  ? t.xrayDownloading
+                                  : t.xrayDownloadBtn}
+                              </span>
+                            </button>
+                          </div>
+                        )
+                      })}
+                    </div>
+                  </div>
+                ) : (
+                  <div className="p-5 rounded-2xl bg-[#F7F5F0] border border-[#E6DFD5] text-center text-xs sm:text-sm text-[#5C5852]">
+                    {t.noRecords}
+                  </div>
+                )
               ) : (
                 records.map((item, idx) => {
                   const pdfUrls = extractPdfUrls(item.files)
