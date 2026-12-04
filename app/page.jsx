@@ -74,6 +74,17 @@ export default function Home() {
     'আপনি ও আপনার পরিবারের দাঁত ও মুখের সুরক্ষায় আজই আমাদের এপয়েন্টমেন্ট নিন। ব্যথামুক্ত সুস্থ সাবলীল হাসি নিয়ে বাড়ি ফিরুন!'
   ]
 
+  const aboutParagraphsEn = [
+    'Welcome to our dental website!',
+    'Healthy teeth and a confident smile are essential expressions of good health and a strong personality. Oral and dental care is closely connected to the health of other systems in the body. Modern research shows that complex conditions such as diabetes, heart disease, and neurological disorders like Alzheimer’s and Parkinson’s disease are closely linked to dental diseases. Because of Bangladesh’s large population, limited dental awareness, and a shortage of experienced dental surgeons, a vast number of people are deprived of proper dental care.',
+    'Our chamber was established in 2017 at the heart of Patiya Upazila, Chattogram, to bring quality dental treatment closer to people at a comparatively affordable cost under experienced registered surgeons. Our chief consultant, Dr. Asir Mosaddeque Sakib, has been providing dental care with skill, dedication, and reliability for over 10 years. Dr. Sakib earned his Bachelor of Dental Surgery (BDS) degree from Chittagong Medical College Dental Unit in 2016 and later developed specialized expertise in cosmetic dentistry, implantology, advanced root canal treatment, and laser dentistry through local and international training. Over the past decade, Dr. Sakib has successfully completed dental treatment for approximately 6,000+ patients.',
+    'Sterilization of all surgical instruments following international guidelines (autoclave or modern sterilization methods), an in-house digital dental X-ray (RVG), precise root canal treatment using modern automatic rotary machines, aesthetic smile designing through cosmetic fillings, skilled surgical care, and rapid relief from severe pain through modern medication and anesthesia are our signature strengths.',
+    'Treating critically ill elderly patients, pregnant women, young children, and patients who feel anxious about dental procedures is challenging, and our chamber handles these cases with consistent care and skill.',
+    'Skilled assistance, a friendly environment, giving adequate time to every patient, explaining treatment procedures and costs clearly, raising awareness about pre-treatment preparation and post-treatment precautions, informing patients about alternative options when available, and starting treatment after necessary medical investigations for conditions such as diabetes, heart, liver, kidney, or blood disorders make our chamber unique.',
+    'Through this website, patients can download all their treatment documents, payment slips, and test reports online free of charge at any time, and there is also a provision to contact the doctor directly online in emergencies.',
+    'Book your appointment today to protect the teeth and oral health of you and your family, and return home with a pain-free, healthy, natural smile!'
+  ]
+
   const fetchBookingsCount = async () => {
     try {
       const { data, error } = await supabase
@@ -429,7 +440,7 @@ export default function Home() {
       prescriptionBtn: 'Download Prescription & X-Ray',
       learnMoreBtn: 'Learn More',
       aboutHeading: 'About Us',
-      aboutParagraphs: aboutParagraphsBn,
+      aboutParagraphs: aboutParagraphsEn,
       bookingTitle: 'Online Appointment Booking',
       bookingSub: 'Saturday to Thursday (4:30 PM - 9:30 PM)',
       patientName: 'Patient Name *',
