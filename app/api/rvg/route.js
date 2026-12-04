@@ -14,13 +14,14 @@ export async function GET(request) {
   const phone = normalizePhone(searchParams.get('phone'))
   if (!phone) return NextResponse.json({ files: [] })
 
-  const res = await fetch(`${R2_RVG_BASE_URL}/?list-type=2`, { cache: 'no-store' })
+  const listUrl = `${R2_RVG_BASE_URL}/?list-type=2&prefix=${encodeURIComponent(phone + '/')}`
+  const res = await fetch(listUrl, { cache: 'no-store' })
   if (!res.ok) return NextResponse.json({ files: [], error: `R2 status ${res.status}` })
 
   const xml = await res.text()
   const keys = [...xml.matchAll(/<Key>([^<]+)<\/Key>/g)].map((m) => m[1])
   const files = keys
-    .filter((k) => !k.endsWith('/') && /\.(jpe?g|png|webp)$/i.test(k) && k.includes(phone))
+    .filter((k) => !k.endsWith('/') && /\.(jpe?g|png|webp)$/i.test(k))
     .map((key) => ({
       key,
       fileName: key.split('/').pop(),
