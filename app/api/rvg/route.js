@@ -1,7 +1,5 @@
 import { NextResponse } from 'next/server'
 
-export const dynamic = 'force-dynamic'
-
 const R2_RVG_BASE_URL = 'https://rvg.drsakib.com'
 
 function normalizePhone(raw) {
