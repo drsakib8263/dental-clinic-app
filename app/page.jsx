@@ -803,19 +803,57 @@ export default function Home() {
       id: 'tips-05',
       titleBn: 'সতর্ক হবার লক্ষণঃ',
       titleEn: 'Warning Signs to Watch For:',
-      textBn:
-        '১) ব্রাশ করার সময় থুথুর সাথে রক্ত দেখা গেলে সতর্ক হতে হবে। এটি মাড়ির রোগের প্রাথমিক লক্ষণ। ২) কোন প্রকার ব্যথা ছাড়া বা খাবার চিবানোর সময় হালকা ব্যথা সহ দাঁত নড়তে থাকলে সতর্ক হতে হবে। এটি মাড়ির গভীরের ইনফেকশন এর লক্ষণ ৩) মুখে কোন সাদা বা লাল বা কালচে রঙের ঘা দীর্ঘদিন ধরে যদি থাকে তাহলে সতর্ক হতে হবে। এগুলা অনেক সময় ক্যান্সারের রূপ নিতে পারে। ৪) চোয়ালে ব্যথা ছাড়া হঠাৎ কোন ফুলা দেখা গেলে বা আগের কোন ছোট ফুলা ধীরে ধীরে বড় হতে দেখলে সতর্ক হতে হবে। এগুলা সিস্ট বা টিউমারে রূপান্তরিত হতে পারে। ৫ ) পান-জর্দা-সুপারী বা সিগারেট খাওয়া মানুষের মুখে কোন অস্বাভাবিক পরিবর্তন দেখা গেলে (যেমন জ্বালাপোড়া/ ঘা/ মুখ খুলতে ও ঢোঁক গিলতে ব্যথা) সতর্ক হতে হবে। এগুলা ক্যান্সারে রূপ নেয়। ৬) বাচ্চাদের দুধদাঁত ১ বা দেড় বছরের ভেতরে একটাও না উঠলে সতর্ক হতে হবে। এক্ষেত্রে কোন হরমোনাল বা জেনেটিক রোগের সম্ভাবনা থাকতে পারে। ৭) হা করার সময় কানের পাশে ব্যাথা অনুভূত হলে বা প্রয়োজনীয় পরিমাণ মুখ খুলতে না পারলে সতর্ক হতে হবে ও ডাক্তারের পরামর্শ নিতে হবে। ৮) হঠাৎ কোন দাঁতের রং পরিবর্তিত হয়ে গেলে (লালচে/গোলাপী/বাদামী) সতর্ক হতে হবে ও ডাক্তারের সাথে যোগাযোগ করতে হবে। ৯) মুখ পরিষ্কার রাখার পরও মুখে বেশি দুর্গন্ধ হলে ও ঘন ঘন মুখ শুকিয়ে গেলে সতর্ক হতে হবে। ১০) ঘুমের ভিতরে দাঁতে দাঁতে ঘষাঘষি করার স্বভাব থাকলে বা হঠাৎ দাঁতে কিড়মিড় করার অভ্যাস থাকলে ডাক্তারের সাথে যোগাযোগ করতে হবে। ১১) দাঁতের মাঝখানের ফাঁক বাড়তে থাকলে ও সামনের দিকের উপর ও নিচের পাটির দাঁত উঁচু হয়ে গেলে সতর্ক হতে হবে। এগুলো দীর্ঘস্থায়ী পেরিওডন্টাইটিসের লক্ষণ। ১২) হঠাৎ মুখের একপাশের ত্বকে অবশ অনুভূতি লাগলে। চোখ বন্ধ করতে না পারলে, চোখ থেকে একনাগাড়ে পানি পড়তে থাকলে,গালের একপাশে বাতাস ভরে ফুলাতে না পারলে ডাক্তারের সাথে যোগাযোগ করবেন। এগুলো ভাইরাল ইনফেকশনের লক্ষণ। ১৩) দাঁত ফেলার এক ঘন্টা পরও যদি মুখ থেকে বেশি পরিমাণ রক্ত আসতে থাকে তাহলে সতর্ক হতে হবে ডাক্তারকে জানাতে হবে। উপরের এসব ছাড়াও মুখে যেকোন অস্বাভাবিক পরিবর্তন দেখা গেলে দ্রুত ডেন্টাল সার্জনের সাথে যোগাযোগ করবেন।',
-      textEn:
-        '1) Be alert if you see blood with saliva while brushing; it is an early sign of gum disease. 2) Be alert if a tooth becomes loose without pain or with mild pain while chewing; this indicates a deeper gum infection. 3) Be alert if a white, red, or dark sore in the mouth lasts for a long time, as it can sometimes develop into cancer. 4) Be alert if a sudden painless swelling appears on the jaw or a small swelling gradually grows larger, as it may turn into a cyst or tumor. 5) If someone who uses betel leaf, jorda, betel nut, or cigarettes notices abnormal changes in the mouth (such as burning, sores, or pain when opening the mouth or swallowing), take precautions, as these can progress to cancer. 6) If not a single milk tooth erupts in a child within 1 to 1.5 years, be alert to possible hormonal or genetic conditions. 7) If you feel pain near the ear when yawning or cannot open your mouth adequately, take care and consult a doctor. 8) If a tooth suddenly changes color (reddish, pinkish, or brownish), be alert and contact a dentist. 9) If bad breath persists despite keeping the mouth clean and dry mouth occurs frequently, pay attention. 10) Contact a doctor if you grind your teeth during sleep or suddenly clench/gnash your teeth. 11) Be alert if gaps between teeth widen and upper or lower front teeth protrude; these are signs of chronic periodontitis. 12) Contact a doctor if you suddenly feel numbness on one side of the face, cannot close your eye, have continuous tearing from the eye, or cannot puff out air on one cheek; these can be signs of a viral infection. 13) If heavy bleeding continues from the mouth even one hour after a tooth extraction, be alert and inform the doctor. Beyond these signs, contact a dental surgeon promptly if you notice any unusual change in the mouth.'
+      textBn: [
+        '১) ব্রাশ করার সময় থুথুর সাথে রক্ত দেখা গেলে সতর্ক হতে হবে। এটি মাড়ির রোগের প্রাথমিক লক্ষণ।',
+        '২) কোন প্রকার ব্যথা ছাড়া বা খাবার চিবানোর সময় হালকা ব্যথা সহ দাঁত নড়তে থাকলে সতর্ক হতে হবে। এটি মাড়ির গভীরের ইনফেকশন এর লক্ষণ',
+        '৩) মুখে কোন সাদা বা লাল বা কালচে রঙের ঘা দীর্ঘদিন ধরে যদি থাকে তাহলে সতর্ক হতে হবে। এগুলা অনেক সময় ক্যান্সারের রূপ নিতে পারে।',
+        '৪) চোয়ালে ব্যথা ছাড়া হঠাৎ কোন ফুলা দেখা গেলে বা আগের কোন ছোট ফুলা ধীরে ধীরে বড় হতে দেখলে সতর্ক হতে হবে। এগুলা সিস্ট বা টিউমারে রূপান্তরিত হতে পারে।',
+        '৫ ) পান-জর্দা-সুপারী বা সিগারেট খাওয়া মানুষের মুখে কোন অস্বাভাবিক পরিবর্তন দেখা গেলে (যেমন জ্বালাপোড়া/ ঘা/ মুখ খুলতে ও ঢোঁক গিলতে ব্যথা) সতর্ক হতে হবে। এগুলা ক্যান্সারে রূপ নেয়।',
+        '৬) বাচ্চাদের দুধদাঁত ১ বা দেড় বছরের ভেতরে একটাও না উঠলে সতর্ক হতে হবে। এক্ষেত্রে কোন হরমোনাল বা জেনেটিক রোগের সম্ভাবনা থাকতে পারে।',
+        '৭) হা করার সময় কানের পাশে ব্যাথা অনুভূত হলে বা প্রয়োজনীয় পরিমাণ মুখ খুলতে না পারলে সতর্ক হতে হবে ও ডাক্তারের পরামর্শ নিতে হবে।',
+        '৮) হঠাৎ কোন দাঁতের রং পরিবর্তিত হয়ে গেলে (লালচে/গোলাপী/বাদামী) সতর্ক হতে হবে ও ডাক্তারের সাথে যোগাযোগ করতে হবে।',
+        '৯) মুখ পরিষ্কার রাখার পরও মুখে বেশি দুর্গন্ধ হলে ও ঘন ঘন মুখ শুকিয়ে গেলে সতর্ক হতে হবে।',
+        '১০) ঘুমের ভিতরে দাঁতে দাঁতে ঘষাঘষি করার স্বভাব থাকলে বা হঠাৎ দাঁতে কিড়মিড় করার অভ্যাস থাকলে ডাক্তারের সাথে যোগাযোগ করতে হবে।',
+        '১১) দাঁতের মাঝখানের ফাঁক বাড়তে থাকলে ও সামনের দিকের উপর ও নিচের পাটির দাঁত উঁচু হয়ে গেলে সতর্ক হতে হবে। এগুলো দীর্ঘস্থায়ী পেরিওডন্টাইটিসের লক্ষণ।',
+        '১২) হঠাৎ মুখের একপাশের ত্বকে অবশ অনুভূতি লাগলে। চোখ বন্ধ করতে না পারলে, চোখ থেকে একনাগাড়ে পানি পড়তে থাকলে,গালের একপাশে বাতাস ভরে ফুলাতে না পারলে ডাক্তারের সাথে যোগাযোগ করবেন। এগুলো ভাইরাল ইনফেকশনের লক্ষণ।',
+        '১৩) দাঁত ফেলার এক ঘন্টা পরও যদি মুখ থেকে বেশি পরিমাণ রক্ত আসতে থাকে তাহলে সতর্ক হতে হবে ডাক্তারকে জানাতে হবে।',
+        'উপরের এসব ছাড়াও মুখে যেকোন অস্বাভাবিক পরিবর্তন দেখা গেলে দ্রুত ডেন্টাল সার্জনের সাথে যোগাযোগ করবেন।'
+      ].join('\n'),
+      textEn: [
+        '1) Be alert if you see blood with saliva while brushing; it is an early sign of gum disease.',
+        '2) Be alert if a tooth becomes loose without pain or with mild pain while chewing; this indicates a deeper gum infection.',
+        '3) Be alert if a white, red, or dark sore in the mouth lasts for a long time, as it can sometimes develop into cancer.',
+        '4) Be alert if a sudden painless swelling appears on the jaw or a small swelling gradually grows larger, as it may turn into a cyst or tumor.',
+        '5) If someone who uses betel leaf, jorda, betel nut, or cigarettes notices abnormal changes in the mouth (such as burning, sores, or pain when opening the mouth or swallowing), take precautions, as these can progress to cancer.',
+        '6) If not a single milk tooth erupts in a child within 1 to 1.5 years, be alert to possible hormonal or genetic conditions.',
+        '7) If you feel pain near the ear when yawning or cannot open your mouth adequately, take care and consult a doctor.',
+        '8) If a tooth suddenly changes color (reddish, pinkish, or brownish), be alert and contact a dentist.',
+        '9) If bad breath persists despite keeping the mouth clean and dry mouth occurs frequently, pay attention.',
+        '10) Contact a doctor if you grind your teeth during sleep or suddenly clench/gnash your teeth.',
+        '11) Be alert if gaps between teeth widen and upper or lower front teeth protrude; these are signs of chronic periodontitis.',
+        '12) Contact a doctor if you suddenly feel numbness on one side of the face, cannot close your eye, have continuous tearing from the eye, or cannot puff out air on one cheek; these can be signs of a viral infection.',
+        '13) If heavy bleeding continues from the mouth even one hour after a tooth extraction, be alert and inform the doctor.',
+        'Beyond these signs, contact a dental surgeon promptly if you notice any unusual change in the mouth.'
+      ].join('\n')
     },
     {
       id: 'tips-06',
       titleBn: 'দাঁত নিয়ে কুসংস্কারঃ',
       titleEn: 'Myths About Teeth:',
-      textBn:
-        '১) দাঁতের পোকা বলতে কিছু নেই। দাঁতে কখনো পোকা হয় না। এটা একটা প্রচলিত ভুল ধারণা। দাঁতে গর্ত হওয়ার জন্য দায়ী কয়েক ধরনের ব্যাকটেরিয়া। এই জীবাণুগুলো এত ছোট যে খালি চোখে দেখা অসম্ভব। এরা এদের শরীর থেকে এসিড বের করে যার কারনে দাঁত ক্ষয়ে গিয়ে গর্ত সৃষ্টি হয়। ২) দাঁত ফেললে চোখে ও ব্রেনে সমস্যা হয় না। এটিও দাঁত সম্পর্কে একটি ভুল ধারণা। বরং নষ্ট দাঁত মুখে রেখে দেয়ার কারণে ইনফেকশন ছড়িয়ে পড়লে সেটির গাল,চোখ,গলা এবং আশেপাশের অঙ্গে ছড়িয়ে পড়তে পারে। ৩) ডায়াবেটিস থাকলেও দাঁতের কাজ করা যায়। ডায়াবেটিস ওষুধ বা ইনসুলিনের মাধ্যমে নিয়ন্ত্রণে রাখলে দাঁতের চিকিৎসা কোনরকম ঝামেলা ছাড়াই সম্পন্ন করা যায়। দীর্ঘস্থায়ী অনিয়ন্ত্রিত ডায়াবেটিস থাকলে সেটি মুখের রোগ বাড়িয়ে দেয় ও কোন সার্জিক্যাল কাজ হলে শুকিয়ে যেতে দেরি হয়। এই কারণে ডায়াবেটিস রোগীদের ঘন ঘন দাঁতের চেকআপ করানো দরকার এবং প্রয়োজনীয় চিকিৎসা সম্পন্ন করা দরকার। ৪) স্ক্যালিং করালে দাঁত ফাঁক হয়ে যায়না, নড়ে যায়না বা পাতলা হয়ে যায়না। দাঁতের গোড়ায় জমা ক্যালকুলাস গুলো স্কেলিং এর মাধ্যমে পরিষ্কার করলে দাঁত ও মাড়ির স্বাস্থ্য খুব ভালো থাকে। দীর্ঘদিন তাদের দাঁতে ক্যালকুলাস(পাথরের মত স্তর) জমেছিল তারা স্কেলিং করানোর পরে মুখ হালকা লাগে। এটিকে তারা ভুলবশত ফাঁক হয়ে গিয়েছে মনে করে। এটি সম্পূর্ণ ভুল ধারণা। মাড়ির স্বাস্থ্য ভালো রাখতে ছয় মাস পরপর স্ক্যালিং ও পলিশিং করাবেন। ৫) দাঁতের চিকিৎসা নেওয়ার আগে দাঁতের ডাক্তারকে আপনার হৃদরোগ,ডায়াবেটিস,হাঁপানি,কিডনি রোগ,এলার্জি, হরমোনাল রোগ,লিভারের রোগ,ব্রেনের রোগ, কোন ভাইরাল রোগ(হেপাটাইটিস/ HIV), প্রেগন্যান্সির অবস্থা-ইত্যাদি খুলে বলতে হবে এবং এই সংক্রান্ত কোনো ওষুধ চললে',
-      textEn:
-        '1) There is no such thing as a "tooth worm"; cavities never happen because of worms. Cavities are caused by certain types of bacteria too tiny to see with the naked eye, which release acid that erodes the tooth and creates a cavity. 2) Extracting a tooth does not cause problems in the eyes or brain; that is a misconception. In fact, leaving a decayed tooth untreated can allow infection to spread to the cheek, eye, throat, and nearby tissues. 3) Dental procedures can be done even if you have diabetes. When diabetes is kept under control with medication or insulin, dental treatment can be completed smoothly. Long-standing uncontrolled diabetes worsens oral conditions and delays healing after surgical procedures, so people with diabetes need regular dental checkups and timely care. 4) Scaling does not create gaps between teeth, loosen them, or make them thin. Cleaning calculus deposited around the gumline through scaling keeps teeth and gums healthy. People who had heavy calculus buildup for a long time feel a lighter sensation in their mouth after scaling and mistakenly think gaps have formed—which is completely false. Get scaling and polishing every six months to maintain gum health. 5) Before receiving dental treatment, openly inform your dentist about heart disease, diabetes, asthma, kidney disease, allergies, hormonal disorders, liver disease, brain conditions, any viral infections (hepatitis/HIV), or pregnancy status, and also mention any related medications you are taking.'
+      textBn: [
+        '১) দাঁতের পোকা বলতে কিছু নেই। দাঁতে কখনো পোকা হয় না। এটা একটা প্রচলিত ভুল ধারণা। দাঁতে গর্ত হওয়ার জন্য দায়ী কয়েক ধরনের ব্যাকটেরিয়া। এই জীবাণুগুলো এত ছোট যে খালি চোখে দেখা অসম্ভব। এরা এদের শরীর থেকে এসিড বের করে যার কারনে দাঁত ক্ষয়ে গিয়ে গর্ত সৃষ্টি হয়।',
+        '২) দাঁত ফেললে চোখে ও ব্রেনে সমস্যা হয় না। এটিও দাঁত সম্পর্কে একটি ভুল ধারণা। বরং নষ্ট দাঁত মুখে রেখে দেয়ার কারণে ইনফেকশন ছড়িয়ে পড়লে সেটির গাল,চোখ,গলা এবং আশেপাশের অঙ্গে ছড়িয়ে পড়তে পারে।',
+        '৩) ডায়াবেটিস থাকলেও দাঁতের কাজ করা যায়। ডায়াবেটিস ওষুধ বা ইনসুলিনের মাধ্যমে নিয়ন্ত্রণে রাখলে দাঁতের চিকিৎসা কোনরকম ঝামেলা ছাড়াই সম্পন্ন করা যায়। দীর্ঘস্থায়ী অনিয়ন্ত্রিত ডায়াবেটিস থাকলে সেটি মুখের রোগ বাড়িয়ে দেয় ও কোন সার্জিক্যাল কাজ হলে শুকিয়ে যেতে দেরি হয়। এই কারণে ডায়াবেটিস রোগীদের ঘন ঘন দাঁতের চেকআপ করানো দরকার এবং প্রয়োজনীয় চিকিৎসা সম্পন্ন করা দরকার।',
+        '৪) স্ক্যালিং করালে দাঁত ফাঁক হয়ে যায়না, নড়ে যায়না বা পাতলা হয়ে যায়না। দাঁতের গোড়ায় জমা ক্যালকুলাস গুলো স্কেলিং এর মাধ্যমে পরিষ্কার করলে দাঁত ও মাড়ির স্বাস্থ্য খুব ভালো থাকে। দীর্ঘদিন তাদের দাঁতে ক্যালকুলাস(পাথরের মত স্তর) জমেছিল তারা স্কেলিং করানোর পরে মুখ হালকা লাগে। এটিকে তারা ভুলবশত ফাঁক হয়ে গিয়েছে মনে করে। এটি সম্পূর্ণ ভুল ধারণা। মাড়ির স্বাস্থ্য ভালো রাখতে ছয় মাস পরপর স্ক্যালিং ও পলিশিং করাবেন।',
+        '৫) দাঁতের চিকিৎসা নেওয়ার আগে দাঁতের ডাক্তারকে আপনার হৃদরোগ,ডায়াবেটিস,হাঁপানি,কিডনি রোগ,এলার্জি, হরমোনাল রোগ,লিভারের রোগ,ব্রেনের রোগ, কোন ভাইরাল রোগ(হেপাটাইটিস/ HIV), প্রেগন্যান্সির অবস্থা-ইত্যাদি খুলে বলতে হবে এবং এই সংক্রান্ত কোনো ওষুধ চললে সেটিও জানাতে হবে।'
+      ].join('\n'),
+      textEn: [
+        '1) There is no such thing as a "tooth worm"; cavities never happen because of worms. Cavities are caused by certain types of bacteria too tiny to see with the naked eye, which release acid that erodes the tooth and creates a cavity.',
+        '2) Extracting a tooth does not cause problems in the eyes or brain; that is a misconception. In fact, leaving a decayed tooth untreated can allow infection to spread to the cheek, eye, throat, and nearby tissues.',
+        '3) Dental procedures can be done even if you have diabetes. When diabetes is kept under control with medication or insulin, dental treatment can be completed smoothly. Long-standing uncontrolled diabetes worsens oral conditions and delays healing after surgical procedures, so people with diabetes need regular dental checkups and timely care.',
+        '4) Scaling does not create gaps between teeth, loosen them, or make them thin. Cleaning calculus deposited around the gumline through scaling keeps teeth and gums healthy. People who had heavy calculus buildup for a long time feel a lighter sensation in their mouth after scaling and mistakenly think gaps have formed—which is completely false. Get scaling and polishing every six months to maintain gum health.',
+        '5) Before receiving dental treatment, openly inform your dentist about heart disease, diabetes, asthma, kidney disease, allergies, hormonal disorders, liver disease, brain conditions, any viral infections (hepatitis/HIV), or pregnancy status, and also let them know if you are taking any related medications.'
+      ].join('\n')
     }
   ]
 
@@ -1566,7 +1604,7 @@ export default function Home() {
 
                       <div
                         className={`relative overflow-hidden transition-all duration-300 ${
-                          isExpanded ? 'max-h-[2400px]' : 'max-h-24'
+                          isExpanded ? 'max-h-[2600px]' : 'max-h-24'
                         }`}
                       >
                         <p className="font-medium text-xs md:text-sm leading-relaxed text-[#5C5852] whitespace-pre-line">
