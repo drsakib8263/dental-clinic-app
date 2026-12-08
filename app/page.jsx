@@ -19,6 +19,7 @@ export default function Home() {
   const [isContactModalOpen, setIsContactModalOpen] = useState(false)
   const [showAboutModal, setShowAboutModal] = useState(false)
   const [isAboutExpanded, setIsAboutExpanded] = useState(false)
+  const [expandedTips, setExpandedTips] = useState({})
 
   const [isFriday, setIsFriday] = useState(false)
   const [chamberStatusText, setChamberStatusText] = useState('')
@@ -85,6 +86,13 @@ export default function Home() {
     'Through this website, patients can download all their treatment documents, payment slips, and test reports online free of charge at any time, and there is also a provision to contact the doctor directly online in emergencies.',
     'Book your appointment today to protect the teeth and oral health of you and your family, and return home with a pain-free, healthy, natural smile!'
   ]
+
+  const toggleTipExpand = (idx) => {
+    setExpandedTips((prev) => ({
+      ...prev,
+      [idx]: !prev[idx]
+    }))
+  }
 
   const fetchBookingsCount = async () => {
     try {
@@ -755,12 +763,60 @@ export default function Home() {
   }
 
   const tipsList = [
-    { id: 'tips-01', textBn: 'দিনে অন্তত দুইবার ফ্লোরাইডযুক্ত টুথপেস্ট দিয়ে ভালোভাবে দাঁত ব্রাশ করুন।', textEn: 'Brush your teeth thoroughly at least twice a day with fluoride toothpaste.' },
-    { id: 'tips-02', textBn: 'প্রতিদিন নিয়মিত ডেন্টাল ফ্লস ব্যবহার করে দাঁতের ফাঁকে জমে থাকা ময়লা পরিষ্কার রাখুন।', textEn: 'Use dental floss daily to clean food particles trapped between teeth.' },
-    { id: 'tips-03', textBn: 'চিনিযুক্ত খাবার ও মিষ্টি খাওয়ার পর কুলি করার অভ্যাস গড়ে তুলুন।', textEn: 'Develop a habit of rinsing your mouth after consuming sugary foods.' },
-    { id: 'tips-04', textBn: 'ছয় মাস পর পর নিয়মিত ডেন্টাল সার্জনের কাছে গিয়ে দাঁত চেকআপ করান।', textEn: 'Visit your dental surgeon regularly every six months for a checkup.' },
-    { id: 'tips-05', textBn: 'ধূমপান ও পান-সুপারি থেকে বিরত থাকুন, যা দাঁতের মাড়ির মারাত্মক ক্ষতি করে।', textEn: 'Avoid smoking and betel nut, which severely damage your gums and teeth.' },
-    { id: 'tips-06', textBn: 'দাঁতে কোনো ধরনের ব্যথা বা সংবেদনশীলতা অনুভব করলেই দ্রুত চিকিৎসকের পরামর্শ নিন।', textEn: 'Consult a doctor immediately if you experience any tooth pain or sensitivity.' }
+    {
+      id: 'tips-01',
+      titleBn: 'প্রতিদিন যা করতে হবেঃ',
+      titleEn: 'Daily Dental Care:',
+      textBn:
+        'দাঁত নষ্ট হবার প্রধান কারণ হলো কিছু জীবাণু যা আমাদের দাঁতের ফাঁফে ও জিহ্বার উপরে আটকে থাকা খাবারগুলোতে এসে জড়ো হয়। এসব জীবাণুকে সরানোর জন্য খাবারের ১০ মিনিট পরে ভালো টুথপেস্ট ও টুথব্রাশের মাধ্যমে ব্রাশ করে ফেলতে হবে। ব্রাশ করার জন্য ৩ মিনিট সময়ই যথেষ্ঠ। দাঁত ব্রাশ করার পরে জিহ্বার উপরে টাং ক্লিনার(tongue cleaner)বা সেই ব্রাশ টা দিয়েই একটু ঘষে পরিষ্কার করে নিবেন। বিশেষ করে রাতের বেলা ঘুমানোর আগে ব্রাশ করা অত্যন্ত জরুরী কারণ দাঁত নষ্টের জীবাণুরা আমাদের ঘুমের ভেতরেই বেশি দাঁত নষ্ট করার সুযোগ পায়। মনে রাখবেন খাবারের আগে করার চেয়ে খাবারের পরে ব্রাশ করার প্রয়োজনীয়তা সবচেয়ে বেশি। ব্রাশ করা পরে ফ্লস (দাঁত পরিষ্কারের স্পেশাল সুতা)-এর সাহায্যে প্রতি দাঁতের ফাঁকে একবার করে পরিষ্কার করে নিবেন। ব্রাশের পরেও যেসব খাবারের অংশ দাঁতের ফাঁক থেকে বের হয়না, সেগুলো ফ্লসের মাধ্যমে সহজেই বেরিয়ে আসবে। যাদের দাঁতের মাঝের ফাঁকার পরিমাণ বেশি তারা ফ্লসের পরিবর্তে ইন্টারডেন্টাল ব্রাশ ব্যবহার করতে পারবেন। আপনার প্রতিদিনের দাঁতের যত্নের জন্য এতটুকু কাজই যথেষ্ট। এছাড়া মুখের দুর্গন্ধের জন্য প্রয়োজনে ডাক্তারের পরামর্শ অনুযায়ী মাউথওয়াশ দিয়ে কুলি করে নিতে পারেন।',
+      textEn:
+        'Brush gently for 3 minutes 10 minutes after meals, clean the tongue, floss or use interdental brushes daily, and never skip brushing before sleep.'
+    },
+    {
+      id: 'tips-02',
+      titleBn: 'প্রতি ৬ মাস পরপর যা করতে হবেঃ',
+      titleEn: 'Every 6 Months:',
+      textBn:
+        'আমাদের মুখে জমে থাকা খাবারের কণার সাথে জীবাণু ও লালার বিভিন্ন উপাদান মিলিত হয়ে ডেন্টাল প্লাক নামক একটা নরম ময়লার স্তর দাঁতের উপরে প্রতিনিয়ত জমা হয়। ব্রাশ করার পরে এগুলোর সিংহভাগ চলে গেলেওকিছু কিছু মাড়ি ও দাঁতের ফাঁকে জমে থাকে। এগুলো মাসের পর মাস জমতে জমতে শক্ত পাথরের মত বাদামি কালো একটা স্তরে পরিণত হয়। এটাকে ক্যালকুলাস বলে। ক্যালকুলাস দীর্ঘদিন জমে থাকলে এটা মাড়ির দীর্ঘস্থায়ী রোগ জিঞ্জিভাইটিস ও পেরিওডন্টাইটিসে রূপ নেয়। মাড়ি ফুলে যাওয়া বা ব্রাশের সময় রক্ত আসা বা মুখের অতিরিক্ত দুর্গন্ধ বা দাঁত নড়তে থাকা এগুলো সেসব রোগের লক্ষণ। প্রতি ৬ মাস পরপর ডেন্টাল চেম্বারে এসে স্ক্যালিং ও পলিশিং এর মাধ্যমে এসব ক্যালকুলাস পরিষ্কার করালে মাড়ির এরকম দীর্ঘস্থায়ী রোগ থেকে রক্ষা পাওয়া যায়। স্ক্যালিং ও পলিশিং করালে ক্যালকুলাস ছাড়াও পানির আয়রনের দাগ ,পানের দাগ ও অন্যান্য কারণে দাঁতের কালার নষ্ট হলে সেসব ও পরিষ্কার হয়ে দাঁত ঝকঝকে হয়ে উঠে। স্ক্যালিং এর সাথে সাথে আপনার দাঁতের নতুন কোন সমস্যা হচ্ছে কিনা তা চেকাপ করিয়ে ডাক্তারের কাছ থেকে জেনে নিবেন।',
+      textEn:
+        'Visit your dental chamber every 6 months for scaling and polishing to remove plaque and calculus, prevent gum disease, clear stains, and get a routine checkup.'
+    },
+    {
+      id: 'tips-03',
+      titleBn: 'বাচ্চাদের জন্য যা করনীয়ঃ',
+      titleEn: 'For Children:',
+      textBn:
+        'বাচ্চাদের দাঁত ছয় মাস বয়স থেকে প্রাথমিক দাঁত গজানো শুরু হয়। বাচ্চার বয়স দুই বছরের ভেতরে বাচ্চাদের মুখে ২০টি দাঁত গজায়। এগুলোকে দুধদাঁত বলে। ডাক্তারি ভাষায় বলে "ডেসিডুয়াস টুথ"। বয়স ৬ বছর থেকে দুধদাঁত গুলো পড়ে স্থায়ী দাঁত উঠা শুরু হয়। বয়স ১৪ বছর পর্যন্ত ধীরে ধীরে এসব দুধ দাঁত পড়ে গিয়ে সেই জায়গায় নতুন ২০টা স্থায়ী দাঁত তৈরি হয়। আগের ২০টি দুধদাঁতের পরে উপরে নিচের পাটিতে আরো ১২ টি মোলার দাঁত(মাড়ির দাঁত যাকে বলে) মিলে মোট ৩২ টা দাঁত হয়ে থাকে। তবে শেষ ১২টি দাঁত একবারই উঠে এবং সারাজীবন থাকে। দুধদাঁত ওঠার পরপরই ডাক্তারের মাধ্যমে ফ্লুরাইড ভার্নিশ করা হলে বাচ্চাদের দাঁতে তুলনামূলক গর্ত কম হয়। যেসব বাচ্চাকে মায়ের দুধের বদলে সেরেলাক জাতীয় ফিডিং বেশি করা হয় তাদের দাঁতে দ্রুত গর্ত হতে পারে। বাচ্চাদের দুধদাঁতগুলো ক্ষয় থেকে রক্ষা করার জন্য তাদের ছোটবেলা থেকেই ব্রাশ করানোর অভ্যাস করতে হবে। অতিমিষ্টি, আঠালো খাবার, কোক-পেপসি জাতীয় সফট ড্রিংকস এগুলোর অভ্যাস করানো যাবেনা। এগুলোর বদলে ফলমূল,পুষ্টিকর সবজি, মাছ,মাংস,ডিম,ডাল, কলিজা ইত্যাদির অভ্যাস করতে হবে। একদম ছোট বাচ্চাদের ক্ষেত্রে বেবি টুথপেষ্ট সামান্য পরিমাণে নিয়ে ফিঙ্গার ব্রাশের সাহায্যে মা/বাবা ব্রাশ করিয়ে দিবেন। বাচ্চাদের দাঁতে গর্ত দেখা গেলেই বা দাঁত নড়তে থাকলে সাথে সাথে ডাক্তারের সাথে যোগাযোগ করবেন। ডাক্তার বাচ্চার দাঁতের অবস্থার উপর ভিত্তি করে চিকিৎসা সাজেস্ট করবেন অথবা প্রয়োজনীয় পরামর্শ দিয়ে দিবেন। অনুমান নির্ভর করে কোন ব্যথার ওষুধ বা অ্যান্টিবায়োটিক খাওয়াবেন না।',
+      textEn:
+        'Build early brushing habits, avoid sticky sweets and sugary drinks, consider fluoride varnish, and consult a dentist rather than self-medicating.'
+    },
+    {
+      id: 'tips-04',
+      titleBn: 'কোন খাবারে দাঁতে গর্ত হয়?ঃ',
+      titleEn: 'Foods That Cause Cavities:',
+      textBn:
+        'দাঁত নষ্টকারী জীবাণুরা শুধুমাত্র কিছু শর্করা জাতীয় খাবারের প্রতি আকৃষ্ট হয়। শর্করা জাতীয় খাবার মিষ্টি হতেও পারে অথবা নাও হতে পারে। শর্করা জাতীয় খাবার লালার সাথে মিশ্রিত হলে আঠালো হয়ে সহজেই দাঁতের সাথে লেগে যায়। ভাত, মুড়ি, চিড়া, আটা-ময়দা বা চালের রুটি, বিস্কিট, চিপস ইত্যাদি এরকম শর্করা জাতীয় খাবারের ভেতরে পড়ে। এই খাবারগুলা দাঁতে গর্ত সৃষ্টি করতে পারে। চুষে খাবার ক্যান্ডি চকোলেট বা চুইংগাম গর্ত সৃষ্টির অন্যতম কারণ হলেও কেবল চকলেট খেলে দাঁতে গর্ত হবে এমন ধারণা সঠিক নয়। তবে বিশুদ্ধ ডার্ক চকোলেট(৭০% এর বেশি কোকো সমৃদ্ধ) দাঁতের জন্য ক্ষতিকর নয়। কোকাকোলা,পেপসি,ফ্যান্টা এরকম কোমল পানীয় গুলোতে প্রচুর পরিমাণ চিনি মিক্স করা থাকে এবং এগুলো এসিডিক হয়ে থাকে। তাই এগুলাও দাঁতের ক্ষয় সৃষ্টিতে প্রচুর ভূমিকা রাখে। অতিরিক্ত বা ঘন ঘন মিষ্টি ফল ও ফলের রস খেলে দাঁতে গর্ত হতে পারে। অতিরিক্ত টক জাতীয় খাবারের কারণেও দাঁতে গর্ত হতে পারে। মিষ্টি দই, টমেটো কেচাপ, আচার ইত্যাদি দাঁতের গর্ত সৃষ্টিতে ভূমিকা রাখে। তবে প্রোটিন জাতীয় খাবার যেমন মাছ,মাংস,ডিম, ঘি,দুধ,টকদই,পনির,মাখন ইত্যাদি এবং তেল ও চর্বি জাতীয় খাবার থেকে দাঁতে গর্ত হয়না। এগুলো অনেক ক্ষেত্রে দাঁতের উপকারে আসে ও দাঁতকে ক্ষতিকর জীবাণু থেকে রক্ষা করে। যেমন নারকেল ও নারকেল তেল মাড়ির স্বাস্থ্য ভালো রাখে। কিন্তু শরীরের অন্যান্য সমস্যার ক্ষেত্রে যেমন ডায়াবেটিস, হৃদরোগ, হাইপারটেনশন, কিডনির রোগ বা এলার্জি- ইত্যাদির জন্য ক্ষতিকর হতে পারে বিধায় ডাক্তারের পরামর্শ অনুযায়ী খাবার নিয়ন্ত্রণ করা উচিত। কোন প্রকার শাক-সবজির কারণে দাঁতে গর্ত হয়না। এগুলা নিশ্চিন্তে খেতে পারবেন।',
+      textEn:
+        'Sticky carbohydrates, sugary drinks, and frequent acidic or sweet items contribute to cavities, while leafy vegetables and protein foods do not cause decay.'
+    },
+    {
+      id: 'tips-05',
+      titleBn: 'সতর্ক হবার লক্ষণঃ',
+      titleEn: 'Warning Signs:',
+      textBn:
+        '১) ব্রাশ করার সময় থুথুর সাথে রক্ত দেখা গেলে সতর্ক হতে হবে। এটি মাড়ির রোগের প্রাথমিক লক্ষণ। ২) কোন প্রকার ব্যথা ছাড়া বা খাবার চিবানোর সময় হালকা ব্যথা সহ দাঁত নড়তে থাকলে সতর্ক হতে হবে। এটি মাড়ির গভীরের ইনফেকশন এর লক্ষণ ৩) মুখে কোন সাদা বা লাল বা কালচে রঙের ঘা দীর্ঘদিন ধরে যদি থাকে তাহলে সতর্ক হতে হবে। এগুলা অনেক সময় ক্যান্সারের রূপ নিতে পারে। ৪) চোয়ালে ব্যথা ছাড়া হঠাৎ কোন ফুলা দেখা গেলে বা আগের কোন ছোট ফুলা ধীরে ধীরে বড় হতে দেখলে সতর্ক হতে হবে। এগুলা সিস্ট বা টিউমারে রূপান্তরিত হতে পারে। ৫ ) পান-জর্দা-সুপারী বা সিগারেট খাওয়া মানুষের মুখে কোন অস্বাভাবিক পরিবর্তন দেখা গেলে (যেমন জ্বালাপোড়া/ ঘা/ মুখ খুলতে ও ঢোঁক গিলতে ব্যথা) সতর্ক হতে হবে। এগুলা ক্যান্সারে রূপ নেয়। ৬) বাচ্চাদের দুধদাঁত ১ বা দেড় বছরের ভেতরে একটাও না উঠলে সতর্ক হতে হবে। এক্ষেত্রে কোন হরমোনাল বা জেনেটিক রোগের সম্ভাবনা থাকতে পারে। ৭) হা করার সময় কানের পাশে ব্যাথা অনুভূত হলে বা প্রয়োজনীয় পরিমাণ মুখ খুলতে না পারলে সতর্ক হতে হবে ও ডাক্তারের পরামর্শ নিতে হবে। ৮) হঠাৎ কোন দাঁতের রং পরিবর্তিত হয়ে গেলে (লালচে/গোলাপী/বাদামী) সতর্ক হতে হবে ও ডাক্তারের সাথে যোগাযোগ করতে হবে। ৯) মুখ পরিষ্কার রাখার পরও মুখে বেশি দুর্গন্ধ হলে ও ঘন ঘন মুখ শুকিয়ে গেলে সতর্ক হতে হবে। ১০) ঘুমের ভিতরে দাঁতে দাঁতে ঘষাঘষি করার স্বভাব থাকলে বা হঠাৎ দাঁতে কিড়মিড় করার অভ্যাস থাকলে ডাক্তারের সাথে যোগাযোগ করতে হবে। ১১) দাঁতের মাঝখানের ফাঁক বাড়তে থাকলে ও সামনের দিকের উপর ও নিচের পাটির দাঁত উঁচু হয়ে গেলে সতর্ক হতে হবে। এগুলো দীর্ঘস্থায়ী পেরিওডন্টাইটিসের লক্ষণ। ১২) হঠাৎ মুখের একপাশের ত্বকে অবশ অনুভূতি লাগলে। চোখ বন্ধ করতে না পারলে, চোখ থেকে একনাগাড়ে পানি পড়তে থাকলে,গালের একপাশে বাতাস ভরে ফুলাতে না পারলে ডাক্তারের সাথে যোগাযোগ করবেন। এগুলো ভাইরাল ইনফেকশনের লক্ষণ। ১৩) দাঁত ফেলার এক ঘন্টা পরও যদি মুখ থেকে বেশি পরিমাণ রক্ত আসতে থাকে তাহলে সতর্ক হতে হবে ডাক্তারকে জানাতে হবে। উপরের এসব ছাড়াও মুখে যেকোন অস্বাভাবিক পরিবর্তন দেখা গেলে দ্রুত ডেন্টাল সার্জনের সাথে যোগাযোগ করবেন।',
+      textEn:
+        'Watch for bleeding gums, loose teeth, persistent sores, jaw swellings, difficulty opening the mouth, or prolonged bleeding after extraction and consult a dentist promptly.'
+    },
+    {
+      id: 'tips-06',
+      titleBn: 'দাঁত নিয়ে কুসংস্কারঃ',
+      titleEn: 'Myths About Teeth:',
+      textBn:
+        '১) দাঁতের পোকা বলতে কিছু নেই। দাঁতে কখনো পোকা হয় না। এটা একটা প্রচলিত ভুল ধারণা। দাঁতে গর্ত হওয়ার জন্য দায়ী কয়েক ধরনের ব্যাকটেরিয়া। এই জীবাণুগুলো এত ছোট যে খালি চোখে দেখা অসম্ভব। এরা এদের শরীর থেকে এসিড বের করে যার কারনে দাঁত ক্ষয়ে গিয়ে গর্ত সৃষ্টি হয়। ২) দাঁত ফেললে চোখে ও ব্রেনে সমস্যা হয় না। এটিও দাঁত সম্পর্কে একটি ভুল ধারণা। বরং নষ্ট দাঁত মুখে রেখে দেয়ার কারণে ইনফেকশন ছড়িয়ে পড়লে সেটির গাল,চোখ,গলা এবং আশেপাশের অঙ্গে ছড়িয়ে পড়তে পারে। ৩) ডায়াবেটিস থাকলেও দাঁতের কাজ করা যায়। ডায়াবেটিস ওষুধ বা ইনসুলিনের মাধ্যমে নিয়ন্ত্রণে রাখলে দাঁতের চিকিৎসা কোনরকম ঝামেলা ছাড়াই সম্পন্ন করা যায়। দীর্ঘস্থায়ী অনিয়ন্ত্রিত ডায়াবেটিস থাকলে সেটি মুখের রোগ বাড়িয়ে দেয় ও কোন সার্জিক্যাল কাজ হলে শুকিয়ে যেতে দেরি হয়। এই কারণে ডায়াবেটিস রোগীদের ঘন ঘন দাঁতের চেকআপ করানো দরকার এবং প্রয়োজনীয় চিকিৎসা সম্পন্ন করা দরকার। ৪) স্ক্যালিং করালে দাঁত ফাঁক হয়ে যায়না, নড়ে যায়না বা পাতলা হয়ে যায়না। দাঁতের গোড়ায় জমা ক্যালকুলাস গুলো স্কেলিং এর মাধ্যমে পরিষ্কার করলে দাঁত ও মাড়ির স্বাস্থ্য খুব ভালো থাকে। দীর্ঘদিন তাদের দাঁতে ক্যালকুলাস(পাথরের মত স্তর) জমেছিল তারা স্কেলিং করানোর পরে মুখ হালকা লাগে। এটিকে তারা ভুলবশত ফাঁক হয়ে গিয়েছে মনে করে। এটি সম্পূর্ণ ভুল ধারণা। মাড়ির স্বাস্থ্য ভালো রাখতে ছয় মাস পরপর স্ক্যালিং ও পলিশিং করাবেন। ৫) দাঁতের চিকিৎসা নেওয়ার আগে দাঁতের ডাক্তারকে আপনার হৃদরোগ,ডায়াবেটিস,হাঁপানি,কিডনি রোগ,এলার্জি, হরমোনাল রোগ,লিভারের রোগ,ব্রেনের রোগ, কোন ভাইরাল রোগ(হেপাটাইটিস/ HIV), প্রেগন্যান্সির অবস্থা-ইত্যাদি খুলে বলতে হবে এবং এই সংক্রান্ত কোনো ওষুধ চললে',
+      textEn:
+        'Tooth worms do not exist, tooth extraction does not harm eyes or brain when properly done, scaling does not loosen teeth, and controlled diabetes allows safe dental care.'
+    }
   ]
 
   const featureBoxes = lang === 'bn' ? [
@@ -1465,54 +1521,86 @@ export default function Home() {
       {/* টিপস সেকশন */}
       <section className="py-20 md:py-24 px-4 md:px-8 bg-[#FCFBF9] border-y border-[#E6DFD5] transition-colors duration-300">
         <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-12 space-y-2">
+          <div className="text-center mb-12">
             <h2 className="font-heading text-2xl md:text-4xl font-bold text-[#2C2A29]">
               {t[lang].tipsTitle}
             </h2>
-            <p className="text-sm md:text-base text-[#5C5852]">
-              {lang === 'bn' ? 'সুস্থ ও উজ্জ্বল হাসি ধরে রাখতে অনুসরণ করুন প্রয়োজনীয় কিছু টিপস' : 'Follow these essential tips to maintain a healthy and bright smile.'}
-            </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-start">
             {tipsList.map((item, index) => {
-              const headlines = [
-                { bn: 'নিয়মিত ব্রাশ করুন', en: 'Brush Regularly' },
-                { bn: 'ডেন্টাল ফ্লস ব্যবহার', en: 'Use Dental Floss' },
-                { bn: 'মিষ্টি খাবার পর কুলি', en: 'Rinse After Sweets' },
-                { bn: 'নিয়মিত চেকআপ', en: 'Regular Checkup' },
-                { bn: 'বর্জন করুন', en: 'Avoid Harmful Habits' },
-                { bn: 'ব্যাথায় সচেতনতা', en: 'Dental Pain Care' }
-              ]
+              const isExpanded = Boolean(expandedTips[index])
+              const titleText = lang === 'bn' ? item.titleBn : item.titleEn
+              const bodyText = lang === 'bn' ? item.textBn : item.textEn
 
               return (
                 <div
-                  key={index}
-                  className="card-3d relative h-72 rounded-2xl overflow-hidden border border-[#E6DFD5] bg-[#F7F5F0] flex flex-col justify-center items-start p-6 group transition-colors duration-300"
+                  key={item.id}
+                  className="card-3d rounded-2xl overflow-hidden border border-[#E6DFD5] bg-[#F7F5F0] flex flex-col transition-colors duration-300"
                 >
-                  <img
-                    src={`/tips/${item.id}.jpeg`}
-                    alt={`Dental Tip ${index + 1}`}
-                    className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-500"
-                    onError={(e) => {
-                      if (!e.target.dataset.triedJpg) {
-                        e.target.dataset.triedJpg = 'true'
-                        e.target.src = `/tips/${item.id}.jpg`
-                      } else {
-                        e.target.onerror = null
-                        e.target.src = "data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='250' viewBox='0 0 400 250'%3E%3Crect fill='%23FCFBF9' width='400' height='250'/%3E%3Ctext fill='%232C2A29' font-family='sans-serif' font-size='14' font-weight='bold' x='50%25' y='50%25' text-anchor='middle'%3EMissing: " + item.id + "(.jpeg/.jpg)%3E%3C/text%3E%3C/svg%3E"
-                      }
-                    }}
-                  />
+                  <div className="relative h-48 w-full overflow-hidden border-b border-[#E6DFD5]">
+                    <img
+                      src={`/tips/${item.id}.jpeg`}
+                      alt={titleText}
+                      className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                      onError={(e) => {
+                        if (!e.target.dataset.triedJpg) {
+                          e.target.dataset.triedJpg = 'true'
+                          e.target.src = `/tips/${item.id}.jpg`
+                        } else {
+                          e.target.onerror = null
+                          e.target.src =
+                            "data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='250' viewBox='0 0 400 250'%3E%3Crect fill='%23FCFBF9' width='400' height='250'/%3E%3Ctext fill='%232C2A29' font-family='sans-serif' font-size='14' font-weight='bold' x='50%25' y='50%25' text-anchor='middle'%3EMissing: " +
+                            item.id +
+                            '(.jpeg/.jpg)%3E%3C/text%3E%3C/svg%3E'
+                        }
+                      }}
+                    />
+                  </div>
 
-                  <div className="card-3d relative z-10 w-1/2 text-left space-y-2 p-3 rounded-xl bg-[#FCFBF9]/90 backdrop-blur-xs border border-[#E6DFD5]">
-                    <h3 className="font-heading font-bold text-base md:text-lg tracking-tight text-[#2C2A29]">
-                      {lang === 'bn' ? headlines[index].bn : headlines[index].en}
-                    </h3>
+                  <div className="p-5 bg-[#FCFBF9] flex-1 flex flex-col justify-between space-y-3 text-left">
+                    <div className="space-y-2">
+                      <h3 className="font-heading font-bold text-base md:text-lg tracking-tight text-[#2C2A29]">
+                        {titleText}
+                      </h3>
 
-                    <p className="font-medium text-xs leading-relaxed text-[#5C5852]">
-                      {lang === 'bn' ? item.textBn : item.textEn}
-                    </p>
+                      <div
+                        className={`relative overflow-hidden transition-all duration-300 ${
+                          isExpanded ? 'max-h-[1600px]' : 'max-h-24'
+                        }`}
+                      >
+                        <p className="font-medium text-xs md:text-sm leading-relaxed text-[#5C5852] whitespace-pre-line">
+                          {bodyText}
+                        </p>
+
+                        {!isExpanded && (
+                          <div
+                            className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-[#FCFBF9] to-transparent"
+                            aria-hidden="true"
+                          />
+                        )}
+                      </div>
+                    </div>
+
+                    <div className="pt-1">
+                      <button
+                        type="button"
+                        onClick={() => toggleTipExpand(index)}
+                        aria-expanded={isExpanded}
+                        className="inline-flex items-center gap-1.5 text-xs font-semibold px-4 py-1.5 rounded-full border border-[#E6DFD5] bg-[#F7F5F0] hover:bg-[#2C2A29] hover:text-[#F7F5F0] text-[#2C2A29] transition-colors duration-300 cursor-pointer"
+                      >
+                        <span>
+                          {isExpanded
+                            ? lang === 'bn'
+                              ? 'কম দেখুন'
+                              : 'Show Less'
+                            : lang === 'bn'
+                            ? 'আরও পড়ুন'
+                            : 'Read More'}
+                        </span>
+                        <span>{isExpanded ? '↑' : '↓'}</span>
+                      </button>
+                    </div>
                   </div>
                 </div>
               )
