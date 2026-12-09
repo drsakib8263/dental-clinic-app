@@ -82,10 +82,103 @@ export default function Home() {
     'Our chamber was established in 2017 at the heart of Patiya Upazila, Chattogram, to bring quality dental treatment closer to people at a comparatively affordable cost under experienced registered surgeons. Our chief consultant, Dr. Asir Mosaddeque Sakib, has been providing dental care with skill, dedication, and reliability for over 10 years. Dr. Sakib earned his Bachelor of Dental Surgery (BDS) degree from Chittagong Medical College Dental Unit in 2016 and later developed specialized expertise in cosmetic dentistry, implantology, advanced root canal treatment, and laser dentistry through local and international training. Over the past decade, Dr. Sakib has successfully completed dental treatment for approximately 6,000+ patients.',
     'Sterilization of all surgical instruments following international guidelines (autoclave or modern sterilization methods), an in-house digital dental X-ray (RVG), precise root canal treatment using modern automatic rotary machines, aesthetic smile designing through cosmetic fillings, skilled surgical care, and rapid relief from severe pain through modern medication and anesthesia are our signature strengths.',
     'Treating critically ill elderly patients, pregnant women, young children, and patients who feel anxious about dental procedures is challenging, and our chamber handles these cases with consistent care and skill.',
-    'Skilled assistance, a friendly environment, giving adequate time to every patient, explaining treatment procedures and costs clearly, raising awareness about pre-treatment preparation and post-treatment precautions, informing patients about alternative options when available, and starting treatment after necessary medical investigations for conditions such as diabetes, heart, liver, kidney, or blood disorders make our chamber unique.',
+    'Skilled assistance, a friendly environment, giving adequate time to every patient, explaining treatment procedures and costs clearly, raising awareness about pre-treatment preparation and post-treatment precautions, informing patients about alternative options when available, and starting treatment after necessary medical investigations for conditions such as diabetes, heart disease, liver, kidney, or blood disorders make our chamber unique.',
     'Through this website, patients can download all their treatment documents, payment slips, and test reports online free of charge at any time, and there is also a provision to contact the doctor directly online in emergencies.',
     'Book your appointment today to protect the teeth and oral health of you and your family, and return home with a pain-free, healthy, natural smile!'
   ]
+
+  // পুরো পেজের যেকোনো জায়গার বাংলা সংখ্যা (০-৯) স্বয়ংক্রিয়ভাবে Noto Serif Bengali ফন্টে রেন্ডার করার ইফেক্ট
+  useEffect(() => {
+    if (typeof window === 'undefined') return
+
+    const wrapBengaliDigitsInTree = (rootNode) => {
+      if (!rootNode) return
+      const walker = document.createTreeWalker(
+        rootNode,
+        NodeFilter.SHOW_TEXT,
+        {
+          acceptNode(node) {
+            if (!node.nodeValue || !/[০-৯]/.test(node.nodeValue)) {
+              return NodeFilter.FILTER_REJECT
+            }
+            const parent = node.parentElement
+            if (!parent) return NodeFilter.FILTER_REJECT
+            const tag = parent.tagName
+            if (
+              tag === 'SCRIPT' ||
+              tag === 'STYLE' ||
+              tag === 'TEXTAREA' ||
+              tag === 'INPUT' ||
+              tag === 'OPTION' ||
+              parent.closest('.bn-num-serif')
+            ) {
+              return NodeFilter.FILTER_REJECT
+            }
+            return NodeFilter.FILTER_ACCEPT
+          }
+        }
+      )
+
+      const textNodes = []
+      let current
+      while ((current = walker.nextNode())) {
+        textNodes.push(current)
+      }
+
+      textNodes.forEach((textNode) => {
+        const text = textNode.nodeValue
+        const parts = text.split(/([০-৯]+)/g)
+        if (parts.length <= 1) return
+
+        const fragment = document.createDocumentFragment()
+        parts.forEach((part) => {
+          if (!part) return
+          if (/^[০-৯]+$/.test(part)) {
+            const span = document.createElement('span')
+            span.className = 'bn-num-serif'
+            span.textContent = part
+            fragment.appendChild(span)
+          } else {
+            fragment.appendChild(document.createTextNode(part))
+          }
+        })
+
+        if (textNode.parentNode) {
+          textNode.parentNode.replaceChild(fragment, textNode)
+        }
+      })
+    }
+
+    const mainEl = document.querySelector('main')
+    if (!mainEl) return
+
+    wrapBengaliDigitsInTree(mainEl)
+
+    let isApplying = false
+    const observer = new MutationObserver((mutations) => {
+      if (isApplying) return
+      isApplying = true
+      try {
+        mutations.forEach((mutation) => {
+          mutation.addedNodes.forEach((added) => {
+            if (added.nodeType === Node.ELEMENT_NODE) {
+              wrapBengaliDigitsInTree(added)
+            } else if (added.nodeType === Node.TEXT_NODE && /[০-৯]/.test(added.nodeValue || '')) {
+              if (added.parentElement) {
+                wrapBengaliDigitsInTree(added.parentElement)
+              }
+            }
+          })
+        })
+      } finally {
+        isApplying = false
+      }
+    })
+
+    observer.observe(mainEl, { childList: true, subtree: true })
+
+    return () => observer.disconnect()
+  }, [lang, showAboutModal, showPopupBooking, isContactModalOpen, showReviewModal, showChamberClosedModal, customAlert.show])
 
   const toggleTipExpand = (idx) => {
     setExpandedTips((prev) => ({
@@ -94,7 +187,7 @@ export default function Home() {
     }))
   }
 
-  // বোল্ড ছাড়া ও একটু ছোট সাইজে ১) ২) পয়েন্ট এবং Noto Serif Bengali সংখ্যার হেল্পার
+  // বোল্ড ছাড়া ও একটু ছোট সাইজে ১) ২) পয়েন্ট এবং বাংলা সংখ্যার হেল্পার
   const renderFormattedTipText = (text) => {
     const lines = text.split('\n')
     if (lines.length === 1) {
@@ -112,7 +205,7 @@ export default function Home() {
       }
       return (
         <span key={idx} className="block mb-1.5 last:mb-0">
-          <span className="bn-num-serif font-normal text-[11px] md:text-xs text-[#2C2A29] mr-1.5">
+          <span className="bn-num-serif mr-1">
             {match[1]}
           </span>
           <span>{match[2]}</span>
@@ -813,9 +906,9 @@ export default function Home() {
       titleBn: 'বাচ্চাদের জন্য যা করনীয়ঃ',
       titleEn: 'What to Do for Children:',
       textBn:
-        'বাচ্চাদের দাঁত ছয় মাস বয়স থেকে প্রাথমিক দাঁত গজানো শুরু হয়। বাচ্চার বয়স দুই বছরের ভেতরে বাচ্চাদের মুখে ২০টি দাঁত গজায়। এগুলোকে দুধদাঁত বলে। ডাক্তারি ভাষায় বলে "ডেসিডুয়াস টুথ"। বয়স ৬ বছর থেকে দুধদাঁত গুলো পড়ে স্থায়ী দাঁত উঠা শুরু হয়। বয়স ১৪ বছর পর্যন্ত ধীরে ধীরে এসব দুধ দাঁত পড়ে গিয়ে সেই জায়গায় নতুন ২০টা স্থায়ী দাঁত তৈরি হয়। আগের ২০টি দুধদাঁতের পরে উপরে নিচের পাটিতে আরো ১২ টি মোলার দাঁত(মাড়ির দাঁত যাকে বলে) মিলে মোট ৩২ টা দাঁত হয়ে থাকে। তবে শেষ ১২টি দাঁত একবারই উঠে এবং সারাজীবন থাকে। দুধদাঁত ওঠার পরপরই ডাক্তারের মাধ্যমে ফ্লুরাইড ভার্নিশ করা হলে বাচ্চাদের দাঁতে তুলনামূলক গর্ত কম হয়। যেসব বাচ্চাকে মায়ের দুধের বদলে সেরেলাক জাতীয় ফিডিং বেশি করা হয় তাদের দাঁতে দ্রুত গর্ত হতে পারে। বাচ্চাদের দুধদাঁতগুলো ক্ষয় থেকে রক্ষা করার জন্য তাদের ছোটবেলা থেকেই ব্রাশ করানোর অভ্যাস করতে হবে। অতিমিষ্টি, আঠালো খাবার, কোক-পেপসি জাতীয় সফট ড্রিংকস এগুলোর অভ্যাস করানো যাবেনা। এগুলোর বদলে ফলমূল,পুষ্টিকর সবজি, মাছ,মাংস,ডিম,ডাল, কলিজা ইত্যাদির অভ্যাস করতে হবে। একদম ছোট বাচ্চাদের ক্ষেত্রে বেবি টুথপেষ্ট সামান্য পরিমাণে নিয়ে ফিঙ্গার ব্রাশের সাহায্যে মা/বাবা ব্রাশ করিয়ে দিবেন। বাচ্চাদের দাঁতে গর্ত দেখা গেলেই বা দাঁত নড়তে থাকলে সাথে সাথে ডাক্তারের সাথে যোগাযোগ করবেন। ডাক্তার বাচ্চার দাঁতের অবস্থার উপর ভিত্তি করে চিকিৎসা সাজেস্ট করবেন অথবা প্রয়োজনীয় পরামর্শ দিয়ে দিবেন। অনুমান নির্ভর করে কোন ব্যথার ওষুধ বা অ্যান্টিবায়োটিক খাওয়াবেন না।',
+        'সাধারণত বাচ্চাদের ছয় মাস বয়স থেকে প্রাথমিক দাঁত গজানো শুরু হয়। বাচ্চার বয়স দুই বছরের ভেতরে বাচ্চাদের মুখে ২০টি দাঁত গজায়। এগুলোকে দুধদাঁত বলে। ডাক্তারি ভাষায় বলে "ডেসিডুয়াস টুথ"। বয়স ৬ বছর থেকে দুধদাঁত গুলো পড়ে স্থায়ী দাঁত উঠা শুরু হয়। বয়স ১৪ বছর পর্যন্ত ধীরে ধীরে এসব দুধ দাঁত পড়ে গিয়ে সেই জায়গায় নতুন ২০টা স্থায়ী দাঁত তৈরি হয়। আগের ২০টি দুধদাঁতের পরে উপরে নিচের পাটিতে আরো ১২ টি মোলার দাঁত(মাড়ির দাঁত যাকে বলে) মিলে মোট ৩২ টা দাঁত হয়ে থাকে। তবে শেষ ১২টি দাঁত একবারই উঠে এবং সারাজীবন থাকে। দুধদাঁত ওঠার পরপরই ডাক্তারের মাধ্যমে ফ্লুরাইড ভার্নিশ করা হলে বাচ্চাদের দাঁতে তুলনামূলক গর্ত কম হয়। যেসব বাচ্চাকে মায়ের দুধের বদলে সেরেলাক জাতীয় ফিডিং বেশি করা হয় তাদের দাঁতে দ্রুত গর্ত হতে পারে। বাচ্চাদের দুধদাঁতগুলো ক্ষয় থেকে রক্ষা করার জন্য তাদের ছোটবেলা থেকেই ব্রাশ করানোর অভ্যাস করতে হবে। অতিমিষ্টি, আঠালো খাবার, কোক-পেপসি জাতীয় সফট ড্রিংকস এগুলোর অভ্যাস করানো যাবেনা। এগুলোর বদলে ফলমূল,পুষ্টিকর সবজি, মাছ,মাংস,ডিম,ডাল, কলিজা ইত্যাদির অভ্যাস করতে হবে। একদম ছোট বাচ্চাদের ক্ষেত্রে বেবি টুথপেষ্ট সামান্য পরিমাণে নিয়ে ফিঙ্গার ব্রাশের সাহায্যে মা/বাবা ব্রাশ করিয়ে দিবেন। বাচ্চাদের দাঁতে গর্ত দেখা গেলেই বা দাঁত নড়তে থাকলে সাথে সাথে ডাক্তারের সাথে যোগাযোগ করবেন। ডাক্তার বাচ্চার দাঁতের অবস্থার উপর ভিত্তি করে চিকিৎসা সাজেস্ট করবেন অথবা প্রয়োজনীয় পরামর্শ দিয়ে দিবেন। অনুমান নির্ভর করে কোন ব্যথার ওষুধ বা অ্যান্টিবায়োটিক খাওয়াবেন না।',
       textEn:
-        'Primary teeth begin erupting in children around six months of age. Within two years of age, a child grows 20 teeth, known as milk teeth or, medically, "deciduous teeth." Starting around age 6, milk teeth shed and permanent teeth begin to erupt. Gradually up to age 14, these 20 milk teeth are replaced by 20 permanent teeth. Along with 12 molar teeth across the upper and lower jaws after those initial teeth, there are 32 teeth in total—and those last 12 molars erupt only once and stay for life. Applying fluoride varnish through a dentist soon after milk teeth erupt helps reduce cavities. Children fed Cerelac-type foods frequently instead of breast milk can develop cavities quickly. To protect milk teeth from decay, build a brushing habit from early childhood. Do not accustom children to overly sweet or sticky foods and soft drinks like Coke or Pepsi; instead, encourage fruits, nutritious vegetables, fish, meat, eggs, lentils, and liver. For very young children, parents should brush their teeth using a tiny amount of baby toothpaste with a finger brush. Contact a dentist right away if you notice a cavity or a loose tooth in a child. The dentist will recommend treatment or advice based on the tooth’s condition—do not give painkillers or antibiotics based on guesswork.'
+        'Generally, primary teeth begin erupting in children around six months of age. Within two years of age, a child grows 20 teeth, known as milk teeth or, medically, "deciduous teeth." Starting around age 6, milk teeth shed and permanent teeth begin to erupt. Gradually up to age 14, these 20 milk teeth are replaced by 20 permanent teeth. Along with 12 molar teeth across the upper and lower jaws after those initial teeth, there are 32 teeth in total—and those last 12 molars erupt only once and stay for life. Applying fluoride varnish through a dentist soon after milk teeth erupt helps reduce cavities. Children fed Cerelac-type foods frequently instead of breast milk can develop cavities quickly. To protect milk teeth from decay, build a brushing habit from early childhood. Do not accustom children to overly sweet or sticky foods and soft drinks like Coke or Pepsi; instead, encourage fruits, nutritious vegetables, fish, meat, eggs, lentils, and liver. For very young children, parents should brush their teeth using a tiny amount of baby toothpaste with a finger brush. Contact a dentist right away if you notice a cavity or a loose tooth in a child. The dentist will recommend treatment or advice based on the tooth’s condition—do not give painkillers or antibiotics based on guesswork.'
     },
     {
       id: 'tips-04',
@@ -922,18 +1015,14 @@ export default function Home() {
       />
 
       <style jsx global>{`
-        /* পুরো পেজের যেখানেই বাংলা সংখ্যা (০-৯) আছে, সেখানে Noto Serif Bengali ব্যবহার */
-        @font-face {
-          font-family: 'BnSerifDigits';
-          src: local('Noto Serif Bengali'), local('NotoSerifBengali-Regular'), local('NotoSerifBengali-Medium');
-          unicode-range: U+09E6-09EF;
-        }
         body,
         .font-body-ui {
-          font-family: 'BnSerifDigits', 'Hind Siliguri', 'Plus Jakarta Sans', sans-serif;
+          font-family: 'Hind Siliguri', 'Plus Jakarta Sans', sans-serif;
         }
         .bn-num-serif {
           font-family: 'Noto Serif Bengali', serif !important;
+          font-weight: 400 !important;
+          font-size: 0.92em;
         }
         @keyframes marquee {
           0% { transform: translateX(100%); }
@@ -1551,7 +1640,7 @@ export default function Home() {
         </div>
       )}
 
-      {/* About Us সেকশন (শুরুতে অর্ধেক লেখা দেখা যাবে, ক্লিক করলে বাকিটুকু ওপেন হবে) */}
+      {/* About Us সেকশন */}
       <section className="py-20 md:py-24 px-4 md:px-8">
         <div
           id="about-section"
