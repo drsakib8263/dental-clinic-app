@@ -94,6 +94,33 @@ export default function Home() {
     }))
   }
 
+  // বাংলা সংখ্যা ও ১) ২) পয়েন্টগুলোকে স্পষ্টভাবে Noto Serif Bengali ফন্টে দেখানোর হেল্পার
+  const renderFormattedTipText = (text) => {
+    const lines = text.split('\n')
+    if (lines.length === 1) {
+      return <span>{text}</span>
+    }
+
+    return lines.map((line, idx) => {
+      const match = line.match(/^([০-৯0-9]+\s*\))\s*(.*)$/)
+      if (!match) {
+        return (
+          <span key={idx} className="block mt-1.5">
+            {line}
+          </span>
+        )
+      }
+      return (
+        <span key={idx} className="block mb-1.5 last:mb-0">
+          <span className="bn-num-serif font-bold text-[#2C2A29] mr-1.5">
+            {match[1]}
+          </span>
+          <span>{match[2]}</span>
+        </span>
+      )
+    })
+  }
+
   const fetchBookingsCount = async () => {
     try {
       const { data, error } = await supabase
@@ -808,7 +835,7 @@ export default function Home() {
         '২) কোন প্রকার ব্যথা ছাড়া বা খাবার চিবানোর সময় হালকা ব্যথা সহ দাঁত নড়তে থাকলে সতর্ক হতে হবে। এটি মাড়ির গভীরের ইনফেকশন এর লক্ষণ',
         '৩) মুখে কোন সাদা বা লাল বা কালচে রঙের ঘা দীর্ঘদিন ধরে যদি থাকে তাহলে সতর্ক হতে হবে। এগুলা অনেক সময় ক্যান্সারের রূপ নিতে পারে।',
         '৪) চোয়ালে ব্যথা ছাড়া হঠাৎ কোন ফুলা দেখা গেলে বা আগের কোন ছোট ফুলা ধীরে ধীরে বড় হতে দেখলে সতর্ক হতে হবে। এগুলা সিস্ট বা টিউমারে রূপান্তরিত হতে পারে।',
-        '৫ ) পান-জর্দা-সুপারী বা সিগারেট খাওয়া মানুষের মুখে কোন অস্বাভাবিক পরিবর্তন দেখা গেলে (যেমন জ্বালাপোড়া/ ঘা/ মুখ খুলতে ও ঢোঁক গিলতে ব্যথা) সতর্ক হতে হবে। এগুলা ক্যান্সারে রূপ নেয়।',
+        '৫) পান-জর্দা-সুপারী বা সিগারেট খাওয়া মানুষের মুখে কোন অস্বাভাবিক পরিবর্তন দেখা গেলে (যেমন জ্বালাপোড়া/ ঘা/ মুখ খুলতে ও ঢোঁক গিলতে ব্যথা) সতর্ক হতে হবে। এগুলা ক্যান্সারে রূপ নেয়।',
         '৬) বাচ্চাদের দুধদাঁত ১ বা দেড় বছরের ভেতরে একটাও না উঠলে সতর্ক হতে হবে। এক্ষেত্রে কোন হরমোনাল বা জেনেটিক রোগের সম্ভাবনা থাকতে পারে।',
         '৭) হা করার সময় কানের পাশে ব্যাথা অনুভূত হলে বা প্রয়োজনীয় পরিমাণ মুখ খুলতে না পারলে সতর্ক হতে হবে ও ডাক্তারের পরামর্শ নিতে হবে।',
         '৮) হঠাৎ কোন দাঁতের রং পরিবর্তিত হয়ে গেলে (লালচে/গোলাপী/বাদামী) সতর্ক হতে হবে ও ডাক্তারের সাথে যোগাযোগ করতে হবে।',
@@ -891,10 +918,31 @@ export default function Home() {
     >
       <link
         rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700;800&family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@500;600;700;800&family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
       />
 
-      <style jsx>{`
+      <style jsx global>{`
+        /* বাংলা সংখ্যা ০-৯ (U+09E6 থেকে U+09EF) সর্বত্র স্পষ্টভাবে Noto Serif Bengali-তে দেখানোর জন্য */
+        @font-face {
+          font-family: 'BnSerifDigits';
+          src: local('Noto Serif Bengali'), local('NotoSerifBengali-SemiBold'), local('NotoSerifBengali-Bold');
+          unicode-range: U+09E6-09EF;
+        }
+        .font-body-ui,
+        main[data-lang='bn'],
+        main[data-lang='bn'] p,
+        main[data-lang='bn'] span,
+        main[data-lang='bn'] button,
+        main[data-lang='bn'] a,
+        main[data-lang='bn'] label,
+        main[data-lang='bn'] input,
+        main[data-lang='bn'] select,
+        main[data-lang='bn'] textarea {
+          font-family: 'BnSerifDigits', 'Hind Siliguri', 'Plus Jakarta Sans', sans-serif;
+        }
+        .bn-num-serif {
+          font-family: 'Noto Serif Bengali', serif !important;
+        }
         @keyframes marquee {
           0% { transform: translateX(100%); }
           100% { transform: translateX(-100%); }
@@ -1607,9 +1655,9 @@ export default function Home() {
                           isExpanded ? 'max-h-[2600px]' : 'max-h-24'
                         }`}
                       >
-                        <p className="font-medium text-xs md:text-sm leading-relaxed text-[#5C5852] whitespace-pre-line">
-                          {bodyText}
-                        </p>
+                        <div className="font-medium text-xs md:text-sm leading-relaxed text-[#5C5852]">
+                          {renderFormattedTipText(bodyText)}
+                        </div>
 
                         {!isExpanded && (
                           <div
