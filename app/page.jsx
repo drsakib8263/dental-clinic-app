@@ -87,7 +87,8 @@ export default function Home() {
     'Book your appointment today to protect the teeth and oral health of you and your family, and return home with a pain-free, healthy, natural smile!'
   ]
 
-  // পুরো পেজের যেকোনো জায়গার বাংলা সংখ্যা (০-৯) স্বয়ংক্রিয়ভাবে Noto Serif Bengali ফন্টে রেন্ডার করার ইফেক্ট
+  // পুরো পেজের যেকোনো জায়গার বাংলা সংখ্যা (০-৯) স্বয়ংক্রিয়ভাবে Kalpurush ফন্টে রেন্ডার করার ইফেক্ট
+  // হেডারের ভেতরে বোল্ড এবং বাকি লেখার ভেতরে নরমাল ফন্ট ওয়েট
   useEffect(() => {
     if (typeof window === 'undefined') return
 
@@ -110,7 +111,7 @@ export default function Home() {
               tag === 'TEXTAREA' ||
               tag === 'INPUT' ||
               tag === 'OPTION' ||
-              parent.closest('.bn-num-serif')
+              parent.closest('.bn-num-kalpurush')
             ) {
               return NodeFilter.FILTER_REJECT
             }
@@ -130,12 +131,16 @@ export default function Home() {
         const parts = text.split(/([০-৯]+)/g)
         if (parts.length <= 1) return
 
+        const isInsideHeader = Boolean(textNode.parentElement?.closest('header'))
+
         const fragment = document.createDocumentFragment()
         parts.forEach((part) => {
           if (!part) return
           if (/^[০-৯]+$/.test(part)) {
             const span = document.createElement('span')
-            span.className = 'bn-num-serif'
+            span.className = isInsideHeader
+              ? 'bn-num-kalpurush bn-num-header-bold'
+              : 'bn-num-kalpurush bn-num-body-normal'
             span.textContent = part
             fragment.appendChild(span)
           } else {
@@ -187,7 +192,7 @@ export default function Home() {
     }))
   }
 
-  // বোল্ড ছাড়া ও একটু ছোট সাইজে ১) ২) পয়েন্ট এবং বাংলা সংখ্যার হেল্পার
+  // লেখার ভেতরের ১) ২) পয়েন্ট এবং বাংলা সংখ্যার হেল্পার (নরমাল ফন্ট ওয়েট)
   const renderFormattedTipText = (text) => {
     const lines = text.split('\n')
     if (lines.length === 1) {
@@ -205,7 +210,7 @@ export default function Home() {
       }
       return (
         <span key={idx} className="block mb-1.5 last:mb-0">
-          <span className="bn-num-serif mr-1">
+          <span className="bn-num-kalpurush bn-num-body-normal mr-1">
             {match[1]}
           </span>
           <span>{match[2]}</span>
@@ -1011,18 +1016,29 @@ export default function Home() {
     >
       <link
         rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
       />
 
       <style jsx global>{`
+        @font-face {
+          font-family: 'KalpurushWeb';
+          src: local('Kalpurush'), local('Kalpurush ANSI'), local('Kalpurush-Regular'), url('/fonts/Kalpurush.ttf') format('truetype');
+          font-weight: 100 900;
+          font-style: normal;
+          font-display: swap;
+        }
         body,
         .font-body-ui {
           font-family: 'Hind Siliguri', 'Plus Jakarta Sans', sans-serif;
         }
-        .bn-num-serif {
-          font-family: 'Noto Serif Bengali', serif !important;
+        .bn-num-kalpurush {
+          font-family: 'KalpurushWeb', 'Kalpurush', 'Hind Siliguri', sans-serif !important;
+        }
+        .bn-num-header-bold {
+          font-weight: 700 !important;
+        }
+        .bn-num-body-normal {
           font-weight: 400 !important;
-          font-size: 0.92em;
         }
         @keyframes marquee {
           0% { transform: translateX(100%); }
