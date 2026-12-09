@@ -94,7 +94,7 @@ export default function Home() {
     }))
   }
 
-  // বাংলা সংখ্যা ও ১) ২) পয়েন্টগুলোকে স্পষ্টভাবে Noto Serif Bengali ফন্টে দেখানোর হেল্পার
+  // বোল্ড ছাড়া ও একটু ছোট সাইজে ১) ২) পয়েন্ট এবং Noto Serif Bengali সংখ্যার হেল্পার
   const renderFormattedTipText = (text) => {
     const lines = text.split('\n')
     if (lines.length === 1) {
@@ -112,7 +112,7 @@ export default function Home() {
       }
       return (
         <span key={idx} className="block mb-1.5 last:mb-0">
-          <span className="bn-num-serif font-bold text-[#2C2A29] mr-1.5">
+          <span className="bn-num-serif font-normal text-[11px] md:text-xs text-[#2C2A29] mr-1.5">
             {match[1]}
           </span>
           <span>{match[2]}</span>
@@ -918,26 +918,18 @@ export default function Home() {
     >
       <link
         rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@500;600;700;800&family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
       />
 
       <style jsx global>{`
-        /* বাংলা সংখ্যা ০-৯ (U+09E6 থেকে U+09EF) সর্বত্র স্পষ্টভাবে Noto Serif Bengali-তে দেখানোর জন্য */
+        /* পুরো পেজের যেখানেই বাংলা সংখ্যা (০-৯) আছে, সেখানে Noto Serif Bengali ব্যবহার */
         @font-face {
           font-family: 'BnSerifDigits';
-          src: local('Noto Serif Bengali'), local('NotoSerifBengali-SemiBold'), local('NotoSerifBengali-Bold');
+          src: local('Noto Serif Bengali'), local('NotoSerifBengali-Regular'), local('NotoSerifBengali-Medium');
           unicode-range: U+09E6-09EF;
         }
-        .font-body-ui,
-        main[data-lang='bn'],
-        main[data-lang='bn'] p,
-        main[data-lang='bn'] span,
-        main[data-lang='bn'] button,
-        main[data-lang='bn'] a,
-        main[data-lang='bn'] label,
-        main[data-lang='bn'] input,
-        main[data-lang='bn'] select,
-        main[data-lang='bn'] textarea {
+        body,
+        .font-body-ui {
           font-family: 'BnSerifDigits', 'Hind Siliguri', 'Plus Jakarta Sans', sans-serif;
         }
         .bn-num-serif {
