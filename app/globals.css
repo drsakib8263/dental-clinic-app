@@ -2,8 +2,7 @@
 
 @font-face {
   font-family: "Kalpurush";
-  src: url("/fonts/Kalpurush.woff2") format("woff2"),
-       url("/fonts/Kalpurush.ttf") format("truetype");
+  src: url("/fonts/Kalpurush.ttf") format("truetype");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -15,7 +14,7 @@
   --font-en-heading: "Playfair Display", Georgia, serif;
   --font-en-body: "Plus Jakarta Sans", Arial, sans-serif;
   --font-bn-heading: "Noto Serif Bengali", "Noto Serif", Georgia, serif;
-  --font-bn-body: "Hind Siliguri", Arial, sans-serif;
+  --font-bn-body: "Kalpurush", "Noto Sans Bengali", Arial, sans-serif;
 }
 
 .dark {
