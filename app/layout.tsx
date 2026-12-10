@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Playfair_Display, Plus_Jakarta_Sans, Hind_Siliguri } from "next/font/google";
+import { Playfair_Display, Plus_Jakarta_Sans, Noto_Serif_Bengali } from "next/font/google";
 import "./globals.css";
 
 const playfairDisplay = Playfair_Display({
@@ -14,10 +14,10 @@ const plusJakartaSans = Plus_Jakarta_Sans({
   variable: "--font-jakarta",
 });
 
-const hindSiliguri = Hind_Siliguri({
+const notoSerifBengali = Noto_Serif_Bengali({
   subsets: ["bengali", "latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-hind-siliguri",
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-noto-serif-bengali",
 });
 
 export const metadata: Metadata = {
@@ -59,7 +59,7 @@ export const metadata: Metadata = {
     "পটিয়া",
     "পটিয়া ডেন্টাল",
     "পটিয়াতে দাঁতের ডাক্তার",
-    "পটিয়া ডেন্টাল চেম্বার",
+    "পটিয়া ডেন্টাল চেম্বার",
   ],
   icons: {
     icon: [
@@ -142,7 +142,7 @@ export default function RootLayout({
   return (
     <html
       lang="bn"
-      className={`${playfairDisplay.variable} ${plusJakartaSans.variable} ${hindSiliguri.variable}`}
+      className={`${playfairDisplay.variable} ${plusJakartaSans.variable} ${notoSerifBengali.variable}`}
       suppressHydrationWarning
     >
       <body className="font-sans bg-[#F7F5F0] text-[#2C2A29] antialiased overflow-x-hidden">
