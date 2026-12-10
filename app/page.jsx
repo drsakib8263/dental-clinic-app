@@ -69,7 +69,7 @@ export default function Home() {
     'আমাদের ডেন্টাল ওয়েবসাইটে আপনাকে স্বাগতম!',
     'সুস্থ দাঁত ও আত্মবিশ্বাসী হাসি আপনার সুস্বাস্থ্য ও উন্নত ব্যক্তিত্ব প্রকাশের অন্যতম সহায়ক। দাঁত ও মুখের যত্ন শরীরের অন্যান্য অঙ্গের স্বাস্থ্যের সাথে অত্যন্ত ঘনিষ্ঠভাবে সম্পর্কিত। আধুনিক গবেষণাপত্রে দেখা যাচ্ছে যে ডায়াবেটিস, হৃদরোগ এবং আলঝেইমার্স ও পারকিনসন\'স ডিজিজের মত মস্তিষ্কের কিছু জটিল রোগ দাঁতের রোগের সাথে ওতপ্রোতভাবে জড়িত। বাংলাদেশের বিশাল জনসংখ্যা, লোকজনের দাঁত সম্পর্কে কম সচেতনতা ও সর্বোপরি প্রয়োজনীয় অভিজ্ঞ ডেন্টাল সার্জনের স্বল্পতার কারণে বাংলাদেশের বিপুল সংখ্যক জনগন সঠিক দাঁতের চিকিৎসা থেকে বঞ্চিত।',
     'অভিজ্ঞ রেজিস্টার্ড চিকিৎসকের সাহায্যে দাঁতের উন্নত চিকিৎসা তুলনামূলক কম খরচে আপনাদের দোরগোড়ায় পৌঁছে দেওয়ার জন্য চট্টগ্রামের পটিয়া উপজেলার প্রাণকেন্দ্রে ২০১৭ সালে প্রতিষ্ঠিত হয় আমাদের চেম্বার। আমাদের প্রধান কনসালটেন্ট ডাঃ আসির মোসাদ্দেক সাকিব দীর্ঘ ১০ বছরের অধিক সময় ধরে দক্ষতা, নিষ্ঠা ও নির্ভরযোগ্যতার সাথে ডেন্টাল চিকিৎসা সেবা দিয়ে আসছেন। ডাঃ সাকিব ২০১৬ সালে চট্টগ্রাম মেডিকেল কলেজ-ডেন্টাল ইউনিট থেকে সফলতার সাথে Bachelor of dental surgery (BDS) ডিগ্রী অর্জন করেন। এরপর দেশি ও আন্তর্জাতিক বিভিন্ন ট্রেনিংয়ের মাধ্যমে কসমেটিক ডেন্টিস্ট্রি, ইম্পান্টোলজি, অত্যাধুনিক রুট ক্যানাল ট্রিটমেন্ট, লেজার ডেন্টিস্ট্রি ইত্যাদি সেক্টরে বিশেষ দক্ষতা অর্জন করেন। ডাঃ সাকিব বিগত দশ বছরে প্রায় ৬০০০ এর অধিক রোগীর ডেন্টাল ট্রিটমেন্ট সফলতার সাথে সম্পন্ন করেছেন।',
-    'আন্তর্জাতিক গাইডলাইন অনুসারে সমস্ত প্রকার সার্জিক্যাল জিনিসের জীবাণুমুক্তকরণ (অটোক্লেভ বা আধুনিক স্টেরিলাইজেশন পদ্ধতি) , নিজস্ব ডিজিটাল ডেন্টাল এক্স-রে(RVG), অত্যাধুনিক পদ্ধতিতে অটোমেটিক রোটারি মেশিনের সাহায্যে নিঁখুত রুট ক্যানেল ট্রিটমেন্ট, কসমেটিক ফিলিং এর মাধ্যমে চমৎকার স্মাইল ডিজাইনিং, অত্যন্ত দক্ষভাবে সার্জিক্যাল চিকিৎসা, অত্যাধুনিক মেডিকেশন ও অবশকরণ পদ্ধতির মাধ্যমে তাৎক্ষনিক তীব্র ব্যথা নিরাময় - আমাদের অনন্য বৈশিষ্ট্য।',
+    'আন্তর্জাতিক গাইডলাইন অনুসারে সমস্ত প্রকার সার্জিক্যাল জিনিসের জীবাণুমুক্তকরণ (অটোক্লেভ বা আধুনিক স্টেরিলাইজেশন পদ্ধতি) , নিজস্ব ডিজিটাল ডেন্টাল এক্স-রে(RVG), অত্যাধুনিক পদ্ধতিতে অটোমেটিক রোটারি মেশিনের সাহায্যে নিঁখুত রুট ক্যানাল ট্রিটমেন্ট, কসমেটিক ফিলিং এর মাধ্যমে চমৎকার স্মাইল ডিজাইনিং, অত্যন্ত দক্ষভাবে সার্জিক্যাল চিকিৎসা, অত্যাধুনিক মেডিকেশন ও অবশকরণ পদ্ধতির মাধ্যমে তাৎক্ষনিক তীব্র ব্যথা নিরাময় - আমাদের অনন্য বৈশিষ্ট্য।',
     'গুরুতর অসুস্থ বৃদ্ধ রোগী, গর্ভবতী মহিলা, ছোট শিশু ও দাঁতের চিকিৎসা সম্পর্কে ভীত রোগীদের চিকিৎসা সেবা দেওয়া খুব চ্যালেঞ্জিং। এসব চ্যালেঞ্জিং কাজ আমাদের চেম্বারে প্রতিনিয়ত দক্ষতার সাথে সম্পন্ন করা হয়।',
     'দক্ষ এসিস্ট্যান্সি, বন্ধুসুলভ পরিবেশ, প্রতিটি রোগীকে পর্যাপ্ত সময় দেয়া, প্রতিটি চিকিৎসার পদ্ধতি ও খরচ বিশ্লেষণ করে বুঝিয়ে দেয়া, চিকিৎসার পূর্ব প্রস্তুতি ও চিকিৎসা পরবর্তী সতর্কতা ও নির্দেশনা সম্পর্কে রোগীকে সচেতন করে দেয়া, বিকল্প কোন চিকিৎসা থাকলে তা রোগীকে জানিয়ে দেয়া, ডায়াবেটিস-হৃদরোগ-লিভার-কিডনি এবং রক্তের কোন রোগ থেকে থাকলে সেগুলোর জন্য প্রয়োজনীয় পরীক্ষা-নিরীক্ষা করে চিকিৎসা শুরু করা ইত্যাদি বৈশিষ্ট্য আমাদের চেম্বারকে অনন্য করে তুলেছে।',
     'রোগীদের জন্য এই ওয়েবসাইটে তাদের চিকিৎসার সমস্ত ডকুমেন্ট,পেমেন্ট স্লিপ ও অন্যান্য টেস্টের রিপোর্ট -সবকিছু অনলাইনে ফ্রি যেকোন সময়ে ডাউনলোড করার ব্যবস্থা রয়েছে। জরুরী ভিত্তিতে ডাক্তারের সাথে যেকোন সময় সরাসরি অনলাইনে যোগাযোগের জন্য ব্যবস্থাও রয়েছে ওয়েবসাইটে।',
@@ -87,104 +87,6 @@ export default function Home() {
     'Book your appointment today to protect the teeth and oral health of you and your family, and return home with a pain-free, healthy, natural smile!'
   ]
 
-  // পুরো পেজের যেকোনো জায়গার বাংলা সংখ্যা (০-৯) স্বয়ংক্রিয়ভাবে Kalpurush ফন্টে রেন্ডার করার ইফেক্ট
-  // হেডারের ভেতরে বোল্ড এবং বাকি লেখার ভেতরে নরমাল ফন্ট ওয়েট
-  useEffect(() => {
-    if (typeof window === 'undefined') return
-
-    const wrapBengaliDigitsInTree = (rootNode) => {
-      if (!rootNode) return
-      const walker = document.createTreeWalker(
-        rootNode,
-        NodeFilter.SHOW_TEXT,
-        {
-          acceptNode(node) {
-            if (!node.nodeValue || !/[০-৯]/.test(node.nodeValue)) {
-              return NodeFilter.FILTER_REJECT
-            }
-            const parent = node.parentElement
-            if (!parent) return NodeFilter.FILTER_REJECT
-            const tag = parent.tagName
-            if (
-              tag === 'SCRIPT' ||
-              tag === 'STYLE' ||
-              tag === 'TEXTAREA' ||
-              tag === 'INPUT' ||
-              tag === 'OPTION' ||
-              parent.closest('.bn-num-kalpurush')
-            ) {
-              return NodeFilter.FILTER_REJECT
-            }
-            return NodeFilter.FILTER_ACCEPT
-          }
-        }
-      )
-
-      const textNodes = []
-      let current
-      while ((current = walker.nextNode())) {
-        textNodes.push(current)
-      }
-
-      textNodes.forEach((textNode) => {
-        const text = textNode.nodeValue
-        const parts = text.split(/([০-৯]+)/g)
-        if (parts.length <= 1) return
-
-        const isInsideHeader = Boolean(textNode.parentElement?.closest('header'))
-
-        const fragment = document.createDocumentFragment()
-        parts.forEach((part) => {
-          if (!part) return
-          if (/^[০-৯]+$/.test(part)) {
-            const span = document.createElement('span')
-            span.className = isInsideHeader
-              ? 'bn-num-kalpurush bn-num-header-bold'
-              : 'bn-num-kalpurush bn-num-body-normal'
-            span.textContent = part
-            fragment.appendChild(span)
-          } else {
-            fragment.appendChild(document.createTextNode(part))
-          }
-        })
-
-        if (textNode.parentNode) {
-          textNode.parentNode.replaceChild(fragment, textNode)
-        }
-      })
-    }
-
-    const mainEl = document.querySelector('main')
-    if (!mainEl) return
-
-    wrapBengaliDigitsInTree(mainEl)
-
-    let isApplying = false
-    const observer = new MutationObserver((mutations) => {
-      if (isApplying) return
-      isApplying = true
-      try {
-        mutations.forEach((mutation) => {
-          mutation.addedNodes.forEach((added) => {
-            if (added.nodeType === Node.ELEMENT_NODE) {
-              wrapBengaliDigitsInTree(added)
-            } else if (added.nodeType === Node.TEXT_NODE && /[০-৯]/.test(added.nodeValue || '')) {
-              if (added.parentElement) {
-                wrapBengaliDigitsInTree(added.parentElement)
-              }
-            }
-          })
-        })
-      } finally {
-        isApplying = false
-      }
-    })
-
-    observer.observe(mainEl, { childList: true, subtree: true })
-
-    return () => observer.disconnect()
-  }, [lang, showAboutModal, showPopupBooking, isContactModalOpen, showReviewModal, showChamberClosedModal, customAlert.show])
-
   const toggleTipExpand = (idx) => {
     setExpandedTips((prev) => ({
       ...prev,
@@ -192,7 +94,7 @@ export default function Home() {
     }))
   }
 
-  // লেখার ভেতরের ১) ২) পয়েন্ট এবং বাংলা সংখ্যার হেল্পার (নরমাল ফন্ট ওয়েট)
+  // লেখার ভেতরের ১) ২) পয়েন্ট এবং বাংলা লেখার হেল্পার
   const renderFormattedTipText = (text) => {
     const lines = text.split('\n')
     if (lines.length === 1) {
@@ -210,9 +112,7 @@ export default function Home() {
       }
       return (
         <span key={idx} className="block mb-1.5 last:mb-0">
-          <span className="bn-num-kalpurush bn-num-body-normal mr-1">
-            {match[1]}
-          </span>
+          <span className="mr-1">{match[1]}</span>
           <span>{match[2]}</span>
         </span>
       )
@@ -1016,29 +916,38 @@ export default function Home() {
     >
       <link
         rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
       />
 
       <style jsx global>{`
         @font-face {
           font-family: 'KalpurushWeb';
           src: local('Kalpurush'), local('Kalpurush ANSI'), local('Kalpurush-Regular'), url('/fonts/Kalpurush.ttf') format('truetype');
-          font-weight: 100 900;
+          font-weight: normal;
           font-style: normal;
           font-display: swap;
         }
-        body,
-        .font-body-ui {
-          font-family: 'Hind Siliguri', 'Plus Jakarta Sans', sans-serif;
+        main[data-lang="bn"],
+        main[data-lang="bn"] .font-body-ui {
+          font-family: 'KalpurushWeb', 'Kalpurush', 'Noto Serif Bengali', sans-serif;
         }
-        .bn-num-kalpurush {
-          font-family: 'KalpurushWeb', 'Kalpurush', 'Hind Siliguri', sans-serif !important;
+        main[data-lang="en"],
+        main[data-lang="en"] .font-body-ui {
+          font-family: 'Plus Jakarta Sans', 'KalpurushWeb', 'Kalpurush', sans-serif;
         }
-        .bn-num-header-bold {
-          font-weight: 700 !important;
+        main[data-lang="bn"] h1,
+        main[data-lang="bn"] h2,
+        main[data-lang="bn"] h3,
+        main[data-lang="bn"] h4,
+        main[data-lang="bn"] .font-heading {
+          font-family: 'Noto Serif Bengali', serif;
         }
-        .bn-num-body-normal {
-          font-weight: 400 !important;
+        main[data-lang="en"] h1,
+        main[data-lang="en"] h2,
+        main[data-lang="en"] h3,
+        main[data-lang="en"] h4,
+        main[data-lang="en"] .font-heading {
+          font-family: 'Playfair Display', 'Noto Serif Bengali', serif;
         }
         @keyframes marquee {
           0% { transform: translateX(100%); }
@@ -1120,7 +1029,7 @@ export default function Home() {
             />
           </div>
           <div className="flex flex-col shrink-0">
-            <span className="font-bold text-xs sm:text-sm xl:text-lg tracking-tight whitespace-nowrap text-[#2C2A29]">
+            <span className="font-heading font-bold text-xs sm:text-sm xl:text-lg tracking-tight whitespace-nowrap text-[#2C2A29]">
               {t[lang].title}
             </span>
             <span className="text-[9px] xl:text-[10px] font-semibold text-[#A68A64] uppercase tracking-wider whitespace-nowrap">
@@ -1203,7 +1112,7 @@ export default function Home() {
                 : 'bg-rose-600 ring-4 ring-rose-600/20'
             }`}
           ></span>
-          <span className={!isFriday && chamberNotice.isClosed ? 'notice-kalpurush' : ''}>
+          <span>
             {isFriday
               ? lang === 'bn'
                 ? 'আজ শুক্রবার, চেম্বার সম্পূর্ণ বন্ধ রয়েছে'
@@ -2034,7 +1943,7 @@ export default function Home() {
               <div className="w-10 h-10 rounded-full bg-[#F7F5F0] text-[#2C2A29] flex items-center justify-center overflow-hidden p-0.5">
                 <img src="/doctor_icon.png" alt={t[lang].title} className="w-full h-full object-contain" />
               </div>
-              <span className="font-bold text-lg text-[#F7F5F0] tracking-tight">
+              <span className="font-heading font-bold text-lg text-[#F7F5F0] tracking-tight">
                 {t[lang].title}
               </span>
             </div>
@@ -2214,7 +2123,7 @@ export default function Home() {
             <h3 className="font-heading text-2xl font-bold text-[#2C2A29]">
               {lang === 'bn' ? chamberNotice.titleBn : chamberNotice.titleEn}
             </h3>
-            <p className="notice-kalpurush text-sm md:text-base leading-relaxed text-[#2C2A29]">
+            <p className="text-sm md:text-base leading-relaxed text-[#2C2A29]">
               {lang === 'bn' ? chamberNotice.messageBn : chamberNotice.messageEn}
             </p>
             <button type="button" onClick={() => setShowChamberClosedModal(false)} className="w-full bg-[#2C2A29] text-[#F7F5F0] hover:bg-[#A68A64] transition-colors duration-300 rounded-full px-7 py-3 font-semibold cursor-pointer">
