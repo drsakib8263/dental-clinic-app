@@ -212,7 +212,7 @@ export default function IntroductionToDentistry() {
 
       {/* ফুটার */}
       <footer className="max-w-7xl mx-auto bg-[#2C2A29] text-[#D8CFC4] py-6 px-6 rounded-2xl border border-[#A68A64]/25 flex flex-col sm:flex-row items-center justify-between text-xs text-[#D8CFC4]/75 gap-4">
-        <p>© {new Date().getFullYear()} Dr. Sakib Dental Care. All rights reserved.</p>
+        <p>© 2026 Dr. Sakib Dental Care. All rights reserved.</p>
         <p className="font-medium text-[#A68A64]">
           developed by own(Dr. Asir Mosaddeque Sakib)
         </p>
