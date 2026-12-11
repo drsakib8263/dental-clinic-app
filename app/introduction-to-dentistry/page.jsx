@@ -22,44 +22,116 @@ export default function IntroductionToDentistry() {
       brandName: 'ডাঃ আসির মোসাদ্দেক সাকিব',
       brandSub: 'ওরাল এন্ড ডেন্টাল সার্জন',
       aboutDentistryMenu: 'ডেন্টিস্ট্রি সম্পর্কে',
-      title: 'ডেন্টিস্ট্রি পরিচিতি',
-      subtitle: 'মুখের স্বাস্থ্য, ডেন্টাল কেয়ার ও আধুনিক চিকিৎসার মূলভিত্তি',
-      introTitle: 'আধুনিক ডেন্টিস্ট্রি ও ওরাল হেলথ',
-      introDesc: 'মুখের স্বাস্থ্য কেবল সুন্দর হাসির সাথেই যুক্ত নয়, এটি আপনার সামগ্রিক শারীরিক সুস্বাস্থ্যের একটি বড় চাবিকাঠি। নিয়মিত ডেন্টাল চেকআপ এবং সঠিক সময়ে সঠিক চিকিৎসা গ্রহণের মাধ্যমে বড় ধরনের অনেক শারীরিক জটিলতা এড়ানো সম্ভব।',
-      pointsTitle: 'কেন ডেন্টিস্ট্রি সম্পর্কে সচেতনতা জরুরি?',
-      point1Title: '১. ক্যাভিটি ও দাঁতের ক্ষয় রোধ',
-      point1Desc: 'নিয়মিত ব্রাশ ও ফ্লসিংয়ের মাধ্যমে দাঁতে প্লাক জমা হওয়া রোধ করা যায়, যা ক্যাভিটি সৃষ্টিতে বাধা দেয়।',
-      point2Title: '২. মাড়ির রোগ প্রতিরোধ',
-      point2Desc: 'জিঞ্জিভাইটিস বা পিরিয়ডন্টাইটিসের মতো মাড়ির ইনফেকশন এড়াতে প্রাথমিক সচেতনতা অত্যন্ত কার্যকর।',
-      point3Title: '৩. সামগ্রিক স্বাস্থ্যের সুরক্ষা',
-      point3Desc: 'মুখের ভেতরের ব্যাকটেরিয়া রক্তনালীর মাধ্যমে হৃদরোগ বা ডায়াবেটিসের মতো জটিলতা বাড়াতে পারে, তাই ওরাল হাইজিন অত্যন্ত জরুরি।'
+      pageTitle: 'ডেন্টিস্ট্রি পরিচিতি',
+      historyBox: {
+        id: 'dent-01',
+        title: 'ডেন্টিস্ট্রির ইতিহাস',
+        desc: 'প্রাচীনকাল থেকে আধুনিক চিকিৎসা বিজ্ঞান পর্যন্ত ডেন্টিস্ট্রির ক্রমবিকাশ, দাঁত ও মুখের চিকিৎসার ঐতিহাসিক পথচলা এবং আধুনিক প্রযুক্তির সংযোজন।'
+      },
+      branchesHeading: 'ডেন্টিস্ট্রির প্রধান শাখা সমূহ',
+      branches: [
+        {
+          id: 'dent-02',
+          title: 'কনজারভেটিভ ডেন্টিস্ট্রি',
+          desc: 'দাঁতের ক্ষয় বা ক্যাভিটি রোধ, ফিলিং, রুট ক্যানাল থেরাপি ও নান্দনিক চিকিৎসার মাধ্যমে প্রাকৃতিক দাঁত সংরক্ষণ।'
+        },
+        {
+          id: 'dent-03',
+          title: 'ম্যাক্সিলোফেসিয়াল সার্জারি',
+          desc: 'আককেল দাঁত অপসারণ, চোয়াল ও মুখগহ্বরের সার্জারি, সিস্ট বা টিউমার চিকিৎসা এবং আঘাতজনিত জটিলতার সার্জিক্যাল সমাধান।'
+        },
+        {
+          id: 'dent-04',
+          title: 'অর্থোডন্টিক ডেন্টিস্ট্রি',
+          desc: 'আঁকাবাঁকা বা ফাঁকা দাঁত সোজা করা, চোয়ালের সামঞ্জস্য রক্ষা এবং ব্রেসেস বা অ্যালাইনারের মাধ্যমে সঠিক কামড় ও হাসির সৌন্দর্য গঠন।'
+        },
+        {
+          id: 'dent-05',
+          title: 'প্রস্থোডন্টিক ডেন্টিস্ট্রি',
+          desc: 'হারিয়ে যাওয়া দাঁতের পরিবর্তে ক্রাউন, ব্রিজ, ডেঞ্চার ও ডেন্টাল ইমপ্ল্যান্টের মাধ্যমে কার্যকারিতা ও মুখের গঠন পুনরুদ্ধার।'
+        },
+        {
+          id: 'dent-06',
+          title: 'পেডিয়াট্রিক ডেন্টিস্ট্রি',
+          desc: 'শিশু ও কিশোরদের দুধ দাঁত এবং স্থায়ী দাঁতের যত্ন, ক্যাভিটি প্রতিরোধ ও কোমল পরিবেশে শিশুদের ডেন্টাল চিকিৎসা।'
+        }
+      ]
     },
     en: {
       brandName: 'Dr. Asir Mosaddeque Sakib',
       brandSub: 'Oral & Dental Surgeon',
       aboutDentistryMenu: 'About Dentistry',
-      title: 'Introduction to Dentistry',
-      subtitle: 'The Foundation of Oral Health, Dental Care & Modern Treatments',
-      introTitle: 'Modern Dentistry & Oral Health',
-      introDesc: 'Oral health is not just about a beautiful smile; it is a major key to your overall physical well-being. Regular dental checks and timely interventions can prevent major health complications.',
-      pointsTitle: 'Why Dental Awareness Matters?',
-      point1Title: '1. Preventing Cavities & Decay',
-      point1Desc: 'Regular brushing and flossing prevent plaque buildup, which stops cavities from forming.',
-      point2Title: '2. Gum Disease Prevention',
-      point2Desc: 'Early awareness is extremely effective in avoiding gum infections like gingivitis or periodontitis.',
-      point3Title: '3. Protecting Overall Health',
-      point3Desc: 'Oral bacteria can enter the bloodstream and worsen conditions like heart disease or diabetes, making oral hygiene crucial.'
+      pageTitle: 'Introduction to Dentistry',
+      historyBox: {
+        id: 'dent-01',
+        title: 'History of Dentistry',
+        desc: 'The evolution of dentistry from ancient oral care practices to modern clinical science and advanced dental technology.'
+      },
+      branchesHeading: 'Major Branches of Dentistry',
+      branches: [
+        {
+          id: 'dent-02',
+          title: 'Conservative Dentistry',
+          desc: 'Preserving natural teeth through caries management, restorations, root canal care, and aesthetic tooth conservation.'
+        },
+        {
+          id: 'dent-03',
+          title: 'Maxillofacial Surgery',
+          desc: 'Impacted wisdom tooth removal, oral and jaw surgeries, pathology management, and surgical care for facial trauma.'
+        },
+        {
+          id: 'dent-04',
+          title: 'Orthodontic Dentistry',
+          desc: 'Aligning crooked or spaced teeth, guiding jaw growth, and improving bite alignment and smile aesthetics.'
+        },
+        {
+          id: 'dent-05',
+          title: 'Prosthodontic Dentistry',
+          desc: 'Restoring missing teeth and oral function with crowns, bridges, dentures, and implant-supported prostheses.'
+        },
+        {
+          id: 'dent-06',
+          title: 'Pediatric Dentistry',
+          desc: 'Preventive and restorative dental care tailored for infants, children, and adolescents in a gentle setting.'
+        }
+      ]
     }
   }
 
   const navLinks = [
     { href: '/', labelBn: 'হোম', labelEn: 'Home', isCurrent: false },
     { href: '/#about-section', labelBn: 'আমাদের সম্পর্কে', labelEn: 'About Us', isCurrent: false },
-    { href: '/introduction-to-dentistry', labelBn: content[lang].aboutDentistryMenu, labelEn: content[lang].aboutDentistryMenu, isCurrent: true },
+    {
+      href: '/introduction-to-dentistry',
+      labelBn: content[lang].aboutDentistryMenu,
+      labelEn: content[lang].aboutDentistryMenu,
+      isCurrent: true
+    },
     { href: '/services', labelBn: 'সার্ভিস সমূহ', labelEn: 'Services', isCurrent: false },
     { href: '/gallery', labelBn: 'গ্যালারি', labelEn: 'Gallery', isCurrent: false },
     { href: '/#contact-section', labelBn: 'যোগাযোগ', labelEn: 'Contact Us', isCurrent: false },
   ]
+
+  const renderPhotoBox = (id, title) => (
+    <div className="w-full h-52 sm:h-56 bg-[#F7F5F0] relative overflow-hidden border-b border-[#E6DFD5] flex items-center justify-center">
+      <img
+        src={`/dentistry/${id}.jpg`}
+        alt={title}
+        className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+        onError={(e) => {
+          if (!e.currentTarget.dataset.triedJpeg) {
+            e.currentTarget.dataset.triedJpeg = 'true'
+            e.currentTarget.src = `/dentistry/${id}.jpeg`
+          } else {
+            e.currentTarget.style.display = 'none'
+          }
+        }}
+      />
+      <span className="pointer-events-none select-none text-xs font-semibold text-[#5C5852]/70 tracking-wide">
+        {lang === 'bn' ? 'ছবির স্থান (public/dentistry)' : 'Photo Slot (public/dentistry)'}
+      </span>
+    </div>
+  )
 
   return (
     <main
@@ -124,7 +196,7 @@ export default function IntroductionToDentistry() {
         </div>
       </header>
 
-      {/* হ্যামবার্গার / মোবাইল ড্রপডাউন মেনু (স্ক্রলের যেকোনো জায়গা থেকে খুলবে) */}
+      {/* হ্যামবার্গার / মোবাইল ড্রপডাউন মেনু */}
       {mobileMenuOpen && (
         <nav
           aria-label="Mobile Navigation"
@@ -149,65 +221,52 @@ export default function IntroductionToDentistry() {
 
       {/* মূল কন্টেন্ট সেকশন */}
       <section className="max-w-7xl mx-auto space-y-8 mb-16">
-
-        {/* হেডার ব্যানার */}
-        <div className="p-8 md:p-12 rounded-2xl border border-[#E6DFD5] bg-[#FCFBF9] text-center space-y-4 transition-colors duration-300">
-          <span className="text-[#A68A64] bg-[#F7F5F0] border border-[#E6DFD5] text-xs font-semibold px-4 py-1.5 rounded-full uppercase tracking-widest inline-block">
-            {lang === 'bn' ? 'ডেন্টাল গাইড' : 'Overview'}
-          </span>
-          <h1 className="font-heading text-3xl md:text-5xl font-extrabold tracking-tight text-[#2C2A29]">
-            {content[lang].title}
+        {/* ছোট টাইটেল বক্স: ডেন্টিস্ট্রি পরিচিতি */}
+        <div className="max-w-xl mx-auto px-6 py-4 rounded-2xl border border-[#E6DFD5] bg-[#FCFBF9] text-center transition-colors duration-300">
+          <h1 className="font-heading text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-[#2C2A29]">
+            {content[lang].pageTitle}
           </h1>
-          <p className="text-sm md:text-base max-w-2xl mx-auto font-medium text-[#5C5852]">
-            {content[lang].subtitle}
-          </p>
         </div>
 
-        {/* প্রধান বিবরণ */}
-        <div className="p-6 md:p-10 rounded-2xl border border-[#E6DFD5] bg-[#FCFBF9] space-y-4 transition-colors duration-300">
-          <h2 className="font-heading text-2xl md:text-3xl font-bold text-[#2C2A29]">
-            {content[lang].introTitle}
-          </h2>
-          <p className="text-sm md:text-base leading-relaxed text-[#5C5852]">
-            {content[lang].introDesc}
-          </p>
-        </div>
-
-        {/* পয়েন্টসমূহ */}
-        <div className="space-y-6">
-          <h2 className="font-heading text-2xl md:text-3xl font-bold text-center text-[#2C2A29]">
-            {content[lang].pointsTitle}
-          </h2>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-
-            <div className="p-6 rounded-2xl border border-[#E6DFD5] bg-[#FCFBF9] hover:border-[#A68A64] transition-colors duration-300 space-y-3">
-              <div className="w-12 h-12 rounded-full flex items-center justify-center text-xl bg-[#2C2A29] text-[#F7F5F0]">
-                🦷
-              </div>
-              <h3 className="font-heading text-lg font-bold text-[#2C2A29]">{content[lang].point1Title}</h3>
-              <p className="text-xs md:text-sm leading-relaxed text-[#5C5852]">{content[lang].point1Desc}</p>
-            </div>
-
-            <div className="p-6 rounded-2xl border border-[#E6DFD5] bg-[#FCFBF9] hover:border-[#A68A64] transition-colors duration-300 space-y-3">
-              <div className="w-12 h-12 rounded-full flex items-center justify-center text-xl bg-[#2C2A29] text-[#F7F5F0]">
-                🛡️
-              </div>
-              <h3 className="font-heading text-lg font-bold text-[#2C2A29]">{content[lang].point2Title}</h3>
-              <p className="text-xs md:text-sm leading-relaxed text-[#5C5852]">{content[lang].point2Desc}</p>
-            </div>
-
-            <div className="p-6 rounded-2xl border border-[#E6DFD5] bg-[#FCFBF9] hover:border-[#A68A64] transition-colors duration-300 space-y-3">
-              <div className="w-12 h-12 rounded-full flex items-center justify-center text-xl bg-[#2C2A29] text-[#F7F5F0]">
-                ⭐
-              </div>
-              <h3 className="font-heading text-lg font-bold text-[#2C2A29]">{content[lang].point3Title}</h3>
-              <p className="text-xs md:text-sm leading-relaxed text-[#5C5852]">{content[lang].point3Desc}</p>
-            </div>
-
+        {/* ১ম বক্স: ডেন্টিস্ট্রির ইতিহাস */}
+        <article className="max-w-3xl mx-auto rounded-2xl border border-[#E6DFD5] bg-[#FCFBF9] hover:border-[#A68A64] transition-all duration-300 overflow-hidden group">
+          {renderPhotoBox(content[lang].historyBox.id, content[lang].historyBox.title)}
+          <div className="p-6 md:p-8 space-y-2.5">
+            <h2 className="font-heading text-xl md:text-2xl font-bold text-[#2C2A29] group-hover:text-[#A68A64] transition-colors duration-300">
+              {content[lang].historyBox.title}
+            </h2>
+            <p className="text-xs sm:text-sm md:text-base leading-relaxed text-[#5C5852]">
+              {content[lang].historyBox.desc}
+            </p>
           </div>
+        </article>
+
+        {/* সেকশন হেডিং বক্স: ডেন্টিস্ট্রির প্রধান শাখা সমূহ */}
+        <div className="p-5 md:p-6 rounded-2xl border border-[#E6DFD5] bg-[#FCFBF9] text-center transition-colors duration-300">
+          <h2 className="font-heading text-2xl md:text-3xl font-bold text-[#2C2A29]">
+            {content[lang].branchesHeading}
+          </h2>
         </div>
 
+        {/* ২য় থেকে ৬ষ্ঠ বক্স (মোট ৬টি বক্সের বাকি ৫টি শাখা) */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+          {content[lang].branches.map((branch) => (
+            <article
+              key={branch.id}
+              className="rounded-2xl border border-[#E6DFD5] bg-[#FCFBF9] hover:border-[#A68A64] transition-all duration-300 overflow-hidden flex flex-col justify-between group"
+            >
+              {renderPhotoBox(branch.id, branch.title)}
+              <div className="p-6 flex-1 flex flex-col justify-start space-y-2.5">
+                <h3 className="font-heading text-lg md:text-xl font-bold text-[#2C2A29] leading-snug group-hover:text-[#A68A64] transition-colors duration-300">
+                  {branch.title}
+                </h3>
+                <p className="text-xs sm:text-sm leading-relaxed text-[#5C5852]">
+                  {branch.desc}
+                </p>
+              </div>
+            </article>
+          ))}
+        </div>
       </section>
 
       {/* ফুটার */}
@@ -217,7 +276,6 @@ export default function IntroductionToDentistry() {
           developed by own(Dr. Asir Mosaddeque Sakib)
         </p>
       </footer>
-
     </main>
   )
 }
