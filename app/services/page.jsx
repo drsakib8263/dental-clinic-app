@@ -452,7 +452,7 @@ export default function ServicesPage() {
       {/* ফুটার */}
       <footer className="bg-[#2C2A29] text-[#D8CFC4] py-8 border-t border-[#A68A64]/25">
         <div className="max-w-7xl mx-auto px-4 md:px-8 flex flex-col sm:flex-row items-center justify-between text-xs text-[#D8CFC4]/75 gap-4">
-          <p>© {new Date().getFullYear()} Dr. Sakib Dental Care. All rights reserved.</p>
+          <p>© 2026 Dr. Sakib Dental Care. All rights reserved.</p>
           <p className="font-medium text-[#A68A64]">
             developed by own(Dr. Asir Mosaddeque Sakib)
           </p>
