@@ -114,10 +114,13 @@ export default function IntroductionToDentistry() {
 
   const renderPhotoBox = (id, title) => (
     <div className="w-full h-52 sm:h-56 bg-[#F7F5F0] relative overflow-hidden border-b border-[#E6DFD5] flex items-center justify-center">
+      <span className="pointer-events-none select-none text-xs font-semibold text-[#5C5852]/70 tracking-wide z-0">
+        {lang === 'bn' ? 'ছবির স্থান (public/dentistry)' : 'Photo Slot (public/dentistry)'}
+      </span>
       <img
         src={`/dentistry/${id}.jpg`}
         alt={title}
-        className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+        className="w-full h-full object-cover group-hover:scale-105 transition duration-500 relative z-10"
         onError={(e) => {
           if (!e.currentTarget.dataset.triedJpeg) {
             e.currentTarget.dataset.triedJpeg = 'true'
@@ -127,9 +130,6 @@ export default function IntroductionToDentistry() {
           }
         }}
       />
-      <span className="pointer-events-none select-none text-xs font-semibold text-[#5C5852]/70 tracking-wide">
-        {lang === 'bn' ? 'ছবির স্থান (public/dentistry)' : 'Photo Slot (public/dentistry)'}
-      </span>
     </div>
   )
 
