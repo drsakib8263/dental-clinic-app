@@ -565,7 +565,15 @@ export default function PrescriptionLookupPage() {
   }
 
   return (
-    <main className="min-h-screen bg-[#F7F5F0] text-[#2C2A29] px-4 py-8 sm:py-12 md:py-16">
+    <main
+      data-lang={lang}
+      className="font-body-ui min-h-screen bg-[#F7F5F0] text-[#2C2A29] px-4 py-8 sm:py-12 md:py-16 transition-colors duration-300"
+    >
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700;800&family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      />
+
       <div className="max-w-2xl mx-auto space-y-5 sm:space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-2.5 sm:gap-3">
           <a
@@ -595,7 +603,7 @@ export default function PrescriptionLookupPage() {
 
         <div className="rounded-3xl border border-[#E6DFD5] bg-[#FCFBF9] p-5 sm:p-6 md:p-8 shadow-sm space-y-5">
           <div className="space-y-1.5">
-            <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-[#2C2A29]">
+            <h1 className="font-heading text-xl sm:text-2xl md:text-3xl font-bold text-[#2C2A29]">
               {t.title}
             </h1>
             <p className="text-xs sm:text-sm text-[#5C5852] leading-relaxed">

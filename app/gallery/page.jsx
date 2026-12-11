@@ -1,14 +1,14 @@
 'use client'
 
 import { useState, useEffect } from 'react'
+import Link from 'next/link'
 
 export default function GalleryPage() {
   const [lang, setLang] = useState('bn')
-    const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [selectedModalIndex, setSelectedModalIndex] = useState(null)
   const [activeGalleryType, setActiveGalleryType] = useState('chamber')
 
-  
   const chamberImages = Array.from({ length: 20 }, (_, i) => {
     const num = String(i + 1).padStart(2, '0')
     return {
@@ -55,6 +55,26 @@ export default function GalleryPage() {
     setSelectedModalIndex((prev) => (prev === currentImagesList.length - 1 ? 0 : prev + 1))
   }
 
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        setSelectedModalIndex(null)
+        setMobileMenuOpen(false)
+      }
+    }
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [])
+
+  const navItems = [
+    { href: '/', labelBn: 'হোম', labelEn: 'Home', active: false },
+    { href: '/#about-section', labelBn: 'আমাদের সম্পর্কে', labelEn: 'About Us', active: false },
+    { href: '/introduction-to-dentistry', labelBn: 'ডেন্টিস্ট্রি সম্পর্কে', labelEn: 'About Dentistry', active: false },
+    { href: '/services', labelBn: 'সার্ভিস সমূহ', labelEn: 'Services', active: false },
+    { href: '/gallery', labelBn: 'গ্যালারি', labelEn: 'Gallery', active: true },
+    { href: '/#contact-section', labelBn: 'যোগাযোগ', labelEn: 'Contact Us', active: false },
+  ]
+
   return (
     <main
       data-lang={lang}
@@ -65,17 +85,16 @@ export default function GalleryPage() {
         href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700;800&family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
       />
 
-      {/* টপ ন্যাভিগেশন, ডার্ক মোড, ল্যাঙ্গুয়েজ টগল ও হ্যামবার্গার বাটন */}
+      {/* টপ ন্যাভিগেশন, ল্যাঙ্গুয়েজ টগল ও হ্যামবার্গার বাটন */}
       <div className="max-w-6xl mx-auto flex justify-between items-center gap-2 mb-8 relative z-50">
-        <a
+        <Link
           href="/"
           className="bg-[#2C2A29] text-[#F7F5F0] hover:bg-[#A68A64] font-semibold px-4 sm:px-5 py-2.5 rounded-full transition-colors duration-300 text-xs sm:text-sm"
         >
           {lang === 'bn' ? '← হোম পেজে ফিরে যান' : '← Back to Home'}
-        </a>
+        </Link>
 
         <div className="flex items-center gap-2">
-          
           <button
             type="button"
             onClick={() => setLang(lang === 'bn' ? 'en' : 'bn')}
@@ -96,28 +115,29 @@ export default function GalleryPage() {
         </div>
       </div>
 
-      {/* হ্যামবার্গার ড্রপডাউন মেনু (স্ক্রলের যেকোনো পজিশন থেকে খুলবে) */}
+      {/* হ্যামবার্গার ড্রপডাউন মেনু */}
       {mobileMenuOpen && (
-        <div className="fixed inset-x-4 top-[88px] z-50 max-w-6xl mx-auto p-4 rounded-2xl border border-[#E6DFD5] bg-[#FCFBF9] shadow-xl space-y-2 font-semibold text-sm text-[#2C2A29] max-h-[75vh] overflow-y-auto">
-          <a href="/" onClick={() => setMobileMenuOpen(false)} className="block py-2 px-3 rounded-xl border-b border-[#E6DFD5]">
-            {lang === 'bn' ? 'হোম' : 'Home'}
-          </a>
-          <a href="/#about-section" onClick={() => setMobileMenuOpen(false)} className="block py-2 px-3 rounded-xl border-b border-[#E6DFD5] text-[#5C5852]">
-            {lang === 'bn' ? 'আমাদের সম্পর্কে' : 'About Us'}
-          </a>
-          <a href="/introduction-to-dentistry" onClick={() => setMobileMenuOpen(false)} className="block py-2 px-3 rounded-xl border-b border-[#E6DFD5] text-[#5C5852]">
-            {lang === 'bn' ? 'ডেন্টিস্ট্রি সম্পর্কে' : 'About Dentistry'}
-          </a>
-          <a href="/services" onClick={() => setMobileMenuOpen(false)} className="block py-2 px-3 rounded-xl border-b border-[#E6DFD5] text-[#5C5852]">
-            {lang === 'bn' ? 'সার্ভিস সমূহ' : 'Services'}
-          </a>
-          <a href="/gallery" onClick={() => setMobileMenuOpen(false)} className="block py-2 px-3 rounded-xl border-b border-[#E6DFD5] text-[#A68A64]">
-            {lang === 'bn' ? 'গ্যালারি' : 'Gallery'}
-          </a>
-          <a href="/#contact-section" onClick={() => setMobileMenuOpen(false)} className="block py-2 px-3 rounded-xl text-[#5C5852]">
-            {lang === 'bn' ? 'যোগাযোগ' : 'Contact Us'}
-          </a>
-        </div>
+        <nav
+          aria-label="Mobile Navigation"
+          className="fixed inset-x-4 top-[88px] z-50 max-w-6xl mx-auto p-4 rounded-2xl border border-[#E6DFD5] bg-[#FCFBF9] shadow-xl space-y-2 font-semibold text-sm text-[#2C2A29] max-h-[75vh] overflow-y-auto"
+        >
+          {navItems.map((item, idx) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              onClick={() => setMobileMenuOpen(false)}
+              className={`block py-2 px-3 rounded-xl transition-colors ${
+                idx < navItems.length - 1 ? 'border-b border-[#E6DFD5]' : ''
+              } ${
+                item.active
+                  ? 'text-[#A68A64]'
+                  : 'text-[#5C5852] hover:text-[#2C2A29] hover:bg-[#F7F5F0]'
+              }`}
+            >
+              {lang === 'bn' ? item.labelBn : item.labelEn}
+            </Link>
+          ))}
+        </nav>
       )}
 
       <div className="max-w-6xl mx-auto bg-[#FCFBF9] p-6 sm:p-8 md:p-12 rounded-2xl border border-[#E6DFD5] relative z-10 space-y-16 transition-colors duration-300">
@@ -150,6 +170,7 @@ export default function GalleryPage() {
 
           <div className="relative flex items-center justify-center overflow-hidden py-4">
             <button
+              type="button"
               onClick={prevChamber}
               aria-label="Previous Chamber Image"
               className="absolute left-1 md:left-4 z-30 w-9 h-9 md:w-12 md:h-12 rounded-full bg-[#2C2A29] text-[#F7F5F0] hover:bg-[#A68A64] flex items-center justify-center text-lg md:text-xl transition-colors duration-300 cursor-pointer"
@@ -196,6 +217,7 @@ export default function GalleryPage() {
             </div>
 
             <button
+              type="button"
               onClick={nextChamber}
               aria-label="Next Chamber Image"
               className="absolute right-1 md:right-4 z-30 w-9 h-9 md:w-12 md:h-12 rounded-full bg-[#2C2A29] text-[#F7F5F0] hover:bg-[#A68A64] flex items-center justify-center text-lg md:text-xl transition-colors duration-300 cursor-pointer"
@@ -220,6 +242,7 @@ export default function GalleryPage() {
 
           <div className="relative flex items-center justify-center overflow-hidden py-4">
             <button
+              type="button"
               onClick={prevPatient}
               aria-label="Previous Patient Image"
               className="absolute left-1 md:left-4 z-30 w-9 h-9 md:w-12 md:h-12 rounded-full bg-[#2C2A29] text-[#F7F5F0] hover:bg-[#A68A64] flex items-center justify-center text-lg md:text-xl transition-colors duration-300 cursor-pointer"
@@ -266,6 +289,7 @@ export default function GalleryPage() {
             </div>
 
             <button
+              type="button"
               onClick={nextPatient}
               aria-label="Next Patient Image"
               className="absolute right-1 md:right-4 z-30 w-9 h-9 md:w-12 md:h-12 rounded-full bg-[#2C2A29] text-[#F7F5F0] hover:bg-[#A68A64] flex items-center justify-center text-lg md:text-xl transition-colors duration-300 cursor-pointer"
@@ -289,6 +313,7 @@ export default function GalleryPage() {
           >
             {/* ক্লোজ বাটন */}
             <button
+              type="button"
               onClick={() => setSelectedModalIndex(null)}
               className="absolute top-3 right-3 z-40 bg-[#2C2A29] text-[#F7F5F0] hover:bg-[#A68A64] font-bold w-10 h-10 rounded-full flex items-center justify-center transition-colors duration-300 cursor-pointer text-lg"
             >
@@ -300,6 +325,7 @@ export default function GalleryPage() {
 
               {/* প্রিভিয়াস বাটন */}
               <button
+                type="button"
                 onClick={prevModalSlide}
                 aria-label="Previous Modal Slide"
                 className="absolute left-1 md:left-2 z-30 w-10 h-10 md:w-12 md:h-12 rounded-full bg-[#2C2A29] text-[#F7F5F0] hover:bg-[#A68A64] flex items-center justify-center text-xl transition-colors duration-300 cursor-pointer"
@@ -344,6 +370,7 @@ export default function GalleryPage() {
 
               {/* নেক্সট বাটন */}
               <button
+                type="button"
                 onClick={nextModalSlide}
                 aria-label="Next Modal Slide"
                 className="absolute right-1 md:right-2 z-30 w-10 h-10 md:w-12 md:h-12 rounded-full bg-[#2C2A29] text-[#F7F5F0] hover:bg-[#A68A64] flex items-center justify-center text-xl transition-colors duration-300 cursor-pointer"

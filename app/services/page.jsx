@@ -1,12 +1,31 @@
 'use client'
 
 import { useState, useEffect } from 'react'
+import Link from 'next/link'
 
 export default function ServicesPage() {
   const [lang, setLang] = useState('bn')
-    const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
 
-  
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        setMobileMenuOpen(false)
+      }
+    }
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [])
+
+  const navLinks = [
+    { href: '/', labelBn: 'হোম', labelEn: 'Home', isCurrent: false },
+    { href: '/#about-section', labelBn: 'আমাদের সম্পর্কে', labelEn: 'About Us', isCurrent: false },
+    { href: '/introduction-to-dentistry', labelBn: 'ডেন্টিস্ট্রি সম্পর্কে', labelEn: 'About Dentistry', isCurrent: false },
+    { href: '/services', labelBn: 'সার্ভিস সমূহ', labelEn: 'Services', isCurrent: true },
+    { href: '/gallery', labelBn: 'গ্যালারি', labelEn: 'Gallery', isCurrent: false },
+    { href: '/#contact-section', labelBn: 'যোগাযোগ', labelEn: 'Contact Us', isCurrent: false },
+  ]
+
   const servicesList = [
     {
       id: 'ser-01',
@@ -266,7 +285,7 @@ export default function ServicesPage() {
       {/* হেডার এবং ন্যাভিগেশন বার */}
       <header className="sticky top-0 z-50 bg-[#FCFBF9]/95 backdrop-blur-md border-b border-[#E6DFD5] transition-colors duration-300">
         <div className="max-w-7xl mx-auto px-4 md:px-8 py-4 flex items-center justify-between gap-3">
-          <a href="/" className="flex items-center gap-3 min-w-0">
+          <Link href="/" className="flex items-center gap-3 min-w-0">
             <div className="w-10 h-10 shrink-0 rounded-full bg-[#2C2A29] text-[#F7F5F0] flex items-center justify-center text-lg border border-[#A68A64]/40">
               🦷
             </div>
@@ -278,31 +297,25 @@ export default function ServicesPage() {
                 {lang === 'bn' ? 'ওরাল এন্ড ডেন্টাল সার্জন' : 'Oral & Dental Surgeon'}
               </span>
             </div>
-          </a>
+          </Link>
 
-          <nav className="hidden lg:flex items-center gap-6 font-medium text-sm text-[#5C5852]">
-            <a href="/" className="hover:text-[#A68A64] transition-colors duration-300">
-              {lang === 'bn' ? 'হোম' : 'Home'}
-            </a>
-            <a href="/#about-section" className="hover:text-[#A68A64] transition-colors duration-300">
-              {lang === 'bn' ? 'আমাদের সম্পর্কে' : 'About Us'}
-            </a>
-            <a href="/introduction-to-dentistry" className="hover:text-[#A68A64] transition-colors duration-300">
-              {lang === 'bn' ? 'ডেন্টিস্ট্রি সম্পর্কে' : 'About Dentistry'}
-            </a>
-            <a href="/services" className="text-[#2C2A29] font-semibold border-b border-[#A68A64] pb-0.5 transition-colors duration-300">
-              {lang === 'bn' ? 'সার্ভিস সমূহ' : 'Services'}
-            </a>
-            <a href="/gallery" className="hover:text-[#A68A64] transition-colors duration-300">
-              {lang === 'bn' ? 'গ্যালারি' : 'Gallery'}
-            </a>
-            <a href="/#contact-section" className="hover:text-[#A68A64] transition-colors duration-300">
-              {lang === 'bn' ? 'যোগাযোগ' : 'Contact Us'}
-            </a>
+          <nav aria-label="Primary Navigation" className="hidden lg:flex items-center gap-6 font-medium text-sm text-[#5C5852]">
+            {navLinks.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={
+                  item.isCurrent
+                    ? 'text-[#2C2A29] font-semibold border-b border-[#A68A64] pb-0.5 transition-colors duration-300'
+                    : 'hover:text-[#A68A64] transition-colors duration-300'
+                }
+              >
+                {lang === 'bn' ? item.labelBn : item.labelEn}
+              </Link>
+            ))}
           </nav>
 
           <div className="flex items-center gap-2 sm:gap-3 shrink-0">
-            
             <button
               type="button"
               onClick={() => setLang(lang === 'bn' ? 'en' : 'bn')}
@@ -324,28 +337,27 @@ export default function ServicesPage() {
         </div>
       </header>
 
-      {/* মোবাইল / হ্যামবার্গার ড্রপডাউন মেনু (স্ক্রলের যেকোনো জায়গা থেকে খুলবে) */}
+      {/* মোবাইল / হ্যামবার্গার ড্রপডাউন মেনু (স্ক্রলের যেকোনো জায়গা থেকে খুলবে) */}
       {mobileMenuOpen && (
-        <div className="lg:hidden fixed inset-x-0 top-[73px] sm:top-[81px] z-50 px-4 sm:px-6 py-4 space-y-2 bg-[#FCFBF9] border-b border-[#E6DFD5] shadow-xl transition-all duration-300 max-h-[75vh] overflow-y-auto">
-          <a href="/" onClick={() => setMobileMenuOpen(false)} className="block py-2 font-semibold text-sm border-b border-[#E6DFD5] text-[#2C2A29]">
-            {lang === 'bn' ? 'হোম' : 'Home'}
-          </a>
-          <a href="/#about-section" onClick={() => setMobileMenuOpen(false)} className="block py-2 font-semibold text-sm border-b border-[#E6DFD5] text-[#5C5852]">
-            {lang === 'bn' ? 'আমাদের সম্পর্কে' : 'About Us'}
-          </a>
-          <a href="/introduction-to-dentistry" onClick={() => setMobileMenuOpen(false)} className="block py-2 font-semibold text-sm border-b border-[#E6DFD5] text-[#5C5852]">
-            {lang === 'bn' ? 'ডেন্টিস্ট্রি সম্পর্কে' : 'About Dentistry'}
-          </a>
-          <a href="/services" onClick={() => setMobileMenuOpen(false)} className="block py-2 font-semibold text-sm border-b border-[#E6DFD5] text-[#A68A64]">
-            {lang === 'bn' ? 'সার্ভিস সমূহ' : 'Services'}
-          </a>
-          <a href="/gallery" onClick={() => setMobileMenuOpen(false)} className="block py-2 font-semibold text-sm border-b border-[#E6DFD5] text-[#5C5852]">
-            {lang === 'bn' ? 'গ্যালারি' : 'Gallery'}
-          </a>
-          <a href="/#contact-section" onClick={() => setMobileMenuOpen(false)} className="block py-2 font-semibold text-sm text-[#5C5852]">
-            {lang === 'bn' ? 'যোগাযোগ' : 'Contact Us'}
-          </a>
-        </div>
+        <nav
+          aria-label="Mobile Navigation"
+          className="lg:hidden fixed inset-x-0 top-[73px] sm:top-[81px] z-50 px-4 sm:px-6 py-4 space-y-2 bg-[#FCFBF9] border-b border-[#E6DFD5] shadow-xl transition-all duration-300 max-h-[75vh] overflow-y-auto"
+        >
+          {navLinks.map((item, idx) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              onClick={() => setMobileMenuOpen(false)}
+              className={`block py-2 font-semibold text-sm transition-colors ${
+                idx < navLinks.length - 1 ? 'border-b border-[#E6DFD5]' : ''
+              } ${
+                item.isCurrent ? 'text-[#A68A64]' : 'text-[#5C5852] hover:text-[#2C2A29]'
+              }`}
+            >
+              {lang === 'bn' ? item.labelBn : item.labelEn}
+            </Link>
+          ))}
+        </nav>
       )}
 
       {/* হিরো সেকশন */}
@@ -412,13 +424,13 @@ export default function ServicesPage() {
                     <span>{lang === 'bn' ? service.timeBn : service.timeEn}</span>
                   </div>
 
-                  <a
+                  <Link
                     href="/#booking-section"
                     className="bg-[#F7F5F0] hover:bg-[#A68A64] text-[#2C2A29] hover:text-white border border-[#E6DFD5] font-semibold px-3.5 py-1.5 rounded-full transition-colors duration-300 flex items-center gap-1 text-xs"
                   >
                     <span>{lang === 'bn' ? 'বুকিং' : 'Book'}</span>
                     <span>→</span>
-                  </a>
+                  </Link>
                 </div>
               </div>
             </div>
@@ -427,20 +439,20 @@ export default function ServicesPage() {
 
         {/* বটম বুকিং বাটন */}
         <div className="mt-14 text-center">
-          <a
+          <Link
             href="/#booking-section"
             className="inline-flex items-center gap-3 bg-[#2C2A29] text-[#F7F5F0] hover:bg-[#A68A64] font-bold text-sm md:text-base px-8 py-3.5 rounded-full transition-colors duration-300 cursor-pointer"
           >
             <span>📅</span>
             <span>{lang === 'bn' ? 'অ্যাপয়েন্টমেন্ট বুক করুন' : 'Book Appointment Now'}</span>
-          </a>
+          </Link>
         </div>
       </section>
 
       {/* ফুটার */}
       <footer className="bg-[#2C2A29] text-[#D8CFC4] py-8 border-t border-[#A68A64]/25">
         <div className="max-w-7xl mx-auto px-4 md:px-8 flex flex-col sm:flex-row items-center justify-between text-xs text-[#D8CFC4]/75 gap-4">
-          <p>© 2026 Dr. Sakib Dental Care. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} Dr. Sakib Dental Care. All rights reserved.</p>
           <p className="font-medium text-[#A68A64]">
             developed by own(Dr. Asir Mosaddeque Sakib)
           </p>
