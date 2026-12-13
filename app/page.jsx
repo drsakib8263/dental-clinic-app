@@ -451,7 +451,7 @@ export default function Home() {
       tipsTitle: 'দাঁতের যত্ন ও স্বাস্থ্য টিপস',
       whyUsTitle: 'কেন আপনার জন্য আমরাই?',
       videoTitle: 'দাঁতের যত্ন ও চিকিৎসা বিষয়ক সচেতনতামূলক ভিডিও',
-      videoSub: 'দাঁতের বিভিন্ন চিকিৎসা সম্পর্কে বিস্তারিত জানতে নিচের ৮টি ভিডিও বক্স দেখুন।',
+      videoSub: '',
       reviewsTitle: 'রোগীদের রিভিউ ও মতামত',
       reviewsSub: 'আমাদের সেবা গ্রহণকারী সম্মানিত রোগীদের কিছু অভিজ্ঞতা ও মতামত',
       addReviewBtn: 'আপনার রিভিউ বা রেটিং দিন ⭐',
@@ -506,7 +506,7 @@ export default function Home() {
       tipsTitle: 'Dental Care & Health Tips',
       whyUsTitle: 'Why Choose Us?',
       videoTitle: 'Dental Care & Treatment Awareness Videos',
-      videoSub: 'Watch the 8 video guides below to learn more about various dental treatments.',
+      videoSub: '',
       reviewsTitle: 'Patient Reviews & Testimonials',
       reviewsSub: 'Experiences and feedback from our valued patients',
       addReviewBtn: 'Give Your Review & Rating ⭐',
@@ -1908,9 +1908,11 @@ export default function Home() {
             <h2 className="font-heading text-2xl md:text-4xl font-bold text-[#2C2A29]">
               {t[lang].videoTitle}
             </h2>
-            <p className="text-xs md:text-sm max-w-2xl mx-auto text-[#5C5852]">
-              {t[lang].videoSub}
-            </p>
+            {t[lang].videoSub ? (
+              <p className="text-xs md:text-sm max-w-2xl mx-auto text-[#5C5852]">
+                {t[lang].videoSub}
+              </p>
+            ) : null}
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -1920,10 +1922,7 @@ export default function Home() {
                 onClick={() => setSelectedVideo(vid)}
                 className="card-3d p-5 rounded-2xl border border-[#E6DFD5] hover:border-[#A68A64] bg-[#F7F5F0] flex flex-col justify-between space-y-4 cursor-pointer transition-colors duration-300"
               >
-                <div className="space-y-2">
-                  <span className="inline-block text-[11px] font-bold text-[#A68A64]">
-                    {lang === 'bn' ? `ভিডিও #${index + 1}` : `Video #${index + 1}`}
-                  </span>
+                <div>
                   <h4 className="font-heading font-bold text-base text-[#2C2A29] leading-snug">
                     {vid.title}
                   </h4>
