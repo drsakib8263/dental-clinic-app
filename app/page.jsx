@@ -926,40 +926,46 @@ export default function Home() {
     lang === 'bn'
       ? [
           {
-            title: 'আধুনিক ডেন্টাল কেয়ার',
-            description: 'সর্বাধুনিক যন্ত্রপাতি ও নিরাপদ উপায়ে পেইনলেস ডেন্টাল ট্রিটমেন্ট নিশ্চিত করা হয়।',
+            title: 'অভিজ্ঞ কনসাল্টেনসি ও নিঁখুত রোগ নির্ণয়',
+            description:
+              'দীর্ঘ অভিজ্ঞতা সম্পন্ন চিকিৎসক তাঁর নিপুণ দক্ষতার সাহায্যে সহজেই আপনার রোগ শনাক্ত করবে এবং প্রয়োজনীয় চিকিৎসা ব্যবস্থা সম্পর্কে বুঝিয়ে দিবে। এছাড়া আমাদের চেম্বারে নিজস্ব ডিজিটাল ডেন্টাল এক্স-রে (RVG) এর মাধ্যমে তাৎক্ষণিক আপনার দাঁতের রোগ নির্ণয় করা যায়, যা আপনার চিকিৎসার দ্রুততার জন্য খুবই উপযোগী।',
             bgImage: '/why-01.jpeg',
             stepClass: 'md:mr-24 lg:mr-36'
           },
           {
-            title: 'জীবাণুমুক্ত পরিবেশ',
-            description: 'অটোক্লেভ ও উন্নত স্টেরিলাইজেশন প্রযুক্তির মাধ্যমে শতভাগ সংক্রমণমুক্ত পরিবেশ।',
+            title: 'অত্যাধুনিক স্টেরিলাইজেশন ও পরিচ্ছন্ন পরিবেশ',
+            description:
+              'চিকিৎসার সার্জিক্যাল জিনিসপত্র স্টেরিলাইজেশন বা জীবাণুমুক্তকরণ ডেন্টাল চিকিৎসার জন্য সবচেয়ে গুরুত্বপূর্ণ বিষয়। আমাদের চেম্বারে সর্বোচ্চ মানের আধুনিক অটোক্ল্যাভ মেশিন, ক্যামিকেল স্টেরিলাইজেশন, ভ্যাকুয়াম প্যাকেজিং ও আল্ট্রাভায়োলেট মেন্টেইন্যান্স এর মাধ্যমে চার ধাপে চিকিৎসার সরঞ্জামাদি ১০০% জীবাণুমুক্ত করা হয়। এছাড়া চেম্বারে সর্বোচ্চ পরিচ্ছন্ন ও আরামদায়ক পরিবেশে আপনার চিকিৎসা সম্পন্ন করা হবে।',
             bgImage: '/why-02.jpeg',
             stepClass: 'md:mx-12 lg:mx-20'
           },
           {
-            title: 'অভিজ্ঞ কনসালটেশন',
-            description: 'চট্টগ্রাম মেডিকেল কলেজের অভিজ্ঞ চিকিৎসকের নিবিড় তত্ত্বাবধানে সঠিক রোগ নির্ণয়।',
+            title: 'সম্পূর্ণ ডিজিটালাইজেশন',
+            description:
+              'আমাদের ওয়েবসাইটের মাধ্যমে আপনি সরাসরি এপয়েন্টমেন্ট বুক করতে পারবেন। আপনার প্রেসক্রিপশন,এক্সরে এবং পেমেন্ট হিস্ট্রি যেকোনো সময় ডাউনলোড করে নিতে পারবেন। আপনার প্রতিটা ট্রিটমেন্ট এর হিস্ট্রি আমাদের ক্লাউড স্টোরেজে সবসময়ের জন্য সংরক্ষিত থাকবে। এছাড়া প্রতিবারের পেমেন্ট সহ গুরুত্বপূর্ণ সব নোটিফিকেশন এসএমএস-এর মাধ্যমে তাৎক্ষণিক জানিয়ে দেওয়া হবে।',
             bgImage: '/why-03.jpeg',
             stepClass: 'md:ml-24 lg:ml-36'
           }
         ]
       : [
           {
-            title: 'Modern Dental Care',
-            description: 'Ensuring painless dental treatment using advanced equipment and safe procedures.',
+            title: 'Experienced Consultancy & Accurate Diagnosis',
+            description:
+              'An experienced dentist will easily identify your condition with skilled expertise and explain the necessary treatment plan. In addition, our in-house digital dental X-ray (RVG) allows immediate diagnosis of dental issues, which is highly helpful for faster treatment.',
             bgImage: '/why-01.jpeg',
             stepClass: 'md:mr-24 lg:mr-36'
           },
           {
-            title: 'Sterilized Environment',
-            description: '100% infection-free environment through autoclave and advanced sterilization technology.',
+            title: 'Advanced Sterilization & Clean Environment',
+            description:
+              'Sterilizing or disinfecting surgical instruments is vital in dental care. At our chamber, instruments undergo 100% four-stage sterilization using a high-grade modern autoclave machine, chemical sterilization, vacuum packaging, and ultraviolet maintenance, ensuring treatment in a clean and comfortable environment.',
             bgImage: '/why-02.jpeg',
             stepClass: 'md:mx-12 lg:mx-20'
           },
           {
-            title: 'Expert Consultation',
-            description: 'Accurate diagnosis under the close supervision of an experienced surgeon.',
+            title: 'Complete Digitalization',
+            description:
+              'You can book appointments directly through our website and download your prescriptions, X-rays, and payment history anytime. Every treatment record stays securely saved in our cloud storage, and important notifications including each payment are sent promptly via SMS.',
             bgImage: '/why-03.jpeg',
             stepClass: 'md:ml-24 lg:ml-36'
           }
@@ -1861,7 +1867,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* কেন আমাদের পছন্দ করবেন সেকশন */}
+      {/* কেন আপনার জন্য আমরাই? সেকশন */}
       <section className="py-20 md:py-24 px-4 md:px-8">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-12 space-y-2">
@@ -1883,11 +1889,11 @@ export default function Home() {
                   className="relative p-8 md:p-14 min-h-[360px] md:min-h-[420px] rounded-2xl flex flex-col justify-end bg-cover bg-center overflow-hidden"
                   style={{ backgroundImage: `url(${box.bgImage})` }}
                 >
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#2C2A29]/90 via-[#2C2A29]/40 to-transparent"></div>
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#2C2A29]/90 via-[#2C2A29]/45 to-transparent"></div>
 
                   <div className="relative z-10 space-y-3 text-[#F7F5F0]">
                     <h3 className="font-heading text-2xl md:text-4xl font-bold text-[#F7F5F0]">{box.title}</h3>
-                    <p className="text-sm md:text-base leading-relaxed text-[#D8CFC4] max-w-2xl">
+                    <p className="text-sm md:text-base leading-relaxed text-[#D8CFC4] max-w-3xl">
                       {box.description}
                     </p>
                   </div>
