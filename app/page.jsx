@@ -833,7 +833,7 @@ export default function Home() {
       titleBn: 'প্রতিদিন যা করতে হবেঃ',
       titleEn: 'What to Do Every Day:',
       textBn:
-        'দাঁত নষ্ট হবার প্রধান কারণ হলো কিছু জীবাণু যা আমাদের দাঁতের ফাঁফে ও জিহ্বার উপরে আটকে থাকা খাবারগুলোতে এসে জড়ো হয়। এসব জীবাণুকে সরানোর জন্য খাবারের ১০ মিনিট পরে ভালো টুথপেস্ট ও টুথব্রাশের মাধ্যমে ব্রাশ করে ফেলতে হবে। ব্রাশ করার জন্য ৩ মিনিট সময়ই যথেষ্ঠ। দাঁত ব্রাশ করার পরে জিহ্বার উপরে টাং ক্লিনার(tongue cleaner)বা সেই ব্রাশ টা দিয়েই একটু ঘষে পরিষ্কার করে নিবেন। বিশেষ করে রাতের বেলা ঘুমানোর আগে ব্রাশ করা অত্যন্ত জরুরী কারণ দাঁত নষ্টের জীবাণুরা আমাদের ঘুমের ভেতরেই বেশি দাঁত নষ্ট করার সুযোগ পায়। মনে রাখবেন খাবারের আগে করার চেয়ে খাবারের পরে ব্রাশ করার প্রয়োজনীয়তা সবচেয়ে বেশি। ব্রাশ করা পরে ফ্লস (দাঁত পরিষ্কারের স্পেশাল সুতা)-এর সাহায্যে প্রতি দাঁতের ফাঁকে একবার করে পরিষ্কার করে নিবেন। ব্রাশের পরেও যেসব খাবারের অংশ দাঁতের ফাঁক থেকে বের হয়না, সেগুলো ফ্লসের মাধ্যমে সহজেই বেরিয়ে আসবে। যাদের দাঁতের মাঝের ফাঁকার পরিমাণ বেশি তারা ফ্লসের পরিবর্তে ইন্টারডেন্টাল ব্রাশ ব্যবহার করতে পারবেন। আপনার প্রতিদিনের দাঁতের যত্নের জন্য এতটুকু কাজই যথেষ্ট। এছাড়া মুখের দুর্গন্ধের জন্য প্রয়োজনে ডাক্তারের পরামর্শ অনুযায়ী মাউথওয়াশ দিয়ে কুলি করে নিতে পারেন।',
+        'দাঁত নষ্ট হবার প্রধান কারণ হলো কিছু জীবাণু যা আমাদের দাঁতের ফাঁফে ও জিহ্বার উপরে আটকে থাকা খাবারগুলোতে এসে জড়ো হয়। এসব জীবাণুকে সরানোর জন্য খাবারের ১০ মিনিট পরে ভালো টুথপেস্ট ও টুথব্রাশের মাধ্যমে ব্রাশ করে ফেলতে হবে। ব্রাশ করার জন্য ৩ মিনিট সময়ই যথেষ্ঠ। দাঁত ব্রাশ করার পরে জিহ্বার উপরে টাং ক্লিনার(tongue cleaner)বা সেই ব্রাশ টা দিয়েই একটু ঘষে পরিষ্কার করে নিবেন। বিশেষ করে রাতের বেলা ঘুমানোর আগে ব্রাশ করা অত্যন্ত জরুরী কারণ দাঁত নষ্টের জীবাণুরা আমাদের ঘুমের ভেতরেই বেশি দাঁত নষ্ট করার সুযোগ পায়। মনে রাখবেন খাবারের আগে করার চেয়ে খাবারের পরে ব্রাশ করার প্রয়োজনীয়তা সবচেয়ে বেশি। ব্রাশ করা পরে ফ্লস (দাঁত পরিষ্কারের স্পেশাল সুতা)-এর সাহায্যে প্রতি দাঁতের ফাঁকে একবার করে পরিষ্কার করে নিবেন। ব্রাশের পরেও যেসব খাবারের অংশ দাঁতের ফাঁক থেকে বের হয়না, সেগুলো ফ্লসের মাধ্যমে সহজেই বেরিয়ে আসবে। যাদের দাঁতের মাঝের ফাঁকার পরিমাণ বেশি তারা ফ্লসের পরিবর্তে ইন্টারডেন্টাল ব্রাশ ব্যবহার করতে পারবেন। আপনার প্রতিদিনের দাঁতের যত্নের জন্য এতটুকু কাজই যথেষ্ঠ। এছাড়া মুখের দুর্গন্ধের জন্য প্রয়োজনে ডাক্তারের পরামর্শ অনুযায়ী মাউথওয়াশ দিয়ে কুলি করে নিতে পারেন।',
       textEn:
         'The main cause of tooth decay is certain bacteria that gather on food particles trapped between teeth and on the tongue. To remove these bacteria, brush with a good toothpaste and toothbrush 10 minutes after meals. Brushing for 3 minutes is sufficient. After brushing your teeth, gently clean the top of your tongue with a tongue cleaner or with that same brush. Brushing before going to sleep at night is especially important because decay-causing bacteria get a greater opportunity to damage teeth while we sleep. Remember that brushing after meals is far more important than brushing before meals. After brushing, clean between every tooth once using dental floss (special thread for cleaning teeth). Food particles between teeth that do not come out with brushing alone will easily come out with floss. Those who have wider gaps between their teeth can use an interdental brush instead of floss. This much is enough for your daily dental care. In addition, if needed for bad breath, you may rinse with mouthwash as advised by a doctor.'
     },
@@ -1116,33 +1116,21 @@ export default function Home() {
         .animate-marquee {
           display: inline-block;
           white-space: nowrap;
-          animation: marquee 18s linear infinite;
+          animation: marquee 24s linear infinite;
         }
       `}</style>
 
-      {/* টপ অ্যানাউন্সমেন্ট বার */}
+      {/* টপ অ্যানাউন্সমেন্ট বার (ঠিকানা ও চেম্বার শিডিউল একসাথে স্লাইড) */}
       <div className="w-full bg-[#2C2A29] text-[#F7F5F0] px-2.5 sm:px-6 md:px-12 py-2 border-b border-white/10">
         <div className="max-w-7xl mx-auto flex items-center justify-between gap-2 text-[11px] sm:text-xs">
           <div className="overflow-hidden whitespace-nowrap flex-1 font-medium text-[#E6DFD5]">
             {lang === 'bn' ? (
               <span className="animate-marquee">
-                রোগীদের সিরিয়াল নেয়ার সময়: সকাল ৭টা থেকে রাত ৯টা পর্যন্ত
-                <span className="hidden sm:inline"> | </span>
-                <span className="block sm:inline text-[#E6DFD5]">
-                  চেম্বার খোলা: শনি - বৃহস্পতি (বিকাল ৪:৩০ টা - রাত ৯:৩০ টা)
-                </span>
-                <span className="hidden sm:inline">, </span>
-                <span className="block sm:inline text-[#E6DFD5]">শুক্রবার বন্ধ</span>
+                ঠিকানা: {t.bn.addressText} &nbsp;|&nbsp; চেম্বার খোলা: শনি - বৃহস্পতি (বিকাল ৪:৩০ টা - রাত ৯:৩০ টা), শুক্রবার বন্ধ &nbsp;|&nbsp; রোগীদের সিরিয়াল নেয়ার সময়: সকাল ৭টা থেকে রাত ৯টা পর্যন্ত
               </span>
             ) : (
               <span className="animate-marquee">
-                Appointment Booking Hours: 7:00 AM to 9:00 PM
-                <span className="hidden sm:inline"> | </span>
-                <span className="block sm:inline text-[#E6DFD5]">
-                  Chamber Open: Sat - Thu (4:30 PM - 9:30 PM)
-                </span>
-                <span className="hidden sm:inline">, </span>
-                <span className="block sm:inline text-[#E6DFD5]">Friday Closed</span>
+                Address: {t.en.addressText} &nbsp;|&nbsp; Chamber Open: Sat - Thu (4:30 PM - 9:30 PM), Friday Closed &nbsp;|&nbsp; Appointment Booking Hours: 7:00 AM to 9:00 PM
               </span>
             )}
           </div>
