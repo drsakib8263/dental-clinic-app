@@ -20,6 +20,7 @@ export default function Home() {
   const [showAboutModal, setShowAboutModal] = useState(false)
   const [isAboutExpanded, setIsAboutExpanded] = useState(false)
   const [expandedTips, setExpandedTips] = useState({})
+  const [selectedVideo, setSelectedVideo] = useState(null)
 
   const [isFriday, setIsFriday] = useState(false)
   const [chamberStatusText, setChamberStatusText] = useState('')
@@ -94,7 +95,7 @@ export default function Home() {
     }))
   }
 
-  // লেখার ভেতরের ১) ২) পয়েন্ট এবং বাংলা লেখার হেল্পার
+  // লেখার ভেতরের ১) ২) পয়েন্ট এবং বাংলা লেখার হেল্পার
   const renderFormattedTipText = (text) => {
     const lines = text.split('\n')
     if (lines.length === 1) {
@@ -131,7 +132,7 @@ export default function Home() {
       }
 
       const counts = {}
-      ;(data || []).forEach(item => {
+      ;(data || []).forEach((item) => {
         const key = `${item.appointment_date}|${item.appointment_time}`
         if (!counts[key]) {
           counts[key] = { total: 0, new: 0, old: 0 }
@@ -198,9 +199,10 @@ export default function Home() {
           {
             patient_name: lang === 'bn' ? 'মোহাম্মদ আলী' : 'Mohammad Ali',
             location: lang === 'bn' ? 'পটিয়া, চট্টগ্রাম' : 'Patiya, Chattogram',
-            review_text: lang === 'bn'
-              ? 'ডাক্তার সাহেব ভীষণ যত্ন নিয়ে আমার রুট ক্যানাল চিকিৎসা করেছেন। কোনো ধরনের ব্যথা ছাড়াই কাজটি সম্পন্ন হয়েছে।'
-              : 'Doctor Sakib took great care during my root canal treatment. It was completely painless.',
+            review_text:
+              lang === 'bn'
+                ? 'ডাক্তার সাহেব ভীষণ যত্ন নিয়ে আমার রুট ক্যানাল চিকিৎসা করেছেন। কোনো ধরনের ব্যথা ছাড়াই কাজটি সম্পন্ন হয়েছে।'
+                : 'Doctor Sakib took great care during my root canal treatment. It was completely painless.',
             rating: 5,
             created_at: new Date().toISOString()
           }
@@ -301,9 +303,11 @@ export default function Home() {
 
     const toBengaliNumber = (num) => {
       const bnDigits = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯']
-      return num.toString().split('').map(digit => {
-        return /\d/.test(digit) ? bnDigits[parseInt(digit, 10)] : digit
-      }).join('')
+      return num
+        .toString()
+        .split('')
+        .map((digit) => (/\d/.test(digit) ? bnDigits[parseInt(digit, 10)] : digit))
+        .join('')
     }
 
     const today = new Date()
@@ -447,7 +451,7 @@ export default function Home() {
       tipsTitle: 'দাঁতের যত্ন ও স্বাস্থ্য টিপস',
       whyUsTitle: 'কেন আপনার জন্য আমরাই?',
       videoTitle: 'দাঁতের যত্ন ও চিকিৎসা বিষয়ক সচেতনতামূলক ভিডিও',
-      videoSub: 'দাঁতের বিভিন্ন চিকিৎসা সম্পর্কে বিস্তারিত জানতে নিচের ভিডিওগুলো দেখুন।',
+      videoSub: 'দাঁতের বিভিন্ন চিকিৎসা সম্পর্কে বিস্তারিত জানতে নিচের ৮টি ভিডিও বক্স দেখুন।',
       reviewsTitle: 'রোগীদের রিভিউ ও মতামত',
       reviewsSub: 'আমাদের সেবা গ্রহণকারী সম্মানিত রোগীদের কিছু অভিজ্ঞতা ও মতামত',
       addReviewBtn: 'আপনার রিভিউ বা রেটিং দিন ⭐',
@@ -502,7 +506,7 @@ export default function Home() {
       tipsTitle: 'Dental Care & Health Tips',
       whyUsTitle: 'Why Choose Us?',
       videoTitle: 'Dental Care & Treatment Awareness Videos',
-      videoSub: 'Watch the videos below to learn more about various dental treatments.',
+      videoSub: 'Watch the 8 video guides below to learn more about various dental treatments.',
       reviewsTitle: 'Patient Reviews & Testimonials',
       reviewsSub: 'Experiences and feedback from our valued patients',
       addReviewBtn: 'Give Your Review & Rating ⭐',
@@ -520,21 +524,34 @@ export default function Home() {
     }
   }
 
-  const rawTimes = lang === 'bn' ? [
-    "বিকাল ৪:৩০ টা",
-    "বিকাল ৫:০০ টা", "বিকাল ৫:৩০ টা",
-    "সন্ধ্যা ৬:০০ টা", "সন্ধ্যা ৬:৩০ টা",
-    "সন্ধ্যা ৭:০০ টা", "সন্ধ্যা ৭:৩০ টা",
-    "রাত ৮:০০ টা", "রাত ৮:৩০ টা",
-    "রাত ৯:০০ টা", "রাত ৯:৩০ টা"
-  ] : [
-    "4:30 PM",
-    "5:00 PM", "5:30 PM",
-    "6:00 PM", "6:30 PM",
-    "7:00 PM", "7:30 PM",
-    "8:00 PM", "8:30 PM",
-    "9:00 PM", "9:30 PM"
-  ]
+  const rawTimes =
+    lang === 'bn'
+      ? [
+          'বিকাল ৪:৩০ টা',
+          'বিকাল ৫:০০ টা',
+          'বিকাল ৫:৩০ টা',
+          'সন্ধ্যা ৬:০০ টা',
+          'সন্ধ্যা ৬:৩০ টা',
+          'সন্ধ্যা ৭:০০ টা',
+          'সন্ধ্যা ৭:৩০ টা',
+          'রাত ৮:০০ টা',
+          'রাত ৮:৩০ টা',
+          'রাত ৯:০০ টা',
+          'রাত ৯:৩০ টা'
+        ]
+      : [
+          '4:30 PM',
+          '5:00 PM',
+          '5:30 PM',
+          '6:00 PM',
+          '6:30 PM',
+          '7:00 PM',
+          '7:30 PM',
+          '8:00 PM',
+          '8:30 PM',
+          '9:00 PM',
+          '9:30 PM'
+        ]
 
   const handleOpenBooking = () => {
     if (isFriday) {
@@ -557,9 +574,10 @@ export default function Home() {
     if (currentHour < 7 || currentHour >= 21) {
       setCustomAlert({
         show: true,
-        message: lang === 'bn'
-          ? 'আমাদের সিরিয়াল নেয়ার সময় -সকাল ৭ টা থেকে রাত ৯ টা পর্যন্ত। অনুগ্রহপূর্বক সকাল ৭ টা থেকে আবার চেষ্টা করবেন। ধন্যবাদ।'
-          : 'Our serial booking hours are from 7:00 AM to 9:00 PM. Please try again starting at 7:00 AM. Thank you.'
+        message:
+          lang === 'bn'
+            ? 'আমাদের সিরিয়াল নেয়ার সময় -সকাল ৭ টা থেকে রাত ৯ টা পর্যন্ত। অনুগ্রহপূর্বক সকাল ৭ টা থেকে আবার চেষ্টা করবেন। ধন্যবাদ।'
+            : 'Our serial booking hours are from 7:00 AM to 9:00 PM. Please try again starting at 7:00 AM. Thank you.'
       })
       return
     }
@@ -571,7 +589,11 @@ export default function Home() {
     const { name, value } = e.target
 
     if (name === 'service') {
-      const isNew = value.includes("নতুন সমস্যা") || value.includes("ব্যথা কমছে না") || value.includes("new dental issue") || value.includes("Pain persists")
+      const isNew =
+        value.includes('নতুন সমস্যা') ||
+        value.includes('ব্যথা কমছে না') ||
+        value.includes('new dental issue') ||
+        value.includes('Pain persists')
       const selectedType = isNew ? 'new' : 'old'
 
       if (formData.appointment_date && formData.appointment_time) {
@@ -582,27 +604,30 @@ export default function Home() {
           if (slotData.total >= 2) {
             setCustomAlert({
               show: true,
-              message: lang === 'bn'
-                ? 'দুঃখিত, এই স্লটে ইতোমধ্যে একজন রোগী বুক করেছেন। দয়া করে অন্য একটি সময় বেছে নিন'
-                : 'Sorry, this slot is already booked. Please choose another time.'
+              message:
+                lang === 'bn'
+                  ? 'দুঃখিত, এই স্লটে ইতোমধ্যে একজন রোগী বুক করেছেন। দয়া করে অন্য একটি সময় বেছে নিন'
+                  : 'Sorry, this slot is already booked. Please choose another time.'
             })
             return
           }
           if (selectedType === 'new' && slotData.new >= 1) {
             setCustomAlert({
               show: true,
-              message: lang === 'bn'
-                ? 'দুঃখিত, এই স্লটে ইতোমধ্যে একজন রোগী বুক করেছেন। দয়া করে অন্য একটি সময় বেছে নিন'
-                : 'Sorry, this slot is already booked. Please choose another time.'
+              message:
+                lang === 'bn'
+                  ? 'দুঃখিত, এই স্লটে ইতোমধ্যে একজন রোগী বুক করেছেন। দয়া করে অন্য একটি সময় বেছে নিন'
+                  : 'Sorry, this slot is already booked. Please choose another time.'
             })
             return
           }
           if (selectedType === 'old' && slotData.old >= 1) {
             setCustomAlert({
               show: true,
-              message: lang === 'bn'
-                ? 'দুঃখিত, এই স্লটে ইতোমধ্যে একজন রোগী বুক করেছেন। দয়া করে অন্য একটি সময় বেছে নিন'
-                : 'Sorry, this slot is already booked. Please choose another time.'
+              message:
+                lang === 'bn'
+                  ? 'দুঃখিত, এই স্লটে ইতোমধ্যে একজন রোগী বুক করেছেন। দয়া করে অন্য একটি সময় বেছে নিন'
+                  : 'Sorry, this slot is already booked. Please choose another time.'
             })
             return
           }
@@ -640,15 +665,22 @@ export default function Home() {
     if (currentHour < 7 || currentHour >= 21) {
       setCustomAlert({
         show: true,
-        message: lang === 'bn'
-          ? 'আমাদের সিরিয়াল নেয়ার সময় -সকাল ৭ টা থেকে রাত ৯ টা পর্যন্ত। অনুগ্রহপূর্বক সকাল ৭ টা থেকে আবার চেষ্টা করবেন। ধন্যবাদ।'
-          : 'Our serial booking hours are from 7:00 AM to 9:00 PM. Please try again starting at 7:00 AM. Thank you.'
+        message:
+          lang === 'bn'
+            ? 'আমাদের সিরিয়াল নেয়ার সময় -সকাল ৭ টা থেকে রাত ৯ টা পর্যন্ত। অনুগ্রহপূর্বক সকাল ৭ টা থেকে আবার চেষ্টা করবেন। ধন্যবাদ।'
+            : 'Our serial booking hours are from 7:00 AM to 9:00 PM. Please try again starting at 7:00 AM. Thank you.'
       })
       setShowPopupBooking(false)
       return
     }
 
-    if (!formData.patient_name || !formData.phone || !formData.service || !formData.appointment_date || !formData.appointment_time) {
+    if (
+      !formData.patient_name ||
+      !formData.phone ||
+      !formData.service ||
+      !formData.appointment_date ||
+      !formData.appointment_time
+    ) {
       setCustomAlert({
         show: true,
         message: lang === 'bn' ? 'দয়া করে সব ফিল্ড সঠিকভাবে পূরণ করুন।' : 'Please fill in all required fields.'
@@ -667,18 +699,24 @@ export default function Home() {
     const slotKey = `${formData.appointment_date}|${formData.appointment_time}`
     const slotData = bookedSlotsCount[slotKey] || { total: 0, new: 0, old: 0 }
 
-    const isNewPatient = formData.service.includes("নতুন সমস্যা") ||
-      formData.service.includes("ব্যথা কমছে না") ||
-      formData.service.includes("new dental issue") ||
-      formData.service.includes("Pain persists")
+    const isNewPatient =
+      formData.service.includes('নতুন সমস্যা') ||
+      formData.service.includes('ব্যথা কমছে না') ||
+      formData.service.includes('new dental issue') ||
+      formData.service.includes('Pain persists')
     const targetType = isNewPatient ? 'new' : 'old'
 
-    if (slotData.total >= 2 || (targetType === 'new' && slotData.new >= 1) || (targetType === 'old' && slotData.old >= 1)) {
+    if (
+      slotData.total >= 2 ||
+      (targetType === 'new' && slotData.new >= 1) ||
+      (targetType === 'old' && slotData.old >= 1)
+    ) {
       setCustomAlert({
         show: true,
-        message: lang === 'bn'
-          ? 'দুঃখিত, এই স্লটে ইতোমধ্যে একজন রোগী বুক করেছেন। দয়া করে অন্য একটি সময় বেছে নিন'
-          : 'Sorry, this slot is already booked. Please choose another time.'
+        message:
+          lang === 'bn'
+            ? 'দুঃখিত, এই স্লটে ইতোমধ্যে একজন রোগী বুক করেছেন। দয়া করে অন্য একটি সময় বেছে নিন'
+            : 'Sorry, this slot is already booked. Please choose another time.'
       })
       return
     }
@@ -687,11 +725,10 @@ export default function Home() {
 
     try {
       const patientTypeVal = isNewPatient ? 'নতুন রোগী' : 'পুরাতন রোগী'
-      const parsedAge = isNaN(formData.age) ? formData.age : (formData.age ? parseInt(formData.age, 10) : null)
+      const parsedAge = isNaN(formData.age) ? formData.age : formData.age ? parseInt(formData.age, 10) : null
 
-      const { error } = await supabase
-        .from('appointments')
-        .insert([{
+      const { error } = await supabase.from('appointments').insert([
+        {
           patient_name: formData.patient_name.trim(),
           age: parsedAge,
           patient_phone: formData.phone.trim(),
@@ -699,7 +736,8 @@ export default function Home() {
           appointment_date: formData.appointment_date,
           appointment_time: formData.appointment_time,
           patient_type: targetType
-        }])
+        }
+      ])
 
       if (error) {
         setCustomAlert({ show: true, message: 'Database Error: ' + error.message })
@@ -738,7 +776,6 @@ export default function Home() {
         appointment_date: '',
         appointment_time: ''
       })
-
     } catch (err) {
       setCustomAlert({ show: true, message: 'Error: ' + (err.message || err) })
     } finally {
@@ -760,21 +797,24 @@ export default function Home() {
     setReviewSubmitting(true)
 
     try {
-      const { error } = await supabase
-        .from('patient_reviews')
-        .insert([{
+      const { error } = await supabase.from('patient_reviews').insert([
+        {
           patient_name: reviewForm.patient_name.trim(),
           location: reviewForm.location.trim() || (lang === 'bn' ? 'বাংলাদেশ' : 'Bangladesh'),
           review_text: reviewForm.review_text.trim(),
           rating: parseInt(reviewForm.rating, 10)
-        }])
+        }
+      ])
 
       if (error) {
         setCustomAlert({ show: true, message: 'Review Error: ' + error.message })
       } else {
         setCustomAlert({
           show: true,
-          message: lang === 'bn' ? 'আপনার মূল্যবান মতামতের জন্য ধন্যবাদ! রিভিউটি সফলভাবে জমা হয়েছে।' : 'Thank you for your valuable feedback! Your review has been submitted successfully.'
+          message:
+            lang === 'bn'
+              ? 'আপনার মূল্যবান মতামতের জন্য ধন্যবাদ! রিভিউটি সফলভাবে জমা হয়েছে।'
+              : 'Thank you for your valuable feedback! Your review has been submitted successfully.'
         })
         setShowReviewModal(false)
         setReviewForm({ patient_name: '', location: '', review_text: '', rating: 5 })
@@ -882,27 +922,136 @@ export default function Home() {
     }
   ]
 
-  const featureBoxes = lang === 'bn' ? [
-    { title: 'আধুনিক ডেন্টাল কেয়ার', description: 'সর্বাধুনিক যন্ত্রপাতি ও নিরাপদ উপায়ে পেইনলেস ডেন্টাল ট্রিটমেন্ট নিশ্চিত করা হয়।', bgImage: '/why-01.jpeg', stepClass: 'md:mr-24 lg:mr-36' },
-    { title: 'জীবাণুমুক্ত পরিবেশ', description: 'অটোক্লেভ ও উন্নত স্টেরিলাইজেশন প্রযুক্তির মাধ্যমে শতভাগ সংক্রমণমুক্ত পরিবেশ।', bgImage: '/why-02.jpeg', stepClass: 'md:mx-12 lg:mx-20' },
-    { title: 'অভিজ্ঞ কনসালটেশন', description: 'চট্টগ্রাম মেডিকেল কলেজের অভিজ্ঞ চিকিৎসকের নিবিড় তত্ত্বাবধানে সঠিক রোগ নির্ণয়।', bgImage: '/why-03.jpeg', stepClass: 'md:ml-24 lg:ml-36' }
-  ] : [
-    { title: 'Modern Dental Care', description: 'Ensuring painless dental treatment using advanced equipment and safe procedures.', bgImage: '/why-01.jpeg', stepClass: 'md:mr-24 lg:mr-36' },
-    { title: 'Sterilized Environment', description: '100% infection-free environment through autoclave and advanced sterilization technology.', bgImage: '/why-02.jpeg', stepClass: 'md:mx-12 lg:mx-20' },
-    { title: 'Expert Consultation', description: 'Accurate diagnosis under the close supervision of an experienced surgeon.', bgImage: '/why-03.jpeg', stepClass: 'md:ml-24 lg:ml-36' }
-  ]
+  const featureBoxes =
+    lang === 'bn'
+      ? [
+          {
+            title: 'আধুনিক ডেন্টাল কেয়ার',
+            description: 'সর্বাধুনিক যন্ত্রপাতি ও নিরাপদ উপায়ে পেইনলেস ডেন্টাল ট্রিটমেন্ট নিশ্চিত করা হয়।',
+            bgImage: '/why-01.jpeg',
+            stepClass: 'md:mr-24 lg:mr-36'
+          },
+          {
+            title: 'জীবাণুমুক্ত পরিবেশ',
+            description: 'অটোক্লেভ ও উন্নত স্টেরিলাইজেশন প্রযুক্তির মাধ্যমে শতভাগ সংক্রমণমুক্ত পরিবেশ।',
+            bgImage: '/why-02.jpeg',
+            stepClass: 'md:mx-12 lg:mx-20'
+          },
+          {
+            title: 'অভিজ্ঞ কনসালটেশন',
+            description: 'চট্টগ্রাম মেডিকেল কলেজের অভিজ্ঞ চিকিৎসকের নিবিড় তত্ত্বাবধানে সঠিক রোগ নির্ণয়।',
+            bgImage: '/why-03.jpeg',
+            stepClass: 'md:ml-24 lg:ml-36'
+          }
+        ]
+      : [
+          {
+            title: 'Modern Dental Care',
+            description: 'Ensuring painless dental treatment using advanced equipment and safe procedures.',
+            bgImage: '/why-01.jpeg',
+            stepClass: 'md:mr-24 lg:mr-36'
+          },
+          {
+            title: 'Sterilized Environment',
+            description: '100% infection-free environment through autoclave and advanced sterilization technology.',
+            bgImage: '/why-02.jpeg',
+            stepClass: 'md:mx-12 lg:mx-20'
+          },
+          {
+            title: 'Expert Consultation',
+            description: 'Accurate diagnosis under the close supervision of an experienced surgeon.',
+            bgImage: '/why-03.jpeg',
+            stepClass: 'md:ml-24 lg:ml-36'
+          }
+        ]
 
-  const videoList = lang === 'bn' ? [
-    { title: 'রুট ক্যানাল ট্রিটমেন্ট প্রক্রিয়া', id: 'YOUR_ROOT_CANAL_VIDEO_ID' },
-    { title: 'দাঁত এক্সট্রাকশন (দাঁত তোলা)', id: 'YOUR_EXTRACTION_VIDEO_ID' },
-    { title: 'দাঁতের ফিলিং পদ্ধতি', id: 'YOUR_FILLING_VIDEO_ID' },
-    { title: 'দাঁতের ক্যাপ ও ক্রাউন সংক্রান্ত', id: 'YOUR_CROWN_VIDEO_ID' }
-  ] : [
-    { title: 'Root Canal Treatment Procedure', id: 'YOUR_ROOT_CANAL_VIDEO_ID' },
-    { title: 'Tooth Extraction Process', id: 'YOUR_EXTRACTION_VIDEO_ID' },
-    { title: 'Dental Filling Method', id: 'YOUR_FILLING_VIDEO_ID' },
-    { title: 'Dental Crowns & Caps Overview', id: 'YOUR_CROWN_VIDEO_ID' }
-  ]
+  // ৮টি ভিডিও বক্সের তালিকা
+  const videoList =
+    lang === 'bn'
+      ? [
+          {
+            title: 'রুট ক্যানাল ট্রিটমেন্ট-এর পদ্ধতি সম্পর্কে জানুন',
+            summary: 'ক্ষতিগ্রস্ত বা সংক্রমিত দাঁতের পাল্প পরিষ্কার ও সুরক্ষিত করার ধাপগুলো সহজে বুঝে নিন।',
+            videoUrl: ''
+          },
+          {
+            title: 'দাঁত প্রতিস্থাপনের বিভিন্ন পদ্ধতি সম্পর্কে জানুন',
+            summary: 'ডেন্টাল ইমপ্লান্ট, ব্রিজ ও রিমুভেবল প্রস্থেসিস—কোনটি কীভাবে কাজ করে তার ধারণা।',
+            videoUrl: ''
+          },
+          {
+            title: 'বিভিন্ন প্রকার ক্যাপ বা ক্রাউন সম্পর্কে জানুন',
+            summary: 'মেটাল, সিরামিক, PFM ও জিরকোনিয়া ক্রাউনের পার্থক্য ও ব্যবহার সম্পর্কে জানুন।',
+            videoUrl: ''
+          },
+          {
+            title: 'বিভিন্ন প্রকার ফিলিং সম্পর্কে জানুন',
+            summary: 'কম্পোজিট টুথ-কালারড, গ্লাস আয়নোমার ও অন্যান্য ফিলিংয়ের সুবিধা ও যত্ন।',
+            videoUrl: ''
+          },
+          {
+            title: 'আক্কেলদাঁত সার্জিক্যালি কীভাবে তোলা হয়?',
+            summary: 'ইমপ্যাক্টেড উইজডম টুথ অপসারণের প্রক্রিয়া এবং সার্জারির পর করণীয় নির্দেশনা।',
+            videoUrl: ''
+          },
+          {
+            title: 'ব্রাশ করার বিভিন্ন পদ্ধতি ও ফ্লস সম্পর্কে জানুন',
+            summary: 'সঠিক ব্রাশিং টেকনিক এবং ডেন্টাল ফ্লস ব্যবহার করে দাঁতের ফাঁক পরিষ্কার রাখার নিয়ম।',
+            videoUrl: ''
+          },
+          {
+            title: 'স্ক্যালিং করার গুরুত্ব ও পদ্ধতি সম্পর্কে জানুন',
+            summary: 'প্লাক ও টার্টার অপসারণ করে মাড়ির রোগ প্রতিরোধে নিয়মিত স্ক্যালিংয়ের ভূমিকা।',
+            videoUrl: ''
+          },
+          {
+            title: 'অর্থোডন্টিক চিকিৎসা পদ্ধতি সম্পর্কে জানুন',
+            summary: 'আঁকাবাঁকা দাঁত ও বাইট সংশোধনে ব্রেসেস ও অন্যান্য অর্থোডন্টিক সমাধানের পরিচিতি।',
+            videoUrl: ''
+          }
+        ]
+      : [
+          {
+            title: 'Learn About Root Canal Treatment Procedure',
+            summary: 'Understand the step-by-step process of cleaning and saving an infected or damaged tooth.',
+            videoUrl: ''
+          },
+          {
+            title: 'Learn About Different Tooth Replacement Methods',
+            summary: 'An overview of dental implants, bridges, and removable prostheses.',
+            videoUrl: ''
+          },
+          {
+            title: 'Learn About Different Types of Caps or Crowns',
+            summary: 'Differences and uses of metal, ceramic, PFM, and zirconia crowns.',
+            videoUrl: ''
+          },
+          {
+            title: 'Learn About Different Types of Fillings',
+            summary: 'Benefits and care of tooth-colored composite, glass ionomer, and other fillings.',
+            videoUrl: ''
+          },
+          {
+            title: 'How Is a Wisdom Tooth Surgically Extracted?',
+            summary: 'Procedure for impacted wisdom tooth removal and post-surgery care guidelines.',
+            videoUrl: ''
+          },
+          {
+            title: 'Learn About Brushing Techniques & Flossing',
+            summary: 'Proper brushing methods and using dental floss to keep spaces between teeth clean.',
+            videoUrl: ''
+          },
+          {
+            title: 'Learn About the Importance & Procedure of Scaling',
+            summary: 'Role of regular scaling in removing plaque and tartar to prevent gum disease.',
+            videoUrl: ''
+          },
+          {
+            title: 'Learn About Orthodontic Treatment Methods',
+            summary: 'Introduction to braces and orthodontic solutions for misaligned teeth and bite issues.',
+            videoUrl: ''
+          }
+        ]
 
   const inputClass =
     'font-body-ui w-full px-4 py-3 rounded-2xl outline-none border border-[#E6DFD5] bg-[#F7F5F0] text-[#2C2A29] placeholder:text-[#5C5852]/70 focus:border-[#A68A64] transition-colors duration-300'
@@ -922,82 +1071,70 @@ export default function Home() {
       <style jsx global>{`
         @font-face {
           font-family: 'KalpurushWeb';
-          src: local('Kalpurush'), local('Kalpurush ANSI'), local('Kalpurush-Regular'), url('/fonts/Kalpurush.ttf') format('truetype');
+          src: local('Kalpurush'), local('Kalpurush ANSI'), local('Kalpurush-Regular'),
+            url('/fonts/Kalpurush.ttf') format('truetype');
           font-weight: normal;
           font-style: normal;
           font-display: swap;
         }
-        main[data-lang="bn"],
-        main[data-lang="bn"] .font-body-ui {
+        main[data-lang='bn'],
+        main[data-lang='bn'] .font-body-ui {
           font-family: 'KalpurushWeb', 'Kalpurush', 'Noto Serif Bengali', sans-serif;
         }
-        main[data-lang="en"],
-        main[data-lang="en"] .font-body-ui {
+        main[data-lang='en'],
+        main[data-lang='en'] .font-body-ui {
           font-family: 'Plus Jakarta Sans', 'KalpurushWeb', 'Kalpurush', sans-serif;
         }
-        main[data-lang="bn"] h1,
-        main[data-lang="bn"] h2,
-        main[data-lang="bn"] h3,
-        main[data-lang="bn"] h4,
-        main[data-lang="bn"] .font-heading {
+        main[data-lang='bn'] h1,
+        main[data-lang='bn'] h2,
+        main[data-lang='bn'] h3,
+        main[data-lang='bn'] h4,
+        main[data-lang='bn'] .font-heading {
           font-family: 'Noto Serif Bengali', serif;
         }
-        main[data-lang="en"] h1,
-        main[data-lang="en"] h2,
-        main[data-lang="en"] h3,
-        main[data-lang="en"] h4,
-        main[data-lang="en"] .font-heading {
+        main[data-lang='en'] h1,
+        main[data-lang='en'] h2,
+        main[data-lang='en'] h3,
+        main[data-lang='en'] h4,
+        main[data-lang='en'] .font-heading {
           font-family: 'Playfair Display', 'Noto Serif Bengali', serif;
         }
         @keyframes marquee {
-          0% { transform: translateX(100%); }
-          100% { transform: translateX(-100%); }
+          0% {
+            transform: translateX(100%);
+          }
+          100% {
+            transform: translateX(-100%);
+          }
         }
         .animate-marquee {
           display: inline-block;
           white-space: nowrap;
           animation: marquee 18s linear infinite;
         }
-        .card-3d {
-          box-shadow:
-            0 12px 24px -8px rgba(44, 42, 41, 0.14),
-            0 4px 10px -3px rgba(44, 42, 41, 0.08),
-            inset 0 1px 0 0 rgba(255, 255, 255, 0.85),
-            inset 0 -3px 0 0 rgba(166, 138, 100, 0.22);
-          transform: translateY(0px);
-          transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
-        }
-        .card-3d:hover {
-          transform: translateY(-4px);
-          box-shadow:
-            0 20px 32px -10px rgba(44, 42, 41, 0.2),
-            0 8px 16px -4px rgba(166, 138, 100, 0.18),
-            inset 0 1px 0 0 rgba(255, 255, 255, 0.95),
-            inset 0 -3px 0 0 rgba(166, 138, 100, 0.38);
-        }
       `}</style>
 
-      {/* টপ নোটিশ বার */}
-      <div className="bg-[#2C2A29] text-[#D8CFC4] text-[11px] md:text-sm py-2 px-2.5 sm:px-6 md:px-12 flex flex-col gap-1.5 border-b border-[#A68A64]/25">
-        <div className="overflow-hidden whitespace-nowrap w-full">
-          <div className="animate-marquee inline-flex items-center gap-1.5 font-medium">
-            <span>📍</span>
-            <span>{t[lang].addressText}</span>
-          </div>
-        </div>
-
-        <div className="flex justify-between items-center gap-2 border-t border-white/10 pt-1.5 text-[10px] sm:text-xs">
-          <div className="flex items-start sm:items-center gap-1.5 text-[#F7F5F0] font-medium min-w-0">
-            <span className="shrink-0 mt-0.5 sm:mt-0">🕒</span>
+      {/* টপ অ্যানাউন্সমেন্ট বার */}
+      <div className="w-full bg-[#2C2A29] text-[#F7F5F0] px-2.5 sm:px-6 md:px-12 py-2 border-b border-white/10">
+        <div className="max-w-7xl mx-auto flex items-center justify-between gap-2 text-[11px] sm:text-xs">
+          <div className="overflow-hidden whitespace-nowrap flex-1 font-medium text-[#E6DFD5]">
             {lang === 'bn' ? (
-              <span className="leading-snug">
-                <span className="block sm:inline">চেম্বার খোলা: শনি - বৃহস্পতি (বিকাল ৪:৩০ - রাত ৯:৩০)</span>
+              <span className="animate-marquee">
+                রোগীদের সিরিয়াল নেয়ার সময়: সকাল ৭টা থেকে রাত ৯টা পর্যন্ত
+                <span className="hidden sm:inline"> | </span>
+                <span className="block sm:inline text-[#E6DFD5]">
+                  চেম্বার খোলা: শনি - বৃহস্পতি (বিকাল ৪:৩০ টা - রাত ৯:৩০ টা)
+                </span>
                 <span className="hidden sm:inline">, </span>
                 <span className="block sm:inline text-[#E6DFD5]">শুক্রবার বন্ধ</span>
               </span>
             ) : (
-              <span className="leading-snug">
-                <span className="block sm:inline">Chamber Open: Sat - Thu (4:30 PM - 9:30 PM)</span>
+              <span className="animate-marquee">
+                Appointment Booking Hours: 7:00 AM to 9:00 PM
+                <span className="hidden sm:inline"> | </span>
+                <span className="block sm:inline text-[#E6DFD5]">
+                  Chamber Open: Sat - Thu (4:30 PM - 9:30 PM)
+                </span>
                 <span className="hidden sm:inline">, </span>
                 <span className="block sm:inline text-[#E6DFD5]">Friday Closed</span>
               </span>
@@ -1005,13 +1142,31 @@ export default function Home() {
           </div>
 
           <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
-            <a href="https://www.facebook.com/share/1ZfF826KUs/" target="_blank" rel="noopener noreferrer" className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white/10 hover:bg-[#A68A64] flex items-center justify-center overflow-hidden transition-colors duration-300 p-1" title="Facebook">
+            <a
+              href="https://www.facebook.com/share/1ZfF826KUs/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white/10 hover:bg-[#A68A64] flex items-center justify-center overflow-hidden transition-colors duration-300 p-1"
+              title="Facebook"
+            >
               <img src="/facebook.png" alt="FB" className="w-full h-full object-cover rounded-full" />
             </a>
-            <a href="https://www.instagram.com/sakib.cmc?exln=MXQ0N214dDNyaTU4ZQ==" target="_blank" rel="noopener noreferrer" className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white/10 hover:bg-[#A68A64] flex items-center justify-center overflow-hidden transition-colors duration-300 p-1" title="Instagram">
+            <a
+              href="https://www.instagram.com/sakib.cmc?exln=MXQ0N214dDNyaTU4ZQ=="
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white/10 hover:bg-[#A68A64] flex items-center justify-center overflow-hidden transition-colors duration-300 p-1"
+              title="Instagram"
+            >
               <img src="/instagram.png" alt="IG" className="w-full h-full object-cover rounded-full" />
             </a>
-            <a href="https://wa.me/message/KBZOTSKH66H4P1" target="_blank" rel="noopener noreferrer" className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white/10 hover:bg-[#A68A64] flex items-center justify-center overflow-hidden transition-colors duration-300 p-1" title="WhatsApp">
+            <a
+              href="https://wa.me/message/KBZOTSKH66H4P1"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white/10 hover:bg-[#A68A64] flex items-center justify-center overflow-hidden transition-colors duration-300 p-1"
+              title="WhatsApp"
+            >
               <img src="/whatsapp.png" alt="WhatsApp" className="w-full h-full object-cover rounded-full" />
             </a>
           </div>
@@ -1078,8 +1233,13 @@ export default function Home() {
         </nav>
 
         <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-          <a href="tel:+8801816011701" className="hidden 2xl:flex items-center gap-1.5 font-semibold text-xs text-[#2C2A29] hover:text-[#A68A64] transition-colors duration-300 whitespace-nowrap shrink-0">
-            <span className="w-7 h-7 rounded-full bg-[#F7F5F0] border border-[#E6DFD5] flex items-center justify-center text-xs">📞</span>
+          <a
+            href="tel:+8801816011701"
+            className="hidden 2xl:flex items-center gap-1.5 font-semibold text-xs text-[#2C2A29] hover:text-[#A68A64] transition-colors duration-300 whitespace-nowrap shrink-0"
+          >
+            <span className="w-7 h-7 rounded-full bg-[#F7F5F0] border border-[#E6DFD5] flex items-center justify-center text-xs">
+              📞
+            </span>
             <span>+880 1816 011 701</span>
           </a>
 
@@ -1403,7 +1563,7 @@ export default function Home() {
                   value={formData.phone}
                   onChange={(e) => {
                     const val = e.target.value.replace(/\D/g, '').slice(0, 11)
-                    setFormData(prev => ({ ...prev, phone: val }))
+                    setFormData((prev) => ({ ...prev, phone: val }))
                   }}
                   required
                   maxLength="11"
@@ -1738,8 +1898,11 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ভিডিও সেকশন */}
-      <section id="contact-section" className="py-20 md:py-24 px-4 md:px-8 bg-[#FCFBF9] border-y border-[#E6DFD5] transition-colors duration-300">
+      {/* ৮টি ভিডিও বক্স সেকশন */}
+      <section
+        id="contact-section"
+        className="py-20 md:py-24 px-4 md:px-8 bg-[#FCFBF9] border-y border-[#E6DFD5] transition-colors duration-300"
+      >
         <div className="max-w-7xl mx-auto space-y-8">
           <div className="text-center space-y-2">
             <h2 className="font-heading text-2xl md:text-4xl font-bold text-[#2C2A29]">
@@ -1754,17 +1917,72 @@ export default function Home() {
             {videoList.map((vid, index) => (
               <div
                 key={index}
-                className="card-3d p-5 rounded-2xl border border-[#E6DFD5] bg-[#F7F5F0] flex flex-col justify-between space-y-4"
+                onClick={() => setSelectedVideo(vid)}
+                className="card-3d p-5 rounded-2xl border border-[#E6DFD5] hover:border-[#A68A64] bg-[#F7F5F0] flex flex-col justify-between space-y-4 cursor-pointer transition-colors duration-300"
               >
-                <h4 className="font-heading font-bold text-base text-[#2C2A29]">{vid.title}</h4>
-                <div className="w-full h-32 rounded-2xl border border-[#E6DFD5] bg-[#FCFBF9] flex items-center justify-center text-xs font-medium text-[#5C5852]">
-                  🎬 {lang === 'bn' ? 'ভিডিও শীঘ্রই আসছে' : 'Video Coming Soon'}
+                <div className="space-y-2">
+                  <span className="inline-block text-[11px] font-bold text-[#A68A64]">
+                    {lang === 'bn' ? `ভিডিও #${index + 1}` : `Video #${index + 1}`}
+                  </span>
+                  <h4 className="font-heading font-bold text-base text-[#2C2A29] leading-snug">
+                    {vid.title}
+                  </h4>
+                </div>
+
+                <div className="w-full h-32 rounded-2xl border border-[#E6DFD5] bg-[#FCFBF9] flex flex-col items-center justify-center gap-1.5 text-xs font-medium text-[#5C5852] px-3 text-center">
+                  <span className="text-base">🎬</span>
+                  <span>{lang === 'bn' ? 'ভিডিও শীঘ্রই আসছে' : 'Video Coming Soon'}</span>
                 </div>
               </div>
             ))}
           </div>
         </div>
       </section>
+
+      {/* ভিডিও প্রিভিউ মোডাল */}
+      {selectedVideo && (
+        <div
+          onClick={() => setSelectedVideo(null)}
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#2C2A29]/65 backdrop-blur-sm"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="card-3d max-w-xl w-full p-6 rounded-2xl border border-[#E6DFD5] bg-[#FCFBF9] text-[#2C2A29] space-y-4"
+          >
+            <div className="flex items-start justify-between gap-3 border-b border-[#E6DFD5] pb-3">
+              <h3 className="font-heading text-lg font-bold text-[#2C2A29]">
+                {selectedVideo.title}
+              </h3>
+              <button
+                type="button"
+                onClick={() => setSelectedVideo(null)}
+                className="font-bold text-xs w-8 h-8 shrink-0 rounded-full border border-[#E6DFD5] bg-[#F7F5F0] hover:bg-[#A68A64] hover:text-[#F7F5F0] text-[#2C2A29] transition-colors duration-300 cursor-pointer flex items-center justify-center"
+              >
+                ✕
+              </button>
+            </div>
+
+            <div className="aspect-video w-full rounded-xl bg-[#2C2A29] text-[#F7F5F0] flex flex-col items-center justify-center p-4 text-center">
+              {selectedVideo.videoUrl ? (
+                <video src={selectedVideo.videoUrl} controls autoPlay className="w-full h-full rounded-xl" />
+              ) : (
+                <>
+                  <p className="font-semibold text-sm">{selectedVideo.title}</p>
+                  <p className="text-xs text-[#D8CFC4] mt-1">
+                    {lang === 'bn'
+                      ? 'এই ভিডিওর লিংক শীঘ্রই যুক্ত করা হবে।'
+                      : 'Video link will be added soon.'}
+                  </p>
+                </>
+              )}
+            </div>
+
+            <p className="text-xs sm:text-sm text-[#5C5852] leading-relaxed">
+              {selectedVideo.summary}
+            </p>
+          </div>
+        </div>
+      )}
 
       {/* পেশেন্ট রিভিউ ও রেটিং সেকশন */}
       <section className="py-20 md:py-24 px-4 md:px-8">
@@ -1917,7 +2135,11 @@ export default function Home() {
                   value={reviewForm.review_text}
                   onChange={(e) => setReviewForm({ ...reviewForm, review_text: e.target.value })}
                   required
-                  placeholder={lang === 'bn' ? 'আপনার অভিজ্ঞতা ও মতামত এখানে বিস্তারিত লিখুন...' : 'Write your experience and feedback in detail...'}
+                  placeholder={
+                    lang === 'bn'
+                      ? 'আপনার অভিজ্ঞতা ও মতামত এখানে বিস্তারিত লিখুন...'
+                      : 'Write your experience and feedback in detail...'
+                  }
                   className={inputClass}
                 ></textarea>
               </div>
@@ -1937,7 +2159,6 @@ export default function Home() {
       {/* ফুটার */}
       <footer className="bg-[#2C2A29] text-[#D8CFC4] pt-20 pb-10 border-t border-[#A68A64]/25">
         <div className="max-w-7xl mx-auto px-4 md:px-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/10">
-
           <div className="space-y-4">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-full bg-[#F7F5F0] text-[#2C2A29] flex items-center justify-center overflow-hidden p-0.5">
@@ -1953,13 +2174,31 @@ export default function Home() {
                 : 'Ensuring safe and painless dental care with modern technology and expert supervision.'}
             </p>
             <div className="flex items-center gap-3 pt-2">
-              <a href="https://www.facebook.com/share/1ZfF826KUs/" target="_blank" rel="noopener noreferrer" className="w-9 h-9 rounded-full bg-white/10 hover:bg-[#A68A64] flex items-center justify-center overflow-hidden transition-colors duration-300 p-1.5" title="Facebook">
+              <a
+                href="https://www.facebook.com/share/1ZfF826KUs/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-9 h-9 rounded-full bg-white/10 hover:bg-[#A68A64] flex items-center justify-center overflow-hidden transition-colors duration-300 p-1.5"
+                title="Facebook"
+              >
                 <img src="/facebook.png" alt="FB" className="w-full h-full object-cover rounded-full" />
               </a>
-              <a href="https://www.instagram.com/sakib.cmc?exln=MXQ0N214dDNyaTU4ZQ==" target="_blank" rel="noopener noreferrer" className="w-9 h-9 rounded-full bg-white/10 hover:bg-[#A68A64] flex items-center justify-center overflow-hidden transition-colors duration-300 p-1.5" title="Instagram">
+              <a
+                href="https://www.instagram.com/sakib.cmc?exln=MXQ0N214dDNyaTU4ZQ=="
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-9 h-9 rounded-full bg-white/10 hover:bg-[#A68A64] flex items-center justify-center overflow-hidden transition-colors duration-300 p-1.5"
+                title="Instagram"
+              >
                 <img src="/instagram.png" alt="IG" className="w-full h-full object-cover rounded-full" />
               </a>
-              <a href="https://wa.me/message/KBZOTSKH66H4P1" target="_blank" rel="noopener noreferrer" className="w-9 h-9 rounded-full bg-white/10 hover:bg-[#A68A64] flex items-center justify-center overflow-hidden transition-colors duration-300 p-1.5" title="WhatsApp">
+              <a
+                href="https://wa.me/message/KBZOTSKH66H4P1"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-9 h-9 rounded-full bg-white/10 hover:bg-[#A68A64] flex items-center justify-center overflow-hidden transition-colors duration-300 p-1.5"
+                title="WhatsApp"
+              >
                 <img src="/whatsapp.png" alt="WhatsApp" className="w-full h-full object-cover rounded-full" />
               </a>
             </div>
@@ -1970,7 +2209,11 @@ export default function Home() {
               {lang === 'bn' ? 'দ্রুত লিংক' : 'Quick Links'}
             </h4>
             <ul className="space-y-2.5 text-sm">
-              <li><a href="/" className="hover:text-[#A68A64] transition-colors duration-300">{lang === 'bn' ? 'হোম পেজ' : 'Home'}</a></li>
+              <li>
+                <a href="/" className="hover:text-[#A68A64] transition-colors duration-300">
+                  {lang === 'bn' ? 'হোম পেজ' : 'Home'}
+                </a>
+              </li>
               <li>
                 <button
                   type="button"
@@ -1980,9 +2223,21 @@ export default function Home() {
                   {lang === 'bn' ? 'আমাদের সম্পর্কে' : 'About Us'}
                 </button>
               </li>
-              <li><a href="/services" className="hover:text-[#A68A64] transition-colors duration-300">{lang === 'bn' ? 'সেবাসমূহ' : 'Services'}</a></li>
-              <li><a href="/prescriptions" className="hover:text-[#A68A64] transition-colors duration-300">{lang === 'bn' ? 'প্রেশক্রিপশন ও এক্স-রে ডাউনলোড' : 'Download Prescription & X-Ray'}</a></li>
-              <li><a href="/gallery" className="hover:text-[#A68A64] transition-colors duration-300">{lang === 'bn' ? 'গ্যালারি' : 'Gallery'}</a></li>
+              <li>
+                <a href="/services" className="hover:text-[#A68A64] transition-colors duration-300">
+                  {lang === 'bn' ? 'সেবাসমূহ' : 'Services'}
+                </a>
+              </li>
+              <li>
+                <a href="/prescriptions" className="hover:text-[#A68A64] transition-colors duration-300">
+                  {lang === 'bn' ? 'প্রেশক্রিপশন ও এক্স-রে ডাউনলোড' : 'Download Prescription & X-Ray'}
+                </a>
+              </li>
+              <li>
+                <a href="/gallery" className="hover:text-[#A68A64] transition-colors duration-300">
+                  {lang === 'bn' ? 'গ্যালারি' : 'Gallery'}
+                </a>
+              </li>
             </ul>
           </div>
 
@@ -1993,14 +2248,18 @@ export default function Home() {
             <div className="space-y-2 text-xs md:text-sm text-[#D8CFC4]">
               <p className="flex items-center gap-2">
                 <span>📅</span>
-                <span className="font-semibold text-[#F7F5F0]">{lang === 'bn' ? 'শনিবার - বৃহস্পতিবার:' : 'Sat - Thu:'}</span>
+                <span className="font-semibold text-[#F7F5F0]">
+                  {lang === 'bn' ? 'শনিবার - বৃহস্পতিবার:' : 'Sat - Thu:'}
+                </span>
               </p>
               <p className="text-[#A68A64] pl-6 font-medium">
                 {lang === 'bn' ? 'বিকাল ৪:৩০ টা - রাত ৯:৩০ টা' : '4:30 PM - 9:30 PM'}
               </p>
               <p className="flex items-center gap-2 pt-2">
                 <span>✦</span>
-                <span className="text-[#D8CFC4]/80 font-medium">{lang === 'bn' ? 'শুক্রবার: সম্পূর্ণ বন্ধ' : 'Friday: Closed'}</span>
+                <span className="text-[#D8CFC4]/80 font-medium">
+                  {lang === 'bn' ? 'শুক্রবার: সম্পূর্ণ বন্ধ' : 'Friday: Closed'}
+                </span>
               </p>
             </div>
           </div>
@@ -2029,30 +2288,47 @@ export default function Home() {
 
               <p className="flex items-center gap-2 pt-1">
                 <span className="text-[#A68A64]">📞</span>
-                <a href="tel:+8801816011701" className="hover:text-[#A68A64] transition-colors duration-300 font-semibold text-[#F7F5F0]">+880 1816 011 701</a>
+                <a
+                  href="tel:+8801816011701"
+                  className="hover:text-[#A68A64] transition-colors duration-300 font-semibold text-[#F7F5F0]"
+                >
+                  +880 1816 011 701
+                </a>
               </p>
               <p className="flex items-center gap-2">
                 <span className="text-[#A68A64]">✉️</span>
-                <a href="mailto:asir.mosaddeque@gmail.com" className="hover:text-[#A68A64] transition-colors duration-300">asir.mosaddeque@gmail.com</a>
+                <a
+                  href="mailto:asir.mosaddeque@gmail.com"
+                  className="hover:text-[#A68A64] transition-colors duration-300"
+                >
+                  asir.mosaddeque@gmail.com
+                </a>
               </p>
             </div>
           </div>
-
         </div>
 
         <div className="max-w-7xl mx-auto px-4 md:px-8 pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-[#D8CFC4]/75 gap-4">
           <p>© 2026 Dr. Sakib Dental Care. All rights reserved.</p>
-          <p className="font-medium text-[#A68A64]">
-            developed by own(Dr. Asir Mosaddeque Sakib)
-          </p>
+          <p className="font-medium text-[#A68A64]">developed by own(Dr. Asir Mosaddeque Sakib)</p>
         </div>
       </footer>
 
       {/* কন্টাক্ট মোডাল */}
       {isContactModalOpen && (
-        <div onClick={() => setIsContactModalOpen(false)} className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#2C2A29]/60 backdrop-blur-sm">
-          <div onClick={(e) => e.stopPropagation()} className="card-3d bg-[#FCFBF9] p-6 md:p-8 rounded-2xl border border-[#E6DFD5] max-w-md w-full relative space-y-6 text-[#2C2A29]">
-            <button type="button" onClick={() => setIsContactModalOpen(false)} className="absolute top-4 right-4 bg-[#2C2A29] text-[#F7F5F0] hover:bg-[#A68A64] font-bold w-9 h-9 rounded-full flex items-center justify-center transition-colors duration-300 cursor-pointer text-sm">
+        <div
+          onClick={() => setIsContactModalOpen(false)}
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#2C2A29]/60 backdrop-blur-sm"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="card-3d bg-[#FCFBF9] p-6 md:p-8 rounded-2xl border border-[#E6DFD5] max-w-md w-full relative space-y-6 text-[#2C2A29]"
+          >
+            <button
+              type="button"
+              onClick={() => setIsContactModalOpen(false)}
+              className="absolute top-4 right-4 bg-[#2C2A29] text-[#F7F5F0] hover:bg-[#A68A64] font-bold w-9 h-9 rounded-full flex items-center justify-center transition-colors duration-300 cursor-pointer text-sm"
+            >
               ✕
             </button>
 
@@ -2061,7 +2337,9 @@ export default function Home() {
                 {lang === 'bn' ? 'যোগাযোগ ও লোকেশন' : 'Contact & Location'}
               </h3>
               <p className="text-xs text-[#5C5852] mt-1">
-                {lang === 'bn' ? 'ডাঃ আসির মোসাদ্দেক সাকিব ডেন্টাল কেয়ার' : 'Dr. Asir Mosaddeque Sakib Dental Care'}
+                {lang === 'bn'
+                  ? 'ডাঃ আসির মোসাদ্দেক সাকিব ডেন্টাল কেয়ার'
+                  : 'Dr. Asir Mosaddeque Sakib Dental Care'}
               </p>
             </div>
 
@@ -2072,21 +2350,34 @@ export default function Home() {
               </div>
 
               <div>
-                <a href="https://maps.app.goo.gl/4nNgwj68kE6okDZ96?g_st=ac" target="_blank" rel="noopener noreferrer" className="w-full inline-flex items-center justify-center gap-2 bg-[#2C2A29] text-[#F7F5F0] hover:bg-[#A68A64] font-semibold px-7 py-3 rounded-full transition-colors duration-300 text-sm">
+                <a
+                  href="https://maps.app.goo.gl/4nNgwj68kE6okDZ96?g_st=ac"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full inline-flex items-center justify-center gap-2 bg-[#2C2A29] text-[#F7F5F0] hover:bg-[#A68A64] font-semibold px-7 py-3 rounded-full transition-colors duration-300 text-sm"
+                >
                   <span>🗺️</span>
                   <span>{lang === 'bn' ? 'গুগল ম্যাপে লোকেশন দেখুন' : 'View on Google Maps'}</span>
                 </a>
               </div>
 
               <div>
-                <a href="tel:+8801816011701" className="w-full inline-flex items-center justify-center gap-2 bg-[#F7F5F0] text-[#2C2A29] hover:border-[#A68A64] border border-[#E6DFD5] font-semibold px-7 py-3 rounded-full transition-colors duration-300 text-sm">
+                <a
+                  href="tel:+8801816011701"
+                  className="w-full inline-flex items-center justify-center gap-2 bg-[#F7F5F0] text-[#2C2A29] hover:border-[#A68A64] border border-[#E6DFD5] font-semibold px-7 py-3 rounded-full transition-colors duration-300 text-sm"
+                >
                   <span>📞</span>
                   <span>+880 1816 011 701</span>
                 </a>
               </div>
 
               <div>
-                <a href="https://wa.me/message/KBZOTSKH66H4P1" target="_blank" rel="noopener noreferrer" className="w-full inline-flex items-center justify-center gap-2 bg-[#2C2A29] text-[#F7F5F0] hover:bg-[#A68A64] font-semibold px-7 py-3 rounded-full transition-colors duration-300 text-sm">
+                <a
+                  href="https://wa.me/message/KBZOTSKH66H4P1"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full inline-flex items-center justify-center gap-2 bg-[#2C2A29] text-[#F7F5F0] hover:bg-[#A68A64] font-semibold px-7 py-3 rounded-full transition-colors duration-300 text-sm"
+                >
                   <span>💬</span>
                   <span>{lang === 'bn' ? 'হোয়াটসঅ্যাপে যোগাযোগ করুন' : 'Chat on WhatsApp'}</span>
                 </a>
@@ -2094,7 +2385,12 @@ export default function Home() {
 
               <div className="flex items-center justify-center gap-2 pt-2 text-xs text-[#5C5852]">
                 <span>✉️</span>
-                <a href="mailto:asir.mosaddeque@gmail.com" className="hover:text-[#A68A64] transition-colors duration-300">asir.mosaddeque@gmail.com</a>
+                <a
+                  href="mailto:asir.mosaddeque@gmail.com"
+                  className="hover:text-[#A68A64] transition-colors duration-300"
+                >
+                  asir.mosaddeque@gmail.com
+                </a>
               </div>
             </div>
           </div>
@@ -2105,10 +2401,16 @@ export default function Home() {
       {showSuccessModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#2C2A29]/60 backdrop-blur-sm">
           <div className="card-3d p-6 md:p-8 rounded-2xl border border-[#E6DFD5] bg-[#FCFBF9] text-[#2C2A29] max-w-md w-full text-center space-y-4">
-            <div className="w-16 h-16 text-[#F7F5F0] text-3xl rounded-full flex items-center justify-center mx-auto bg-[#2C2A29]">✓</div>
+            <div className="w-16 h-16 text-[#F7F5F0] text-3xl rounded-full flex items-center justify-center mx-auto bg-[#2C2A29]">
+              ✓
+            </div>
             <h3 className="font-heading text-2xl font-bold text-[#2C2A29]">{t[lang].successTitle}</h3>
             <p className="text-sm leading-relaxed text-[#5C5852]">{t[lang].successMsg}</p>
-            <button type="button" onClick={() => setShowSuccessModal(false)} className="w-full bg-[#2C2A29] text-[#F7F5F0] hover:bg-[#A68A64] transition-colors duration-300 rounded-full px-7 py-3 font-semibold cursor-pointer">
+            <button
+              type="button"
+              onClick={() => setShowSuccessModal(false)}
+              className="w-full bg-[#2C2A29] text-[#F7F5F0] hover:bg-[#A68A64] transition-colors duration-300 rounded-full px-7 py-3 font-semibold cursor-pointer"
+            >
               {t[lang].closeModalBtn}
             </button>
           </div>
@@ -2119,20 +2421,25 @@ export default function Home() {
       {showChamberClosedModal && (
         <div className="fixed inset-0 z-55 flex items-center justify-center p-4 bg-[#2C2A29]/60 backdrop-blur-sm">
           <div className="card-3d p-6 md:p-8 rounded-2xl border border-[#E6DFD5] bg-[#FCFBF9] text-[#2C2A29] max-w-md w-full text-center space-y-4">
-            <div className="w-16 h-16 text-[#F7F5F0] text-3xl rounded-full flex items-center justify-center mx-auto bg-[#A68A64]">✦</div>
+            <div className="w-16 h-16 text-[#F7F5F0] text-3xl rounded-full flex items-center justify-center mx-auto bg-[#A68A64]">
+              ✦
+            </div>
             <h3 className="font-heading text-2xl font-bold text-[#2C2A29]">
               {lang === 'bn' ? chamberNotice.titleBn : chamberNotice.titleEn}
             </h3>
             <p className="text-sm md:text-base leading-relaxed text-[#2C2A29]">
               {lang === 'bn' ? chamberNotice.messageBn : chamberNotice.messageEn}
             </p>
-            <button type="button" onClick={() => setShowChamberClosedModal(false)} className="w-full bg-[#2C2A29] text-[#F7F5F0] hover:bg-[#A68A64] transition-colors duration-300 rounded-full px-7 py-3 font-semibold cursor-pointer">
+            <button
+              type="button"
+              onClick={() => setShowChamberClosedModal(false)}
+              className="w-full bg-[#2C2A29] text-[#F7F5F0] hover:bg-[#A68A64] transition-colors duration-300 rounded-full px-7 py-3 font-semibold cursor-pointer"
+            >
               {t[lang].closeModalBtn}
             </button>
           </div>
         </div>
       )}
-
     </main>
   )
 }
